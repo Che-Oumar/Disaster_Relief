@@ -1,11 +1,11 @@
-Running order in Postgresql (PSQL Tool):
+Running order in Postgresql (PSQL Tool or for Supabase SQL tool):
 1   create_schema.sql	
 2	create_functions_triggers.sql	
 3	insert_sample_data.sql	
 4	business_queries.sql	
 5	create_views.sql	
 6	transaction_tests.sql
-7	verify_database.sql
+7	verify_database.sql --RUN SEPARATELY IN SUPABASE
 
 Alternative execution method:
 \i 'C:/pathtoroot/database/postgre/business_queries.sql'

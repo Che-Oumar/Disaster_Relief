@@ -1,4 +1,6 @@
 -- Row counts for all eight required tables.
+--RUN SEPARATELY IN SUPABASE
+
 SELECT 'Community' AS TableName, COUNT(*) AS RowCount FROM Community
 UNION ALL
 SELECT 'Shelter', COUNT(*) FROM Shelter
