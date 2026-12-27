@@ -1,5 +1,5 @@
--- 12 business queries
----DO NOT PASTE ALL IN POSTGRESQL TOOL AS IT CUTS THEM OFF OFTEN (* -LIKES TO CUT OFF)
+-- 18 business queries
+-- DO NOT PASTE ALL IN POSTGRESQL TOOL AS IT CUTS THEM OFF OFTEN (* -LIKES TO CUT OFF)
 
 -- 1. List registered communities
 SELECT CommunityID, CommunityName, Parish
@@ -78,7 +78,7 @@ GROUP BY h.HouseholdID, h.ContactName
 HAVING COUNT(r.RequestID) > 1
 ORDER BY RequestCount DESC;
 
--- 11. Rank pending requests by urgency 
+-- 11. Rank pending requests by urgency
 WITH PendingRequests AS (
     SELECT r.RequestID, h.ContactName, i.ItemName,
            r.QuantityRequested, r.Urgency, r.RequestedOn
@@ -108,3 +108,62 @@ WHERE NOT EXISTS (
     WHERE r.HouseholdID = h.HouseholdID
 )
 ORDER BY h.ContactName;
+
+-- Additional basic queries (13-14)
+
+-- 13. List all active volunteers and their roles
+SELECT VolunteerID, FirstName, LastName, Role, Email
+FROM Volunteer
+WHERE isActive = TRUE
+ORDER BY Role, LastName, FirstName;
+
+-- 14. Show inventory items with fewer than 10 units available
+SELECT InventoryID, ShelterID, ItemName, QuantityOnHand
+FROM Inventory
+WHERE QuantityOnHand < 10
+ORDER BY QuantityOnHand, ItemName;
+
+-- Additional joins and aggregate queries (15-16)
+
+-- 15. Calculate total donated quantity by each volunteer
+SELECT v.VolunteerID, v.FirstName, v.LastName,
+       COALESCE(SUM(d.Quantity), 0) AS TotalDonated
+FROM Volunteer v
+LEFT JOIN Donation d ON d.VolunteerID = v.VolunteerID
+GROUP BY v.VolunteerID, v.FirstName, v.LastName
+ORDER BY TotalDonated DESC, v.LastName;
+
+-- 16. Summarise household registrations by parish
+SELECT c.Parish,
+       COUNT(h.HouseholdID) AS HouseholdCount,
+       COALESCE(AVG(h.HouseholdSize), 0) AS AverageHouseholdSize
+FROM Community c
+LEFT JOIN Household h ON h.CommunityID = c.CommunityID
+GROUP BY c.Parish
+ORDER BY HouseholdCount DESC, c.Parish;
+
+-- Additional advanced queries (17-18)
+
+-- 17. Find inventory items with stock below the average for their shelter
+SELECT i.InventoryID, s.ShelterName, i.ItemName, i.QuantityOnHand
+FROM Inventory i
+JOIN Shelter s ON s.ShelterID = i.ShelterID
+WHERE i.QuantityOnHand < (
+    SELECT AVG(i2.QuantityOnHand)
+    FROM Inventory i2
+    WHERE i2.ShelterID = i.ShelterID
+)
+ORDER BY s.ShelterName, i.QuantityOnHand;
+
+-- 18. Rank inventory items by available quantity within each shelter
+SELECT
+    s.ShelterName,
+    i.ItemName,
+    i.QuantityOnHand,
+    RANK() OVER (
+        PARTITION BY s.ShelterID
+        ORDER BY i.QuantityOnHand DESC
+    ) AS StockRank
+FROM Inventory i
+JOIN Shelter s ON s.ShelterID = i.ShelterID
+ORDER BY s.ShelterName, StockRank, i.ItemName;
