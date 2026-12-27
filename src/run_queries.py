@@ -4,14 +4,14 @@ from datetime import datetime
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "database" / "Disaster_Resources_DB.db"
-QUERIES_PATH = ROOT / "database" / "CRUD_operation_queries.sql"
+QUERIES_PATH = ROOT / "database" / "queries.sql"
 OBJECTS_PATH = ROOT / "database" / "implementation_objects.sql"
 LOG_DIR = ROOT / "docs"
 LOG_PATH = LOG_DIR / "query_execution_log.txt"
 
 
 def split_sql_file(sql_text):
-    """Split a SQL script into statements."""
+    #Split a SQL script into statements.
     statements = []
     pending_comments = []
     buffer = []
@@ -19,7 +19,7 @@ def split_sql_file(sql_text):
     for line in sql_text.splitlines(keepends=True):
         stripped = line.strip()
 
-        # Ignore Markdown fences if they were saved in the SQL file.
+        # Ignore Markdown fences if in the SQL file.
         if not buffer and stripped.startswith("```"):
             continue
 

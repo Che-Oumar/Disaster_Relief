@@ -1,25 +1,35 @@
-from pathlib import Path
-import sqlite3
+#Supabase PostgreSQL connection used by the Python application.
+import os
+import psycopg
+from psycopg.rows import dict_row
+from dotenv import load_dotenv
 
-ROOT = Path(__file__).resolve().parents[1]
-DB_PATH = ROOT / "database" /  "Disaster_Resources_DB.db"
-OBJECTS_SQL = ROOT / "database" / "implementation_objects.sql"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+load_dotenv(os.path.join(ROOT, ".env"))
 
-def connect(db_path=DB_PATH):
-    con = sqlite3.connect(str(db_path), timeout=15)
-    con.row_factory = sqlite3.Row
-    con.execute("PRAGMA foreign_keys=ON")
-    return con
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-def install_implementation_objects(db_path=DB_PATH):
-    # Adds triggers and views
-    with connect(db_path) as con:
-        con.executescript(OBJECTS_SQL.read_text(encoding="utf-8"))
 
-def database_counts(db_path=DB_PATH):
-    names = ("Community","Shelter","Household","Volunteer","Inventory","Donation","Request","Distribution")
-    con = connect(db_path)
-    try:
-        return {name: con.execute(f'SELECT COUNT(*) FROM "{name}"').fetchone()[0] for name in names}
-    finally:
-        con.close()
+def connect():
+    #Open the hosted Supabase PostgreSQL database connection.
+    if not DATABASE_URL:
+        raise ValueError(
+            "DATABASE_URL is missing. Add Supabase Session Pooler "
+            "connection string to the project's .env file."
+        )
+    return psycopg.connect(DATABASE_URL, row_factory=dict_row)
+
+
+def database_counts():
+    #Return the row count for each of the tables
+    table_names = (
+        "community", "shelter", "household", "volunteer",
+        "inventory", "donation", "request", "distribution"
+    )
+    counts = {}
+    with connect() as con:
+        for table in table_names:
+            # Table names come only from the  list above
+            row = con.execute(f'SELECT COUNT(*) AS total FROM "{table}"').fetchone()
+            counts[table] = row["total"]
+    return counts
