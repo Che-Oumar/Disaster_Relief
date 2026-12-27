@@ -27,6 +27,5 @@ def record_distribution(request_id,volunteer_id,quantity,db_path=None):
 
 def get_inventory(db_path=None):
     with connect(db_path) as con:
-        return [dict(r) for r in con.execute(
-            "SELECT i.InventoryID,i.ItemName,i.QuantityOnHand,s.ShelterName FROM Inventory i JOIN Shelter s USING(ShelterID) ORDER BY s.ShelterName,i.ItemName"
+        return [dict(r) for r in con.execute("SELECT i.InventoryID,i.ItemName,i.QuantityOnHand,s.ShelterName FROM Inventory i JOIN Shelter s USING(ShelterID) ORDER BY s.ShelterName,i.ItemName"
         ).fetchall()]

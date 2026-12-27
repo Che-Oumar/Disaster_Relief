@@ -4,7 +4,7 @@ from datetime import datetime
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "database" / "Disaster_Resources_DB.db"
-QUERIES_PATH = ROOT / "database" / "queries.sql"
+QUERIES_PATH = ROOT / "database" / "CRUD_operation_queries.sql"
 OBJECTS_PATH = ROOT / "database" / "implementation_objects.sql"
 LOG_DIR = ROOT / "docs"
 LOG_PATH = LOG_DIR / "query_execution_log.txt"

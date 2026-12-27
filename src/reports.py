@@ -1,8 +1,7 @@
-from src.db import connect,database_counts
+from src.db_connection import run_query, database_counts
+
 
 def generate_report(db_path=None):
-    with connect(db_path) as con:
-        low=[dict(r) for r in con.execute("SELECT * FROM vw_low_stock_inventory ORDER BY QuantityOnHand").fetchall()]
-        pending=[dict(r) for r in con.execute("SELECT * FROM vw_outstanding_requests ORDER BY RequestedOn").fetchall()]
-    return {"record_counts":database_counts(db_path) if db_path else database_counts(),
-            "low_stock_inventory":low,"outstanding_requests":pending}
+    low_stock = run_query("SELECT * FROM vw_low_stock_inventory ORDER BY QuantityOnHand, InventoryID", (), db_path)
+    pending = run_query("SELECT * FROM vw_outstanding_requests ORDER BY RequestedOn, RequestID", (), db_path)
+    return {"record_counts": database_counts(db_path), "low_stock_inventory": low_stock, "outstanding_requests": pending}

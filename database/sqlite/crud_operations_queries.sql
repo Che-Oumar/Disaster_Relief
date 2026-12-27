@@ -1,7 +1,8 @@
 -- Basic Queries
 
 -- communities
-SELECT CommunityID,CommunityName,Parish FROM Community;
+SELECT CommunityID,CommunityName,Parish 
+FROM Community;
 -- shelters
 SELECT
     s.ShelterName,
@@ -126,4 +127,3 @@ SELECT * FROM vw_low_stock_inventory;
 
 -- outstanding requests view
 SELECT * FROM vw_outstanding_requests;
-```
