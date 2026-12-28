@@ -1,82 +1,195 @@
-#Request CRUD operations for the Supabase PostgreSQL database
-from src.db import connect
+
+# Request operations using authenticated Supabase access.
+from src.db import get_client, require_role
 
 URGENCY = {"Low", "Medium", "High", "Critical"}
 STATUSES = {"Pending", "Fulfilled", "Cancelled"}
 
 
 def add_request(household_id, inventory_id, quantity, urgency="Medium"):
+    """Create a request. Coordinators and Field Volunteers only."""
+    require_role(["Coordinator", "Field"])
+
     if not isinstance(quantity, int) or isinstance(quantity, bool) or quantity <= 0:
         raise ValueError("Quantity must be a positive whole number.")
+
     if urgency not in URGENCY:
         raise ValueError("Invalid urgency.")
-    with connect() as con:
-        row = con.execute(
-            """INSERT INTO request
-               (householdid, inventoryid, quantityrequested, urgency)
-               VALUES (%s, %s, %s, %s)
-               RETURNING requestid""",
-            (household_id, inventory_id, quantity, urgency),
-        ).fetchone()
-        return row["requestid"]
+
+    result = get_client().table("request").insert({
+        "householdid": household_id,
+        "inventoryid": inventory_id,
+        "quantityrequested": quantity,
+        "urgency": urgency
+    }).execute()
+
+    return result.data[0]["requestid"]
 
 
 def search_requests(status=None, urgency=None, case_number=None):
-    sql = """SELECT r.requestid AS "RequestID",
-                    h.casenumber AS "CaseNumber",
-                    i.itemname AS "ItemName",
-                    r.quantityrequested AS "QuantityRequested",
-                    r.urgency AS "Urgency", r.status AS "Status",
-                    r.requestedon AS "RequestedOn"
-             FROM request r
-             JOIN household h USING (householdid)
-             JOIN inventory i USING (inventoryid)
-             WHERE TRUE"""
-    args = []
+    """Search requests available to Coordinators and Field Volunteers."""
+    require_role(["Coordinator", "Field"])
+
+    if status is not None and status not in STATUSES:
+        raise ValueError("Invalid status.")
+
+    if urgency is not None and urgency not in URGENCY:
+        raise ValueError("Invalid urgency.")
+
+    client = get_client()
+
+    query = (
+        client.table("request")
+        .select(
+            "requestid, householdid, inventoryid, quantityrequested, "
+            "urgency, status, requestedon, "
+            "inventory(itemname)"
+        )
+    )
+
     if status is not None:
-        if status not in STATUSES:
-            raise ValueError("Invalid status.")
-        sql += " AND r.status = %s"
-        args.append(status)
+        query = query.eq("status", status)
+
     if urgency is not None:
-        if urgency not in URGENCY:
-            raise ValueError("Invalid urgency.")
-        sql += " AND r.urgency = %s"
-        args.append(urgency)
+        query = query.eq("urgency", urgency)
+
+    query = query.order("requestedon", desc=True)
+
+    result = query.execute()
+
+    # Obtain household references through the restricted RPC.
     if case_number is not None:
-        sql += " AND h.casenumber = %s"
-        args.append(case_number)
-    sql += " ORDER BY r.requestedon DESC, r.requestid DESC"
-    with connect() as con:
-        return con.execute(sql, args).fetchall()
+        references = client.rpc(
+            "get_household_references", {}
+        ).execute().data
+
+        reference_ids = {
+            row["householdid"]: row["casenumber"]
+            for row in references
+        }
+
+        matching_ids = {
+            household_id
+            for household_id, reference in reference_ids.items()
+            if reference == case_number
+        }
+
+        result.data = [
+            row for row in result.data
+            if row["householdid"] in matching_ids
+        ]
+
+    # Coordinators can retrieve case numbers directly.
+    # Field Volunteers receive references through the RPC.
+    role = client.rpc("get_user_role", {}).execute().data
+
+    if role == "Coordinator":
+        household_ids = list({
+            row["householdid"] for row in result.data
+        })
+
+        if household_ids:
+            households = (
+                client.table("household")
+                .select("householdid, casenumber")
+                .in_("householdid", household_ids)
+                .execute()
+            )
+
+            references = {
+                row["householdid"]: row["casenumber"]
+                for row in households.data
+            }
+        else:
+            references = {}
+    else:
+        households = client.rpc(
+            "get_household_references", {}
+        ).execute().data
+
+        references = {
+            row["householdid"]: row["casenumber"]
+            for row in households
+        }
+
+    requests = []
+
+    for row in result.data:
+        requests.append({
+            "RequestID": row["requestid"],
+            "HouseholdID": row["householdid"],
+            "CaseNumber": references.get(row["householdid"], "Unavailable"),
+            "ItemName": row["inventory"]["itemname"],
+            "QuantityRequested": row["quantityrequested"],
+            "Urgency": row["urgency"],
+            "Status": row["status"],
+            "RequestedOn": row["requestedon"]
+        })
+
+    return requests
 
 
 def update_request_status(request_id, new_status):
+    """Update request status. Coordinators only."""
+    require_role(["Coordinator"])
+
     if new_status not in STATUSES:
         raise ValueError("Invalid status.")
-    with connect() as con:
-        row = con.execute(
-            "UPDATE request SET status = %s WHERE requestid = %s RETURNING requestid",
-            (new_status, request_id),
-        ).fetchone()
-        if row is None:
-            raise LookupError("Request not found.")
+
+    if new_status == "Fulfilled":
+        raise ValueError(
+            "Request status is automatically updated by distributions."
+        )
+
+    result = (
+        get_client()
+        .table("request")
+        .update({"status": new_status})
+        .eq("requestid", request_id)
+        .execute()
+    )
+
+    if not result.data:
+        raise LookupError("Request not found.")
+
     return True
 
 
 def delete_request(request_id):
-    with connect() as con:
-        request = con.execute(
-            "SELECT status FROM request WHERE requestid = %s", (request_id,)
-        ).fetchone()
-        if request is None:
-            raise LookupError("Request not found.")
-        if request["status"] != "Pending":
-            raise ValueError("Only pending requests can be deleted.")
-        distribution = con.execute(
-            "SELECT 1 FROM distribution WHERE requestid = %s LIMIT 1", (request_id,)
-        ).fetchone()
-        if distribution is not None:
-            raise ValueError("Unable to delete a request with recorded distributions.")
-        con.execute("DELETE FROM request WHERE requestid = %s", (request_id,))
+    """Delete a pending request. Coordinators only."""
+    require_role(["Coordinator"])
+
+    client = get_client()
+
+    request = (
+        client.table("request")
+        .select("status")
+        .eq("requestid", request_id)
+        .maybe_single()
+        .execute()
+    )
+
+    if request.data is None:
+        raise LookupError("Request not found.")
+
+    if request.data["status"] != "Pending":
+        raise ValueError("Only pending requests can be deleted.")
+
+    distributions = (
+        client.table("distribution")
+        .select("distributionid")
+        .eq("requestid", request_id)
+        .limit(1)
+        .execute()
+    )
+
+    if distributions.data:
+        raise ValueError(
+            "Unable to delete a request with recorded distributions."
+        )
+
+    client.table("request").delete().eq(
+        "requestid", request_id
+    ).execute()
+
     return True

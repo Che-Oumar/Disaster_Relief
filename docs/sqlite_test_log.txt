@@ -1,0 +1,12 @@
+DISASTER RELIEF - SQLITE PROTOTYPE TEST LOG
+Execution date: 2026-12-27 17:37:10
+Database: database/sqlite/Disaster_Resources_DB.db
+
+SCRIPT: implementation_objects.sql
+Executed successfully.
+
+SCRIPT: initial_queries.sql
+Executed successfully.
+
+SCRIPT: crud_operations.sql
+Executed successfully.

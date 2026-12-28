@@ -1,0 +1,67 @@
+DISASTER RELIEF MANAGEMENT SYSTEM
+SUPABASE AUTHENTICATION AND RLS TEST LOG
+
+Test Date: 27 December 2026
+
+1. AUTHENTICATION TESTS
+
+Coordinator account: PASS
+Warehouse account: PASS
+Field Volunteer account: PASS
+Administrator account: PASS
+
+All four accounts successfully authenticated.
+The get_user_role() function correctly identified
+each account's role.
+
+2. HOUSEHOLD PRIVACY TESTS
+
+Coordinator:
+- Retrieved 5 private household records.
+- Result: PASS
+
+Warehouse:
+- Retrieved 0 private household records.
+- Result: PASS
+
+Field Volunteer:
+- Retrieved 0 private household records.
+- Result: PASS
+
+Administrator:
+- Retrieved 0 private household records.
+- Result: PASS
+
+3. HOUSEHOLD REFERENCE TEST
+
+Field Volunteer:
+- Retrieved 75 household references.
+- References contained household IDs and case numbers.
+- Private household information was not exposed.
+- Result: PASS
+
+4. INVENTORY ACCESS TESTS
+
+Coordinator:
+- Retrieved 5 inventory records.
+- Result: PASS
+
+Warehouse:
+- Retrieved 5 inventory records.
+- Result: PASS
+
+Field Volunteer:
+- Retrieved 5 inventory records.
+- Result: PASS
+
+Administrator:
+- Inventory access was not granted.
+- Result: As expected.
+
+5. OVERALL RESULT
+
+All authentication and tested read-access
+permissions behaved as expected.
+
+RLS successfully restricted private household
+information according to the tested roles.

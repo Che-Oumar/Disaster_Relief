@@ -5,7 +5,7 @@ from datetime import datetime
 
 ROOT = Path(__file__).resolve().parents[1]
 SQLITE_DIR = ROOT / "database" / "sqlite"
-DB_PATH = SQLITE_DIR / "Disaster_Resources_DB.db"
+DB_PATH = ROOT / "database" / "Disaster_Resources_DB.db"
 OBJECTS_PATH = SQLITE_DIR / "implementation_objects.sql"
 INITIAL_QUERIES = SQLITE_DIR / "initial_queries.sql"
 CRUD_QUERIES = SQLITE_DIR / "crud_operations.sql"
@@ -37,6 +37,7 @@ def main():
             log.write("Database: database/sqlite/Disaster_Resources_DB.db\n")
             run_script(con, OBJECTS_PATH, log)
             run_script(con, INITIAL_QUERIES, log)
+
             # CRUD file contains its own BEGIN/ROLLBACK test transaction.
             run_script(con, CRUD_QUERIES, log)
         print(f"SQLite test log saved to: {LOG_PATH}")

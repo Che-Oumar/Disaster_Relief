@@ -77,9 +77,7 @@ CREATE TABLE Request (
         CHECK (Urgency IN ('Low', 'Medium', 'High', 'Critical')),
     Status VARCHAR(12) NOT NULL DEFAULT 'Pending'
         CHECK (Status IN ('Pending', 'Fulfilled', 'Cancelled')),
-    RequestedOn DATE NOT NULL DEFAULT CURRENT_DATE,
-    CONSTRAINT uq_request_household_item_date
-        UNIQUE (HouseholdID, InventoryID, RequestedOn)
+    RequestedOn DATE NOT NULL DEFAULT CURRENT_DATE
 );
 
 CREATE TABLE Distribution (

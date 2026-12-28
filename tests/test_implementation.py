@@ -15,10 +15,10 @@ class SQLitePrototypeTests(unittest.TestCase):
         self.connection = sqlite3.connect(self.db_path)
         self.connection.row_factory = sqlite3.Row
         self.connection.execute("PRAGMA foreign_keys = ON")
-        self.connection.executescript((SQLITE_DIR / "schema.sql").read_text(encoding="utf-8"))
+        self.connection.executescript((SQLITE_DIR / "sqlite_schema.sql").read_text(encoding="utf-8"))
         self.connection.executescript((SQLITE_DIR / "sample_data.sql").read_text(encoding="utf-8"))
-        self.connection.executescript((SQLITE_DIR / "implementation_objects.sql").read_text(encoding="utf-8"))
-
+        self.connection.executescript((ROOT / "database" / "implementation_objects.sql").read_text(encoding="utf-8"))
+        
     def tearDown(self):
         self.connection.close()
         self.temp.cleanup()
