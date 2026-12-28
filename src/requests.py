@@ -1,6 +1,6 @@
 
 # Request operations using authenticated Supabase access.
-from src.db import get_client, require_role
+from src.db import get_client, require_role, get_role
 
 URGENCY = {"Low", "Medium", "High", "Critical"}
 STATUSES = {"Pending", "Fulfilled", "Cancelled"}
@@ -57,60 +57,25 @@ def search_requests(status=None, urgency=None, case_number=None):
 
     result = query.execute()
 
-    # Obtain household references through the restricted RPC.
+    # Coordinators read case numbers directly; Field Volunteers use the
+    # restricted RPC, which returns nothing for any other role.
+    if get_role() == "Coordinator":
+        households = (
+            client.table("household")
+            .select("householdid, casenumber")
+            .execute()
+            .data
+        )
+    else:
+        households = client.rpc("get_household_references", {}).execute().data
+
+    references = {row["householdid"]: row["casenumber"] for row in households}
+
     if case_number is not None:
-        references = client.rpc(
-            "get_household_references", {}
-        ).execute().data
-
-        reference_ids = {
-            row["householdid"]: row["casenumber"]
-            for row in references
-        }
-
-        matching_ids = {
-            household_id
-            for household_id, reference in reference_ids.items()
-            if reference == case_number
-        }
-
         result.data = [
             row for row in result.data
-            if row["householdid"] in matching_ids
+            if references.get(row["householdid"]) == case_number
         ]
-
-    # Coordinators can retrieve case numbers directly.
-    # Field Volunteers receive references through the RPC.
-    role = client.rpc("get_user_role", {}).execute().data
-
-    if role == "Coordinator":
-        household_ids = list({
-            row["householdid"] for row in result.data
-        })
-
-        if household_ids:
-            households = (
-                client.table("household")
-                .select("householdid, casenumber")
-                .in_("householdid", household_ids)
-                .execute()
-            )
-
-            references = {
-                row["householdid"]: row["casenumber"]
-                for row in households.data
-            }
-        else:
-            references = {}
-    else:
-        households = client.rpc(
-            "get_household_references", {}
-        ).execute().data
-
-        references = {
-            row["householdid"]: row["casenumber"]
-            for row in households
-        }
 
     requests = []
 
@@ -169,7 +134,7 @@ def delete_request(request_id):
         .execute()
     )
 
-    if request.data is None:
+    if request is None or request.data is None:
         raise LookupError("Request not found.")
 
     if request.data["status"] != "Pending":

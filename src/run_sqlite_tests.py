@@ -34,7 +34,7 @@ def main():
         with LOG_PATH.open("w", encoding="utf-8") as log:
             log.write("DISASTER RELIEF - SQLITE PROTOTYPE TEST LOG\n")
             log.write(f"Execution date: {datetime.now():%Y-%m-%d %H:%M:%S}\n")
-            log.write("Database: database/sqlite/Disaster_Resources_DB.db\n")
+            log.write("Database: database/Disaster_Resources_DB.db\n")
             run_script(con, OBJECTS_PATH, log)
             run_script(con, INITIAL_QUERIES, log)
 

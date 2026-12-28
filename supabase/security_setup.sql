@@ -413,3 +413,129 @@ SET search_path = pg_catalog, public;
 -- Prevent direct API execution of the internal status function.
 REVOKE ALL ON FUNCTION public.fn_refresh_request_status(INTEGER)
 FROM PUBLIC, anon, authenticated;
+
+
+-- =========================================================
+-- 16. REPORT VIEWS
+-- Section 4 revokes access to views too, so grant it back.
+-- =========================================================
+
+-- Uses the caller's own row level security.
+ALTER VIEW public.vw_low_stock_inventory SET (security_invoker = true);
+
+-- Field volunteers cannot read household rows, so this view runs as its
+-- owner, filters by role and shows contact names to Coordinators only.
+CREATE OR REPLACE VIEW public.vw_outstanding_requests AS
+SELECT
+    r.requestid,
+    r.requestedon,
+    r.quantityrequested,
+    r.urgency,
+    r.status,
+    h.casenumber,
+    CASE WHEN (SELECT public.get_user_role()) = 'Coordinator'
+         THEN h.contactname END::VARCHAR(120) AS contactname,
+    c.communityname,
+    i.itemname,
+    s.sheltername
+FROM public.request r
+JOIN public.household h ON h.householdid = r.householdid
+JOIN public.community c ON c.communityid = h.communityid
+JOIN public.inventory i ON i.inventoryid = r.inventoryid
+JOIN public.shelter s ON s.shelterid = i.shelterid
+WHERE r.status = 'Pending'
+  AND (SELECT public.get_user_role()) IN ('Coordinator', 'Field');
+
+GRANT SELECT ON public.vw_low_stock_inventory,
+                public.vw_outstanding_requests
+TO authenticated;
+
+
+-- =========================================================
+-- 17. CURRENT VOLUNTEER ID (used by the Python app)
+-- =========================================================
+
+CREATE OR REPLACE FUNCTION public.get_current_volunteer_id()
+RETURNS INTEGER
+LANGUAGE SQL
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+    SELECT v.volunteerid
+    FROM public.volunteer AS v
+    WHERE v.auth_user_id = (SELECT auth.uid())
+      AND v.isactive = TRUE;
+$$;
+
+REVOKE ALL ON FUNCTION public.get_current_volunteer_id()
+FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.get_current_volunteer_id()
+TO authenticated;
+
+
+-- =========================================================
+-- 18. RECORDS MUST BE UNDER YOUR OWN VOLUNTEER ID
+-- RESTRICTIVE policies apply on top of the role policies.
+-- =========================================================
+
+DROP POLICY IF EXISTS "donation_own_id" ON public.donation;
+CREATE POLICY "donation_own_id" ON public.donation
+AS RESTRICTIVE FOR INSERT TO authenticated
+WITH CHECK (volunteerid = (SELECT public.get_current_volunteer_id()));
+
+DROP POLICY IF EXISTS "distribution_own_id" ON public.distribution;
+CREATE POLICY "distribution_own_id" ON public.distribution
+AS RESTRICTIVE FOR INSERT TO authenticated
+WITH CHECK (volunteerid = (SELECT public.get_current_volunteer_id()));
+
+-- The recorded volunteer cannot be changed afterwards.
+REVOKE UPDATE ON public.donation, public.distribution FROM authenticated;
+GRANT UPDATE (inventoryid, donorname, quantity, receivedon)
+ON public.donation TO authenticated;
+GRANT UPDATE (requestid, quantity, distributedon)
+ON public.distribution TO authenticated;
+
+
+-- =========================================================
+-- 19. REQUEST INTEGRITY
+-- =========================================================
+
+DROP POLICY IF EXISTS "request_new_pending" ON public.request;
+CREATE POLICY "request_new_pending" ON public.request
+AS RESTRICTIVE FOR INSERT TO authenticated
+WITH CHECK (status = 'Pending');
+
+CREATE OR REPLACE FUNCTION public.fn_guard_request()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+    v_total BIGINT;
+BEGIN
+    SELECT COALESCE(SUM(d.quantity), 0) INTO v_total
+    FROM public.distribution AS d
+    WHERE d.requestid = OLD.requestid;
+
+    IF v_total > 0 AND NEW.inventoryid <> OLD.inventoryid THEN
+        RAISE EXCEPTION 'Cannot change the item after distribution.';
+    END IF;
+
+    IF NEW.status = 'Fulfilled' AND v_total < NEW.quantityrequested THEN
+        RAISE EXCEPTION 'Only distributions can fulfil a request.';
+    END IF;
+
+    RETURN NEW;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.fn_guard_request()
+FROM PUBLIC, anon, authenticated;
+
+DROP TRIGGER IF EXISTS trg_request_guard ON public.request;
+CREATE TRIGGER trg_request_guard
+BEFORE UPDATE ON public.request
+FOR EACH ROW
+EXECUTE FUNCTION public.fn_guard_request();
