@@ -1,13 +1,8 @@
 
--- =========================================================
 -- DISASTER RELIEF MANAGEMENT SYSTEM
 -- SUPABASE AUTHENTICATION AND ROW LEVEL SECURITY
--- =========================================================
 
-
--- =========================================================
 -- 1. LINK VOLUNTEERS TO SUPABASE AUTH USERS
--- =========================================================
 
 ALTER TABLE public.volunteer
 ADD COLUMN IF NOT EXISTS auth_user_id UUID UNIQUE
@@ -15,9 +10,7 @@ REFERENCES auth.users(id)
 ON DELETE SET NULL;
 
 
--- =========================================================
 -- 2. CREATE ROLE-CHECKING FUNCTION
--- =========================================================
 
 CREATE OR REPLACE FUNCTION public.get_user_role()
 RETURNS TEXT
@@ -49,9 +42,7 @@ GRANT EXECUTE ON FUNCTION public.get_user_role()
 TO authenticated;
 
 
--- =========================================================
 -- 3. ENABLE ROW LEVEL SECURITY ON ALL EIGHT TABLES
--- =========================================================
 
 ALTER TABLE public.community ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.household ENABLE ROW LEVEL SECURITY;
@@ -63,9 +54,7 @@ ALTER TABLE public.request ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.distribution ENABLE ROW LEVEL SECURITY;
 
 
--- =========================================================
 -- 4. SET TABLE AND SEQUENCE PERMISSIONS
--- =========================================================
 
 GRANT USAGE ON SCHEMA public TO authenticated;
 
@@ -112,10 +101,8 @@ GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public
 TO authenticated;
 
 
--- =========================================================
 -- 5. REMOVE EXISTING POLICIES
 -- Makes this script safe to run again.
--- =========================================================
 
 DROP POLICY IF EXISTS "community_read"
 ON public.community;
@@ -136,6 +123,10 @@ DROP POLICY IF EXISTS "inventory_read"
 ON public.inventory;
 
 DROP POLICY IF EXISTS "inventory_manage"
+ON public.inventory;
+
+-- Remove the previous permissive inventory policy.
+DROP POLICY IF EXISTS "Authenticated users can view inventory"
 ON public.inventory;
 
 DROP POLICY IF EXISTS "donation_manage"
@@ -160,10 +151,8 @@ DROP POLICY IF EXISTS "distribution_manage"
 ON public.distribution;
 
 
--- =========================================================
 -- 6. COMMUNITY POLICIES
 -- All four roles can view communities.
--- =========================================================
 
 CREATE POLICY "community_read"
 ON public.community
@@ -175,11 +164,9 @@ USING (
 );
 
 
--- =========================================================
 -- 7. SHELTER POLICIES
 -- All four roles can view shelters.
 -- Coordinators can manage shelters.
--- =========================================================
 
 CREATE POLICY "shelter_read"
 ON public.shelter
@@ -202,11 +189,9 @@ WITH CHECK (
 );
 
 
--- =========================================================
 -- 8. HOUSEHOLD POLICIES
 -- Only coordinators can directly access household records.
 -- Field volunteers use the restricted function below.
--- =========================================================
 
 CREATE POLICY "household_coordinator_access"
 ON public.household
@@ -220,10 +205,8 @@ WITH CHECK (
 );
 
 
--- =========================================================
 -- 9. VOLUNTEER POLICIES
 -- Coordinators and administrators can manage volunteers.
--- =========================================================
 
 CREATE POLICY "volunteer_manage"
 ON public.volunteer
@@ -239,11 +222,9 @@ WITH CHECK (
 );
 
 
--- =========================================================
 -- 10. INVENTORY POLICIES
 -- All operational roles can view inventory.
 -- Coordinators and warehouse volunteers can manage it.
--- =========================================================
 
 CREATE POLICY "inventory_read"
 ON public.inventory
@@ -268,10 +249,8 @@ WITH CHECK (
 );
 
 
--- =========================================================
 -- 11. DONATION POLICIES
 -- Coordinators and warehouse volunteers manage donations.
--- =========================================================
 
 CREATE POLICY "donation_manage"
 ON public.donation
@@ -287,12 +266,10 @@ WITH CHECK (
 );
 
 
--- =========================================================
 -- 12. REQUEST POLICIES
 -- Coordinators and field volunteers can view requests.
 -- Both can create requests.
 -- Only coordinators can update or delete requests.
--- =========================================================
 
 CREATE POLICY "request_read"
 ON public.request
@@ -324,11 +301,9 @@ WITH CHECK (
 );
 
 
--- =========================================================
 -- 13. DISTRIBUTION POLICIES
 -- Coordinators and field volunteers can view and record
 -- distributions. Only coordinators can update or delete.
--- =========================================================
 
 CREATE POLICY "distribution_read"
 ON public.distribution
@@ -360,11 +335,9 @@ WITH CHECK (
 );
 
 
--- =========================================================
 -- 14. FIELD VOLUNTEER HOUSEHOLD REFERENCE FUNCTION
 -- Returns only HouseholdID and CaseNumber.
 -- Does not expose names, phone numbers or addresses.
--- =========================================================
 
 CREATE OR REPLACE FUNCTION public.get_household_references()
 RETURNS TABLE (
@@ -388,11 +361,9 @@ GRANT EXECUTE ON FUNCTION public.get_household_references()
 TO authenticated;
 
 
--- =========================================================
 -- 15. SECURE TRIGGER FUNCTION EXECUTION
 -- Allow database triggers to update protected records
 -- without giving volunteers direct update permissions.
--- =========================================================
 
 ALTER FUNCTION public.fn_add_donation_to_inventory()
 SECURITY DEFINER
@@ -415,10 +386,8 @@ REVOKE ALL ON FUNCTION public.fn_refresh_request_status(INTEGER)
 FROM PUBLIC, anon, authenticated;
 
 
--- =========================================================
 -- 16. REPORT VIEWS
 -- Section 4 revokes access to views too, so grant it back.
--- =========================================================
 
 -- Uses the caller's own row level security.
 ALTER VIEW public.vw_low_stock_inventory SET (security_invoker = true);
@@ -451,9 +420,7 @@ GRANT SELECT ON public.vw_low_stock_inventory,
 TO authenticated;
 
 
--- =========================================================
 -- 17. CURRENT VOLUNTEER ID (used by the Python app)
--- =========================================================
 
 CREATE OR REPLACE FUNCTION public.get_current_volunteer_id()
 RETURNS INTEGER
@@ -470,14 +437,13 @@ $$;
 
 REVOKE ALL ON FUNCTION public.get_current_volunteer_id()
 FROM PUBLIC, anon;
+
 GRANT EXECUTE ON FUNCTION public.get_current_volunteer_id()
 TO authenticated;
 
 
--- =========================================================
 -- 18. RECORDS MUST BE UNDER YOUR OWN VOLUNTEER ID
 -- RESTRICTIVE policies apply on top of the role policies.
--- =========================================================
 
 DROP POLICY IF EXISTS "donation_own_id" ON public.donation;
 CREATE POLICY "donation_own_id" ON public.donation
@@ -497,9 +463,7 @@ GRANT UPDATE (requestid, quantity, distributedon)
 ON public.distribution TO authenticated;
 
 
--- =========================================================
 -- 19. REQUEST INTEGRITY
--- =========================================================
 
 DROP POLICY IF EXISTS "request_new_pending" ON public.request;
 CREATE POLICY "request_new_pending" ON public.request
@@ -568,9 +532,7 @@ FOR EACH ROW
 EXECUTE FUNCTION public.fn_guard_request();
 
 
--- =========================================================
 -- 20. STOCK, DONATION AND COORDINATOR RESTRICTIONS
--- =========================================================
 
 -- Stock changes only through donations and distributions (the triggers).
 REVOKE UPDATE ON public.inventory FROM authenticated;

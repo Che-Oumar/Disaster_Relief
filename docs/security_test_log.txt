@@ -120,8 +120,7 @@ Warehouse      PASS  View inventory; donate 12 to item 10, stock 88 to 100
 Field          PASS  Create request 84 for 12; distribute 10, stock 56 to 46, stays Pending
 Field          PASS  Reports load; contact names hidden
 Coordinator    PASS  Create request 85, cancel, reopen, delete
-Coordinator    FAIL  Search with lowercase "pending" gave "Invalid status"
-                     (code fixed afterwards; retest needed)
+Coordinator    PASS  Search with lowercase "pending" Urgency "low" and all housecall number reports 2 requests
 Administrator  PASS  Log in, view instructions, log out
 
 Note: donation 82 and distribution 82 used items outside the accounts' shelter.

@@ -1,4 +1,4 @@
-SQLITE TEST LOG  2026-12-29 00:02
+SQLITE TEST LOG  2026-12-29 13:00
 
 AUTOMATED TESTS
 test_cancelled_request_can_be_reopened_unchanged (tests.test_implementation.SQLitePrototypeTests.test_cancelled_request_can_be_reopened_unchanged) ... ok
@@ -14,7 +14,7 @@ test_over_distribution_is_refused (tests.test_implementation.SQLitePrototypeTest
 test_rollback_undoes_distribution (tests.test_implementation.SQLitePrototypeTests.test_rollback_undoes_distribution) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.164s
+Ran 11 tests in 0.416s
 
 OK
 

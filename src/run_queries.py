@@ -1,9 +1,10 @@
+### Query execution for SQLite database with logging 
 from pathlib import Path
 import sqlite3
 from datetime import datetime
 
 ROOT = Path(__file__).resolve().parents[1]
-DB_PATH = ROOT / "database" / "Disaster_Resources_DB.db"
+DB_PATH = ROOT / "database" / "sqlite" / "Disaster_Resources_DB.db"
 QUERIES_PATH = ROOT / "database" / "sqlite" / "initial_queries.sql"
 OBJECTS_PATH = ROOT / "database" / "sqlite" / "implementation_objects.sql"
 LOG_DIR = ROOT / "docs"

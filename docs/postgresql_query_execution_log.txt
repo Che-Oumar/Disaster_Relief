@@ -1,0 +1,1208 @@
+DISASTER RELIEF MANAGEMENT SYSTEM
+POSTGRESQL QUERY EXECUTION LOG
+Execution date: 2026-12-29 13:51:45
+Database: Supabase PostgreSQL
+SQL file: database/postgre/business_queries.sql
+==========================================================================================
+
+------------------------------------------------------------------------------------------
+QUERY 1: 18 business queries / DO NOT PASTE ALL IN POSTGRESQL TOOL AS IT CUTS THEM OFF OFTEN (* -LIKES TO CUT OFF) / 1. List registered communities
+------------------------------------------------------------------------------------------
+SQL EXECUTED:
+SELECT CommunityID, CommunityName, Parish
+FROM Community
+ORDER BY Parish, CommunityName;
+
+QUERY RESULTS:
+communityid | communityname      | parish      
+------------+--------------------+-------------
+24          | Cotton Point       | Saint George
+12          | Frangipani Estate  | Saint George
+72          | Harbour View       | Saint George
+18          | Mango Point        | Saint George
+36          | Palm Point         | Saint George
+6           | Pelican Heights    | Saint George
+48          | River Bay          | Saint George
+42          | River Heights      | Saint George
+60          | Sugar Estate       | Saint George
+54          | Tamarind Bay       | Saint George
+30          | Tamarind Gardens   | Saint George
+66          | Tamarind View      | Saint George
+37          | Breadfruit Heights | Saint John  
+55          | Breadfruit Point   | Saint John  
+67          | Breadfruit View    | Saint John  
+73          | Cotton Grove       | Saint John  
+1           | Frangipani Bay     | Saint John  
+19          | Harbour Estate     | Saint John  
+43          | Mango Village      | Saint John  
+13          | Palm Gardens       | Saint John  
+7           | Palm Heights       | Saint John  
+61          | Palm Village       | Saint John  
+25          | Pelican Gardens    | Saint John  
+49          | Silver View        | Saint John  
+31          | Sugar Heights      | Saint John  
+38          | Coral Grove        | Saint Mary  
+2           | Cotton Bay         | Saint Mary  
+32          | Harbour Heights    | Saint Mary  
+26          | Harbour Village    | Saint Mary  
+8           | Mango Bay          | Saint Mary  
+68          | Ocean Grove        | Saint Mary  
+62          | Palm Estate        | Saint Mary  
+20          | Palm Grove         | Saint Mary  
+44          | Pelican Estate     | Saint Mary  
+56          | River Estate       | Saint Mary  
+14          | Silver Village     | Saint Mary  
+74          | Sugar Point        | Saint Mary  
+50          | Sunset Estate      | Saint Mary  
+9           | Breadfruit Bay     | Saint Paul  
+39          | Coral Estate       | Saint Paul  
+3           | Coral Gardens      | Saint Paul  
+33          | Coral View         | Saint Paul  
+51          | Cotton Heights     | Saint Paul  
+63          | Harbour Bay        | Saint Paul  
+45          | Mango Gardens      | Saint Paul  
+15          | Ocean Heights      | Saint Paul  
+69          | Ocean Village      | Saint Paul  
+57          | Silver Gardens     | Saint Paul  
+21          | Silver Heights     | Saint Paul  
+75          | Sunset Grove       | Saint Paul  
+27          | Tamarind Grove     | Saint Paul  
+70          | Cedar Gardens      | Saint Peter 
+46          | Cedar Heights      | Saint Peter 
+58          | Cedar Point        | Saint Peter 
+16          | Cedar View         | Saint Peter 
+40          | Coral Bay          | Saint Peter 
+4           | Coral Point        | Saint Peter 
+22          | Coral Village      | Saint Peter 
+28          | Cotton View        | Saint Peter 
+34          | Ocean Estate       | Saint Peter 
+52          | River Grove        | Saint Peter 
+10          | Sunset Point       | Saint Peter 
+64          | Tamarind Estate    | Saint Peter 
+71          | Cedar Village      | Saint Philip
+5           | Frangipani Point   | Saint Philip
+23          | Harbour Gardens    | Saint Philip
+41          | Mango Grove        | Saint Philip
+65          | Mango Heights      | Saint Philip
+29          | Palm View          | Saint Philip
+35          | Pelican Point      | Saint Philip
+17          | Pelican Village    | Saint Philip
+59          | Silver Grove       | Saint Philip
+47          | Sugar Bay          | Saint Philip
+11          | Tamarind Heights   | Saint Philip
+53          | Tamarind Point     | Saint Philip
+
+Rows returned: 75
+STATUS: SUCCESS
+
+------------------------------------------------------------------------------------------
+QUERY 2: 2. Show shelters and their communities *
+------------------------------------------------------------------------------------------
+SQL EXECUTED:
+SELECT s.ShelterName, s.Capacity, s.isOpen, c.CommunityName, c.Parish
+FROM Shelter s
+JOIN Community c ON c.CommunityID = s.CommunityID
+ORDER BY c.CommunityName;
+
+QUERY RESULTS:
+sheltername                              | capacity | isopen | communityname      | parish      
+-----------------------------------------+----------+--------+--------------------+-------------
+Breadfruit Bay Community Centre          | 120      | False  | Breadfruit Bay     | Saint Paul  
+Breadfruit Heights Sports Complex        | 205      | True   | Breadfruit Heights | Saint John  
+Breadfruit Point Parish Shelter          | 75       | True   | Breadfruit Point   | Saint John  
+Breadfruit View Church Hall              | 135      | True   | Breadfruit View    | Saint John  
+Cedar Gardens Community Centre           | 115      | True   | Cedar Gardens      | Saint Peter 
+Cedar Heights Parish Shelter             | 110      | True   | Cedar Heights      | Saint Peter 
+Cedar Point Community Centre             | 140      | True   | Cedar Point        | Saint Peter 
+Cedar View Community Centre              | 245      | True   | Cedar View         | Saint Peter 
+Cedar Village Sports Complex             | 155      | True   | Cedar Village      | Saint Philip
+Coral Bay Community Centre               | 230      | True   | Coral Bay          | Saint Peter 
+Coral Estate Community Centre            | 140      | True   | Coral Estate       | Saint Paul  
+Coral Gardens Community Centre           | 225      | True   | Coral Gardens      | Saint Paul  
+Coral Grove Primary School Shelter       | 230      | True   | Coral Grove        | Saint Mary  
+Coral Point Parish Shelter               | 95       | True   | Coral Point        | Saint Peter 
+Coral View Primary School Shelter        | 180      | True   | Coral View         | Saint Paul  
+Coral Village Community Centre           | 70       | True   | Coral Village      | Saint Peter 
+Cotton Bay Church Hall                   | 80       | True   | Cotton Bay         | Saint Mary  
+Cotton Grove Parish Shelter              | 195      | True   | Cotton Grove       | Saint John  
+Cotton Heights Parish Shelter            | 80       | True   | Cotton Heights     | Saint Paul  
+Cotton Point Sports Complex              | 150      | True   | Cotton Point       | Saint George
+Cotton View Community Centre             | 35       | True   | Cotton View        | Saint Peter 
+Frangipani Bay Church Hall               | 160      | True   | Frangipani Bay     | Saint John  
+Frangipani Estate Primary School Shelter | 35       | True   | Frangipani Estate  | Saint George
+Frangipani Point Church Hall             | 240      | True   | Frangipani Point   | Saint Philip
+Harbour Bay Parish Shelter               | 135      | False  | Harbour Bay        | Saint Paul  
+Harbour Estate Community Centre          | 125      | True   | Harbour Estate     | Saint John  
+Harbour Gardens Church Hall              | 35       | True   | Harbour Gardens    | Saint Philip
+Harbour Heights Church Hall              | 45       | True   | Harbour Heights    | Saint Mary  
+Harbour View Sports Complex              | 135      | False  | Harbour View       | Saint George
+Harbour Village Parish Shelter           | 35       | True   | Harbour Village    | Saint Mary  
+Mango Bay Community Centre               | 190      | True   | Mango Bay          | Saint Mary  
+Mango Gardens Community Centre           | 55       | False  | Mango Gardens      | Saint Paul  
+Mango Grove Church Hall                  | 200      | True   | Mango Grove        | Saint Philip
+Mango Heights Church Hall                | 140      | True   | Mango Heights      | Saint Philip
+Mango Point Sports Complex               | 35       | False  | Mango Point        | Saint George
+Mango Village Parish Shelter             | 125      | True   | Mango Village      | Saint John  
+Ocean Estate Parish Shelter              | 75       | True   | Ocean Estate       | Saint Peter 
+Ocean Grove Sports Complex               | 110      | True   | Ocean Grove        | Saint Mary  
+Ocean Heights Church Hall                | 220      | True   | Ocean Heights      | Saint Paul  
+Ocean Village Church Hall                | 100      | True   | Ocean Village      | Saint Paul  
+Palm Estate Primary School Shelter       | 80       | True   | Palm Estate        | Saint Mary  
+Palm Gardens Parish Shelter              | 210      | True   | Palm Gardens       | Saint John  
+Palm Grove Community Centre              | 200      | True   | Palm Grove         | Saint Mary  
+Palm Heights Community Centre            | 140      | True   | Palm Heights       | Saint John  
+Palm Point Primary School Shelter        | 145      | False  | Palm Point         | Saint George
+Palm View Sports Complex                 | 110      | True   | Palm View          | Saint Philip
+Palm Village Community Centre            | 185      | True   | Palm Village       | Saint John  
+Pelican Estate Sports Complex            | 200      | True   | Pelican Estate     | Saint Mary  
+Pelican Gardens Sports Complex           | 240      | True   | Pelican Gardens    | Saint John  
+Pelican Heights Church Hall              | 60       | True   | Pelican Heights    | Saint George
+Pelican Point Church Hall                | 100      | True   | Pelican Point      | Saint Philip
+Pelican Village Church Hall              | 150      | True   | Pelican Village    | Saint Philip
+River Bay Church Hall                    | 200      | True   | River Bay          | Saint George
+River Estate Community Centre            | 130      | True   | River Estate       | Saint Mary  
+River Grove Primary School Shelter       | 130      | True   | River Grove        | Saint Peter 
+River Heights Community Centre           | 35       | True   | River Heights      | Saint George
+Silver Gardens Community Centre          | 150      | True   | Silver Gardens     | Saint Paul  
+Silver Grove Parish Shelter              | 195      | True   | Silver Grove       | Saint Philip
+Silver Heights Community Centre          | 65       | True   | Silver Heights     | Saint Paul  
+Silver View Sports Complex               | 90       | True   | Silver View        | Saint John  
+Silver Village Sports Complex            | 220      | True   | Silver Village     | Saint Mary  
+Sugar Bay Parish Shelter                 | 240      | True   | Sugar Bay          | Saint Philip
+Sugar Estate Sports Complex              | 215      | True   | Sugar Estate       | Saint George
+Sugar Heights Parish Shelter             | 110      | True   | Sugar Heights      | Saint John  
+Sugar Point Church Hall                  | 45       | True   | Sugar Point        | Saint Mary  
+Sunset Estate Parish Shelter             | 235      | True   | Sunset Estate      | Saint Mary  
+Sunset Grove Church Hall                 | 205      | True   | Sunset Grove       | Saint Paul  
+Sunset Point Church Hall                 | 50       | True   | Sunset Point       | Saint Peter 
+Tamarind Bay Church Hall                 | 50       | False  | Tamarind Bay       | Saint George
+Tamarind Estate Church Hall              | 85       | True   | Tamarind Estate    | Saint Peter 
+Tamarind Gardens Parish Shelter          | 55       | True   | Tamarind Gardens   | Saint George
+Tamarind Grove Parish Shelter            | 155      | False  | Tamarind Grove     | Saint Paul  
+Tamarind Heights Church Hall             | 160      | True   | Tamarind Heights   | Saint Philip
+Tamarind Point Community Centre          | 65       | True   | Tamarind Point     | Saint Philip
+Tamarind View Primary School Shelter     | 170      | True   | Tamarind View      | Saint George
+
+Rows returned: 75
+STATUS: SUCCESS
+
+------------------------------------------------------------------------------------------
+QUERY 3: 3. Show current inventory at each shelter
+------------------------------------------------------------------------------------------
+SQL EXECUTED:
+SELECT s.ShelterName, i.ItemName, i.QuantityOnHand
+FROM Inventory i
+JOIN Shelter s ON s.ShelterID = i.ShelterID
+ORDER BY s.ShelterName, i.ItemName;
+
+QUERY RESULTS:
+sheltername                              | itemname          | quantityonhand
+-----------------------------------------+-------------------+---------------
+Breadfruit Bay Community Centre          | Blanket           | 44            
+Breadfruit Bay Community Centre          | Tarpaulin         | 87            
+Breadfruit Bay Community Centre          | Water Container   | 91            
+Cedar View Community Centre              | Canned Food       | 32            
+Cedar View Community Centre              | First Aid Kit     | 1             
+Cedar View Community Centre              | Sleeping Mat      | 61            
+Coral Gardens Community Centre           | Batteries         | 80            
+Coral Gardens Community Centre           | Cleaning Supplies | 80            
+Coral Gardens Community Centre           | Hygiene Kit       | 66            
+Coral Gardens Community Centre           | Mosquito Net      | 56            
+Coral Point Parish Shelter               | Blanket           | 3             
+Coral Point Parish Shelter               | Rice              | 100           
+Coral Point Parish Shelter               | Water Container   | 39            
+Coral Village Community Centre           | Hygiene Kit       | 19            
+Coral Village Community Centre           | Mosquito Net      | 14            
+Coral Village Community Centre           | Rice              | 5             
+Cotton Bay Church Hall                   | Canned Food       | 37            
+Cotton Bay Church Hall                   | Face Masks        | 45            
+Cotton Bay Church Hall                   | First Aid Kit     | 0             
+Cotton Bay Church Hall                   | Sleeping Mat      | 62            
+Cotton Point Sports Complex              | Baby Supplies     | 39            
+Cotton Point Sports Complex              | Drinking Water    | 69            
+Cotton Point Sports Complex              | Flashlight        | 5             
+Frangipani Bay Church Hall               | Baby Supplies     | 41            
+Frangipani Bay Church Hall               | Flashlight        | 82            
+Frangipani Bay Church Hall               | Food Pack         | 56            
+Frangipani Bay Church Hall               | Soap              | 6             
+Frangipani Estate Primary School Shelter | Cleaning Supplies | 56            
+Frangipani Estate Primary School Shelter | First Aid Kit     | 89            
+Frangipani Estate Primary School Shelter | Mosquito Net      | 3             
+Frangipani Point Church Hall             | Baby Supplies     | 57            
+Frangipani Point Church Hall             | Drinking Water    | 65            
+Frangipani Point Church Hall             | Tarpaulin         | 62            
+Harbour Estate Community Centre          | Baby Supplies     | 28            
+Harbour Estate Community Centre          | Drinking Water    | 27            
+Harbour Estate Community Centre          | Tarpaulin         | 48            
+Harbour Gardens Church Hall              | Blanket           | 79            
+Harbour Gardens Church Hall              | Tarpaulin         | 89            
+Harbour Gardens Church Hall              | Water Container   | 38            
+Mango Bay Community Centre               | Hygiene Kit       | 40            
+Mango Bay Community Centre               | Mosquito Net      | 89            
+Mango Bay Community Centre               | Rice              | 4             
+Mango Point Sports Complex               | Blanket           | 5             
+Mango Point Sports Complex               | Rice              | 72            
+Mango Point Sports Complex               | Water Container   | 20            
+Ocean Heights Church Hall                | Baby Supplies     | 70            
+Ocean Heights Church Hall                | Flashlight        | 30            
+Ocean Heights Church Hall                | Food Pack         | 38            
+Palm Gardens Parish Shelter              | Hygiene Kit       | 81            
+Palm Gardens Parish Shelter              | Rice              | 18            
+Palm Gardens Parish Shelter              | Water Container   | 20            
+Palm Grove Community Centre              | Canned Food       | 7             
+Palm Grove Community Centre              | Flashlight        | 37            
+Palm Grove Community Centre              | Food Pack         | 37            
+Palm Heights Community Centre            | Cleaning Supplies | 43            
+Palm Heights Community Centre            | First Aid Kit     | 66            
+Palm Heights Community Centre            | Sleeping Mat      | 68            
+Pelican Gardens Sports Complex           | Canned Food       | 40            
+Pelican Gardens Sports Complex           | Food Pack         | 36            
+Pelican Gardens Sports Complex           | Sleeping Mat      | 51            
+Pelican Heights Church Hall              | Canned Food       | 6             
+Pelican Heights Church Hall              | Flashlight        | 25            
+Pelican Heights Church Hall              | Food Pack         | 27            
+Pelican Village Church Hall              | Cleaning Supplies | 50            
+Pelican Village Church Hall              | Hygiene Kit       | 36            
+Pelican Village Church Hall              | Mosquito Net      | 42            
+Silver Heights Community Centre          | Cleaning Supplies | 79            
+Silver Heights Community Centre          | First Aid Kit     | 55            
+Silver Heights Community Centre          | Sleeping Mat      | 75            
+Silver Village Sports Complex            | Blanket           | 70            
+Silver Village Sports Complex            | Drinking Water    | 2             
+Silver Village Sports Complex            | Tarpaulin         | 83            
+Sunset Point Church Hall                 | Baby Supplies     | 55            
+Sunset Point Church Hall                 | Drinking Water    | 51            
+Sunset Point Church Hall                 | Flashlight        | 8             
+Tamarind Heights Church Hall             | Canned Food       | 84            
+Tamarind Heights Church Hall             | Food Pack         | 25            
+Tamarind Heights Church Hall             | Sleeping Mat      | 46            
+
+Rows returned: 78
+STATUS: SUCCESS
+
+------------------------------------------------------------------------------------------
+QUERY 4: 4. Show all pending requests
+------------------------------------------------------------------------------------------
+SQL EXECUTED:
+SELECT RequestID, HouseholdID, InventoryID, QuantityRequested, Urgency, RequestedOn
+FROM Request
+WHERE Status = 'Pending'
+ORDER BY RequestedOn;
+
+QUERY RESULTS:
+requestid | householdid | inventoryid | quantityrequested | urgency  | requestedon
+----------+-------------+-------------+-------------------+----------+------------
+15        | 15          | 15          | 8                 | Medium   | 2026-03-20 
+55        | 55          | 55          | 7                 | Medium   | 2026-03-22 
+65        | 65          | 65          | 10                | Critical | 2026-03-23 
+45        | 45          | 45          | 7                 | High     | 2026-03-26 
+30        | 30          | 30          | 8                 | High     | 2026-03-27 
+20        | 20          | 20          | 3                 | Medium   | 2026-04-11 
+10        | 10          | 10          | 12                | High     | 2026-04-12 
+40        | 40          | 40          | 4                 | Critical | 2026-04-13 
+70        | 70          | 70          | 5                 | Medium   | 2026-04-16 
+75        | 75          | 75          | 12                | Medium   | 2026-04-18 
+60        | 60          | 60          | 8                 | Low      | 2026-04-20 
+50        | 50          | 50          | 11                | Low      | 2026-04-23 
+35        | 35          | 35          | 7                 | Medium   | 2026-04-23 
+5         | 5           | 5           | 5                 | High     | 2026-04-26 
+25        | 25          | 25          | 9                 | High     | 2026-04-26 
+84        | 77          | 33          | 12                | High     | 2026-12-29 
+
+Rows returned: 16
+STATUS: SUCCESS
+
+------------------------------------------------------------------------------------------
+QUERY 5: Joins and aggregate queries (5-8) / 5. Count households registered in each community
+------------------------------------------------------------------------------------------
+SQL EXECUTED:
+SELECT c.CommunityName, COUNT(h.HouseholdID) AS HouseholdCount
+FROM Community c
+LEFT JOIN Household h ON h.CommunityID = c.CommunityID
+GROUP BY c.CommunityID, c.CommunityName
+ORDER BY HouseholdCount DESC;
+
+QUERY RESULTS:
+communityname      | householdcount
+-------------------+---------------
+Coral Gardens      | 2             
+Cotton Bay         | 2             
+Frangipani Bay     | 2             
+Cedar Village      | 1             
+Ocean Grove        | 1             
+Coral Point        | 1             
+Ocean Estate       | 1             
+Cotton Heights     | 1             
+Cedar Gardens      | 1             
+River Grove        | 1             
+Breadfruit View    | 1             
+Harbour Bay        | 1             
+Sunset Point       | 1             
+Pelican Point      | 1             
+Mango Gardens      | 1             
+Pelican Heights    | 1             
+Coral Estate       | 1             
+Ocean Village      | 1             
+Palm Point         | 1             
+Sugar Heights      | 1             
+Sunset Estate      | 1             
+Sugar Estate       | 1             
+Silver Village     | 1             
+Tamarind View      | 1             
+Coral Village      | 1             
+Silver Grove       | 1             
+Palm Gardens       | 1             
+Mango Heights      | 1             
+Cedar View         | 1             
+Palm Estate        | 1             
+Sunset Grove       | 1             
+Cotton Grove       | 1             
+Pelican Estate     | 1             
+Tamarind Heights   | 1             
+River Heights      | 1             
+Mango Grove        | 1             
+Cedar Heights      | 1             
+Coral Bay          | 1             
+Mango Village      | 1             
+Tamarind Point     | 1             
+Harbour Heights    | 1             
+Breadfruit Bay     | 1             
+Palm Heights       | 1             
+Coral Grove        | 1             
+Ocean Heights      | 1             
+River Bay          | 1             
+Harbour Village    | 1             
+Frangipani Estate  | 1             
+Harbour View       | 1             
+Silver Gardens     | 1             
+Cotton Point       | 1             
+Palm Village       | 1             
+Harbour Estate     | 1             
+Pelican Gardens    | 1             
+Tamarind Gardens   | 1             
+Silver Heights     | 1             
+Silver View        | 1             
+Sugar Bay          | 1             
+Pelican Village    | 1             
+Breadfruit Heights | 1             
+Cotton View        | 1             
+Palm Grove         | 1             
+Coral View         | 1             
+Frangipani Point   | 1             
+Mango Point        | 1             
+Tamarind Estate    | 1             
+Breadfruit Point   | 1             
+Tamarind Grove     | 1             
+Harbour Gardens    | 1             
+River Estate       | 1             
+Cedar Point        | 1             
+Sugar Point        | 1             
+Mango Bay          | 1             
+Tamarind Bay       | 1             
+Palm View          | 1             
+
+Rows returned: 75
+STATUS: SUCCESS
+
+------------------------------------------------------------------------------------------
+QUERY 6: 6. List volunteers and the shelters they are assigned
+------------------------------------------------------------------------------------------
+SQL EXECUTED:
+SELECT v.FirstName, v.LastName, v.Role, s.ShelterName
+FROM Volunteer v
+JOIN Shelter s ON s.ShelterID = v.ShelterID
+ORDER BY s.ShelterName, v.LastName;
+
+QUERY RESULTS:
+firstname | lastname  | role        | sheltername                             
+----------+-----------+-------------+-----------------------------------------
+Vanessa   | Daniel    | Warehouse   | Breadfruit Bay Community Centre         
+Kemar     | Daniel    | Coordinator | Breadfruit Bay Community Centre         
+Ricardo   | Phillip   | Field       | Breadfruit Bay Community Centre         
+Elijah    | Barnes    | Coordinator | Cedar View Community Centre             
+Kayla     | Matthew   | Warehouse   | Cedar View Community Centre             
+Isaiah    | Phillip   | Field       | Cedar View Community Centre             
+Vanessa   | Payne     | Warehouse   | Coral Gardens Community Centre          
+Tamika    | Phillip   | Coordinator | Coral Gardens Community Centre          
+Sasha     | Spencer   | Field       | Coral Gardens Community Centre          
+Omari     | Barnes    | Field       | Coral Point Parish Shelter              
+Kemar     | Edwards   | Coordinator | Coral Point Parish Shelter              
+Isaiah    | Richards  | Warehouse   | Coral Point Parish Shelter              
+Zane      | Joseph    | Warehouse   | Coral Village Community Centre          
+Elijah    | Prince    | Coordinator | Coral Village Community Centre          
+Simone    | Prince    | Field       | Coral Village Community Centre          
+Jamal     | Isaac     | Warehouse   | Cotton Bay Church Hall                  
+Fiona     | Samuel    | Field       | Cotton Bay Church Hall                  
+Zane      | Winter    | Coordinator | Cotton Bay Church Hall                  
+Gareth    | Isaac     | Coordinator | Cotton Point Sports Complex             
+Renee     | Lewis     | Warehouse   | Cotton Point Sports Complex             
+Chantelle | Williams  | Field       | Cotton Point Sports Complex             
+Amara     | Michael   | Warehouse   | Frangipani Bay Church Hall              
+Kemar     | Roberts   | Field       | Frangipani Bay Church Hall              
+Andre     | Williams  | Coordinator | Frangipani Bay Church Hall              
+Renee     | Barnes    | Coordinator | Frangipani Estate Primary School Shelter
+Isaiah    | Jarvis    | Warehouse   | Frangipani Estate Primary School Shelter
+Darius    | Phillip   | Field       | Frangipani Estate Primary School Shelter
+Simone    | Gomes     | Warehouse   | Frangipani Point Church Hall            
+Tamika    | Joseph    | Field       | Frangipani Point Church Hall            
+Terrence  | Williams  | Coordinator | Frangipani Point Church Hall            
+Gareth    | Baptiste  | Field       | Harbour Estate Community Centre         
+Amara     | Gomes     | Warehouse   | Harbour Estate Community Centre         
+Marissa   | Henry     | Coordinator | Harbour Estate Community Centre         
+Malik     | Abbott    | Coordinator | Harbour Gardens Church Hall             
+Terrence  | Michael   | Warehouse   | Harbour Gardens Church Hall             
+Zane      | Yearwood  | Field       | Harbour Gardens Church Hall             
+Marissa   | Michael   | Field       | Mango Bay Community Centre              
+Darius    | Samuel    | Coordinator | Mango Bay Community Centre              
+Sasha     | Simon     | Warehouse   | Mango Bay Community Centre              
+Shania    | Christian | Field       | Mango Point Sports Complex              
+Imani     | Davis     | Warehouse   | Mango Point Sports Complex              
+Nia       | Weekes    | Coordinator | Mango Point Sports Complex              
+Abigail   | Richards  | Coordinator | Ocean Heights Church Hall               
+Chantelle | Walters   | Warehouse   | Ocean Heights Church Hall               
+Wesley    | Yearwood  | Field       | Ocean Heights Church Hall               
+Darius    | Jarvis    | Coordinator | Palm Gardens Parish Shelter             
+Fiona     | Nicholas  | Field       | Palm Gardens Parish Shelter             
+Amara     | Spencer   | Warehouse   | Palm Gardens Parish Shelter             
+Zane      | Christian | Warehouse   | Palm Grove Community Centre             
+Yolanda   | Peters    | Coordinator | Palm Grove Community Centre             
+Jamal     | Weekes    | Field       | Palm Grove Community Centre             
+Jamal     | Thomas    | Field       | Palm Heights Community Centre           
+Andre     | Winter    | Warehouse   | Palm Heights Community Centre           
+Latoya    | Yearwood  | Coordinator | Palm Heights Community Centre           
+Zane      | Gomes     | Warehouse   | Pelican Gardens Sports Complex          
+Malik     | Weekes    | Coordinator | Pelican Gardens Sports Complex          
+Elijah    | Williams  | Field       | Pelican Gardens Sports Complex          
+Terrence  | Charles   | Field       | Pelican Heights Church Hall             
+Ricardo   | Joseph    | Warehouse   | Pelican Heights Church Hall             
+Xavier    | Phillip   | Coordinator | Pelican Heights Church Hall             
+Devon     | Henry     | Field       | Pelican Village Church Hall             
+Bianca    | Peters    | Warehouse   | Pelican Village Church Hall             
+Kemar     | Richards  | Coordinator | Pelican Village Church Hall             
+Jerome    | Baptiste  | Coordinator | Silver Heights Community Centre         
+Tamika    | Simon     | Field       | Silver Heights Community Centre         
+Elijah    | Weekes    | Warehouse   | Silver Heights Community Centre         
+Amara     | Abbott    | Field       | Silver Village Sports Complex           
+Sasha     | Joseph    | Warehouse   | Silver Village Sports Complex           
+Yolanda   | Yearwood  | Coordinator | Silver Village Sports Complex           
+Sasha     | Matthew   | Field       | Sunset Point Church Hall                
+Hana      | Richards  | Warehouse   | Sunset Point Church Hall                
+Caleb     | Samuel    | Coordinator | Sunset Point Church Hall                
+Kemar     | Payne     | Warehouse   | Tamarind Heights Church Hall            
+Omari     | Prince    | Coordinator | Tamarind Heights Church Hall            
+Imani     | Winter    | Field       | Tamarind Heights Church Hall            
+
+Rows returned: 75
+STATUS: SUCCESS
+
+------------------------------------------------------------------------------------------
+QUERY 7: 7. Calculate total donated quantity for each inventory item *
+------------------------------------------------------------------------------------------
+SQL EXECUTED:
+SELECT i.ItemName, SUM(d.Quantity) AS TotalDonated
+FROM Inventory i
+LEFT JOIN Donation d ON d.InventoryID = i.InventoryID
+GROUP BY i.InventoryID, i.ItemName
+ORDER BY TotalDonated DESC NULLS LAST;
+
+QUERY RESULTS:
+itemname          | totaldonated
+------------------+-------------
+Rice              | 110         
+First Aid Kit     | 99          
+Water Container   | 98          
+Tarpaulin         | 97          
+Tarpaulin         | 97          
+Canned Food       | 93          
+Mosquito Net      | 93          
+Cleaning Supplies | 91          
+Flashlight        | 87          
+Sleeping Mat      | 87          
+Tarpaulin         | 86          
+Cleaning Supplies | 85          
+Blanket           | 85          
+Hygiene Kit       | 85          
+Baby Supplies     | 81          
+Batteries         | 80          
+Rice              | 79          
+Hygiene Kit       | 75          
+Drinking Water    | 75          
+Sleeping Mat      | 73          
+Drinking Water    | 72          
+Blanket           | 72          
+Sleeping Mat      | 68          
+Baby Supplies     | 67          
+Food Pack         | 67          
+First Aid Kit     | 67          
+Tarpaulin         | 65          
+Sleeping Mat      | 65          
+First Aid Kit     | 65          
+Sleeping Mat      | 64          
+Baby Supplies     | 63          
+Mosquito Net      | 63          
+Cleaning Supplies | 61          
+Cleaning Supplies | 61          
+Sleeping Mat      | 61          
+Drinking Water    | 56          
+Tarpaulin         | 53          
+Cleaning Supplies | 52          
+Mosquito Net      | 51          
+Blanket           | 49          
+Baby Supplies     | 48          
+Hygiene Kit       | 47          
+Hygiene Kit       | 47          
+Canned Food       | 47          
+Baby Supplies     | 47          
+Water Container   | 47          
+Face Masks        | 45          
+Water Container   | 45          
+Food Pack         | 43          
+Food Pack         | 43          
+Canned Food       | 43          
+Food Pack         | 42          
+Canned Food       | 42          
+Flashlight        | 40          
+Flashlight        | 39          
+Food Pack         | 38          
+Baby Supplies     | 37          
+Drinking Water    | 36          
+Food Pack         | 34          
+Flashlight        | 30          
+Hygiene Kit       | 27          
+Water Container   | 26          
+Water Container   | 25          
+Mosquito Net      | 23          
+Rice              | 22          
+Blanket           | 17          
+Flashlight        | 16          
+Canned Food       | 14          
+Flashlight        | 14          
+Blanket           | 13          
+Canned Food       | 13          
+Drinking Water    | 12          
+First Aid Kit     | 10          
+Mosquito Net      | 10          
+Rice              | 10          
+First Aid Kit     | 9           
+Rice              | 8           
+Soap              | 6           
+
+Rows returned: 78
+STATUS: SUCCESS
+
+------------------------------------------------------------------------------------------
+QUERY 8: 8. Calculate quantity distributed by shelter
+------------------------------------------------------------------------------------------
+SQL EXECUTED:
+SELECT s.ShelterName, COALESCE(SUM(d.Quantity), 0) AS TotalDistributed
+FROM Shelter s
+LEFT JOIN Inventory i ON i.ShelterID = s.ShelterID
+LEFT JOIN Request r ON r.InventoryID = i.InventoryID
+LEFT JOIN Distribution d ON d.RequestID = r.RequestID
+GROUP BY s.ShelterID, s.ShelterName
+ORDER BY TotalDistributed DESC;
+
+QUERY RESULTS:
+sheltername                              | totaldistributed
+-----------------------------------------+-----------------
+Tamarind Heights Church Hall             | 36              
+Pelican Village Church Hall              | 31              
+Silver Heights Community Centre          | 28              
+Coral Point Parish Shelter               | 28              
+Coral Gardens Community Centre           | 27              
+Cedar View Community Centre              | 25              
+Mango Point Sports Complex               | 25              
+Ocean Heights Church Hall                | 25              
+Pelican Heights Church Hall              | 24              
+Sunset Point Church Hall                 | 23              
+Harbour Estate Community Centre          | 23              
+Pelican Gardens Sports Complex           | 23              
+Cotton Point Sports Complex              | 23              
+Frangipani Estate Primary School Shelter | 22              
+Coral Village Community Centre           | 22              
+Breadfruit Bay Community Centre          | 22              
+Frangipani Bay Church Hall               | 22              
+Harbour Gardens Church Hall              | 21              
+Frangipani Point Church Hall             | 19              
+Cotton Bay Church Hall                   | 19              
+Mango Bay Community Centre               | 15              
+Silver Village Sports Complex            | 15              
+Palm Heights Community Centre            | 15              
+Palm Grove Community Centre              | 15              
+Palm Gardens Parish Shelter              | 13              
+Pelican Estate Sports Complex            | 0               
+River Heights Community Centre           | 0               
+Mango Grove Church Hall                  | 0               
+Coral Bay Community Centre               | 0               
+Cedar Heights Parish Shelter             | 0               
+Mango Village Parish Shelter             | 0               
+Tamarind Point Community Centre          | 0               
+Harbour Heights Church Hall              | 0               
+Coral Grove Primary School Shelter       | 0               
+Sugar Point Church Hall                  | 0               
+Harbour Village Parish Shelter           | 0               
+Harbour View Sports Complex              | 0               
+Silver Gardens Community Centre          | 0               
+Palm Village Community Centre            | 0               
+Tamarind Gardens Parish Shelter          | 0               
+Silver View Sports Complex               | 0               
+Sugar Bay Parish Shelter                 | 0               
+Cotton View Community Centre             | 0               
+Breadfruit Heights Sports Complex        | 0               
+Coral View Primary School Shelter        | 0               
+Tamarind Estate Church Hall              | 0               
+Breadfruit Point Parish Shelter          | 0               
+Tamarind Grove Parish Shelter            | 0               
+River Estate Community Centre            | 0               
+Cedar Point Community Centre             | 0               
+River Bay Church Hall                    | 0               
+Tamarind Bay Church Hall                 | 0               
+Palm View Sports Complex                 | 0               
+Cedar Village Sports Complex             | 0               
+Ocean Grove Sports Complex               | 0               
+Ocean Estate Parish Shelter              | 0               
+Cotton Heights Parish Shelter            | 0               
+Cedar Gardens Community Centre           | 0               
+River Grove Primary School Shelter       | 0               
+Breadfruit View Church Hall              | 0               
+Harbour Bay Parish Shelter               | 0               
+Pelican Point Church Hall                | 0               
+Mango Gardens Community Centre           | 0               
+Coral Estate Community Centre            | 0               
+Palm Point Primary School Shelter        | 0               
+Ocean Village Church Hall                | 0               
+Sugar Heights Parish Shelter             | 0               
+Sunset Estate Parish Shelter             | 0               
+Sugar Estate Sports Complex              | 0               
+Tamarind View Primary School Shelter     | 0               
+Silver Grove Parish Shelter              | 0               
+Mango Heights Church Hall                | 0               
+Palm Estate Primary School Shelter       | 0               
+Sunset Grove Church Hall                 | 0               
+Cotton Grove Parish Shelter              | 0               
+
+Rows returned: 75
+STATUS: SUCCESS
+
+------------------------------------------------------------------------------------------
+QUERY 9: Advanced queries (9-12) / 9. Display urgent unfulfilled requests *
+------------------------------------------------------------------------------------------
+SQL EXECUTED:
+SELECT r.RequestID, h.ContactName, i.ItemName, r.QuantityRequested, r.Urgency
+FROM Request r
+JOIN Household h ON h.HouseholdID = r.HouseholdID
+JOIN Inventory i ON i.InventoryID = r.InventoryID
+WHERE r.Status = 'Pending'
+  AND r.Urgency IN ('High', 'Critical')
+ORDER BY CASE r.Urgency
+    WHEN 'Critical' THEN 1
+    WHEN 'High' THEN 2
+    ELSE 3
+END, r.RequestedOn;
+
+QUERY RESULTS:
+requestid | contactname     | itemname        | quantityrequested | urgency 
+----------+-----------------+-----------------+-------------------+---------
+65        | Renee Payne     | Hygiene Kit     | 10                | Critical
+40        | Wesley Martin   | Blanket         | 4                 | Critical
+45        | Imani Roberts   | Food Pack       | 7                 | High    
+30        | Kayla Roberts   | Flashlight      | 8                 | High    
+10        | Renee Peters    | Rice            | 12                | High    
+5         | Deja Abbott     | Sleeping Mat    | 5                 | High    
+25        | Tamika Richards | Water Container | 9                 | High    
+84        | Devon Joseph    | Sleeping Mat    | 12                | High    
+
+Rows returned: 8
+STATUS: SUCCESS
+
+------------------------------------------------------------------------------------------
+QUERY 10: 10. Find households that have more than one request
+------------------------------------------------------------------------------------------
+SQL EXECUTED:
+SELECT h.HouseholdID, h.ContactName, COUNT(r.RequestID) AS RequestCount
+FROM Household h
+JOIN Request r ON r.HouseholdID = h.HouseholdID
+GROUP BY h.HouseholdID, h.ContactName
+HAVING COUNT(r.RequestID) > 1
+ORDER BY RequestCount DESC;
+
+QUERY RESULTS:
+householdid | contactname      | requestcount
+------------+------------------+-------------
+4           | Imani Walters    | 2           
+2           | Terrence Joseph  | 2           
+3           | Terrence Winter  | 2           
+1           | Marissa Richards | 2           
+5           | Deja Abbott      | 2           
+
+Rows returned: 5
+STATUS: SUCCESS
+
+------------------------------------------------------------------------------------------
+QUERY 11: 11. Rank pending requests by urgency
+------------------------------------------------------------------------------------------
+SQL EXECUTED:
+WITH PendingRequests AS (
+    SELECT r.RequestID, h.ContactName, i.ItemName,
+           r.QuantityRequested, r.Urgency, r.RequestedOn
+    FROM Request r
+    JOIN Household h ON h.HouseholdID = r.HouseholdID
+    JOIN Inventory i ON i.InventoryID = r.InventoryID
+    WHERE r.Status = 'Pending'
+)
+SELECT
+    ROW_NUMBER() OVER (
+        ORDER BY CASE Urgency
+            WHEN 'Critical' THEN 1
+            WHEN 'High' THEN 2
+            WHEN 'Medium' THEN 3
+            ELSE 4
+        END, RequestedOn
+    ) AS PriorityRank,
+    RequestID, ContactName, ItemName, QuantityRequested, Urgency
+FROM PendingRequests;
+
+QUERY RESULTS:
+priorityrank | requestid | contactname      | itemname          | quantityrequested | urgency 
+-------------+-----------+------------------+-------------------+-------------------+---------
+1            | 65        | Renee Payne      | Hygiene Kit       | 10                | Critical
+2            | 40        | Wesley Martin    | Blanket           | 4                 | Critical
+3            | 45        | Imani Roberts    | Food Pack         | 7                 | High    
+4            | 30        | Kayla Roberts    | Flashlight        | 8                 | High    
+5            | 10        | Renee Peters     | Rice              | 12                | High    
+6            | 25        | Tamika Richards  | Water Container   | 9                 | High    
+7            | 5         | Deja Abbott      | Sleeping Mat      | 5                 | High    
+8            | 84        | Devon Joseph     | Sleeping Mat      | 12                | High    
+9            | 15        | Ricardo Spencer  | Baby Supplies     | 8                 | Medium  
+10           | 55        | Zane George      | Tarpaulin         | 7                 | Medium  
+11           | 20        | Deja Martin      | First Aid Kit     | 3                 | Medium  
+12           | 70        | Andre Martin     | Drinking Water    | 5                 | Medium  
+13           | 75        | Vanessa Peters   | Sleeping Mat      | 12                | Medium  
+14           | 35        | Imani Henry      | Cleaning Supplies | 7                 | Medium  
+15           | 60        | Terrence Phillip | Canned Food       | 8                 | Low     
+16           | 50        | Omari George     | Mosquito Net      | 11                | Low     
+
+Rows returned: 16
+STATUS: SUCCESS
+
+------------------------------------------------------------------------------------------
+QUERY 12: 12. Find households that have not submitted requests
+------------------------------------------------------------------------------------------
+SQL EXECUTED:
+SELECT h.HouseholdID, h.ContactName, h.CaseNumber
+FROM Household h
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Request r
+    WHERE r.HouseholdID = h.HouseholdID
+)
+ORDER BY h.ContactName;
+
+QUERY RESULTS:
+householdid | contactname       | casenumber
+------------+-------------------+-----------
+78          | Ricardo Christian | DRM-0078  
+76          | Shania Francis    | DRM-0076  
+
+Rows returned: 2
+STATUS: SUCCESS
+
+------------------------------------------------------------------------------------------
+QUERY 13: Additional basic queries (13-14) / 13. List all active volunteers and their roles
+------------------------------------------------------------------------------------------
+SQL EXECUTED:
+SELECT VolunteerID, FirstName, LastName, Role, Email
+FROM Volunteer
+WHERE isActive = TRUE
+ORDER BY Role, LastName, FirstName;
+
+QUERY RESULTS:
+volunteerid | firstname | lastname  | role        | email                  
+------------+-----------+-----------+-------------+------------------------
+69          | Malik     | Abbott    | Coordinator | volunteer69@example.org
+63          | Jerome    | Baptiste  | Coordinator | volunteer63@example.org
+48          | Elijah    | Barnes    | Coordinator | volunteer48@example.org
+36          | Renee     | Barnes    | Coordinator | volunteer36@example.org
+27          | Kemar     | Daniel    | Coordinator | volunteer27@example.org
+12          | Kemar     | Edwards   | Coordinator | volunteer12@example.org
+57          | Marissa   | Henry     | Coordinator | volunteer57@example.org
+72          | Gareth    | Isaac     | Coordinator | volunteer72@example.org
+39          | Darius    | Jarvis    | Coordinator | volunteer39@example.org
+18          | Xavier    | Phillip   | Coordinator | volunteer18@example.org
+66          | Elijah    | Prince    | Coordinator | volunteer66@example.org
+45          | Abigail   | Richards  | Coordinator | volunteer45@example.org
+51          | Kemar     | Richards  | Coordinator | volunteer51@example.org
+30          | Caleb     | Samuel    | Coordinator | volunteer30@example.org
+24          | Darius    | Samuel    | Coordinator | volunteer24@example.org
+75          | Malik     | Weekes    | Coordinator | volunteer75@example.org
+54          | Nia       | Weekes    | Coordinator | volunteer54@example.org
+3           | Andre     | Williams  | Coordinator | volunteer3@example.org 
+15          | Terrence  | Williams  | Coordinator | volunteer15@example.org
+6           | Zane      | Winter    | Coordinator | volunteer6@example.org 
+21          | Latoya    | Yearwood  | Coordinator | volunteer21@example.org
+42          | Yolanda   | Yearwood  | Coordinator | volunteer42@example.org
+40          | Amara     | Abbott    | Field       | volunteer40@example.org
+55          | Gareth    | Baptiste  | Field       | volunteer55@example.org
+10          | Omari     | Barnes    | Field       | volunteer10@example.org
+16          | Terrence  | Charles   | Field       | volunteer16@example.org
+52          | Shania    | Christian | Field       | volunteer52@example.org
+49          | Devon     | Henry     | Field       | volunteer49@example.org
+13          | Tamika    | Joseph    | Field       | volunteer13@example.org
+28          | Sasha     | Matthew   | Field       | volunteer28@example.org
+22          | Marissa   | Michael   | Field       | volunteer22@example.org
+37          | Fiona     | Nicholas  | Field       | volunteer37@example.org
+34          | Darius    | Phillip   | Field       | volunteer34@example.org
+46          | Isaiah    | Phillip   | Field       | volunteer46@example.org
+25          | Ricardo   | Phillip   | Field       | volunteer25@example.org
+64          | Simone    | Prince    | Field       | volunteer64@example.org
+1           | Kemar     | Roberts   | Field       | volunteer1@example.org 
+4           | Fiona     | Samuel    | Field       | volunteer4@example.org 
+61          | Tamika    | Simon     | Field       | volunteer61@example.org
+7           | Sasha     | Spencer   | Field       | volunteer7@example.org 
+19          | Jamal     | Thomas    | Field       | volunteer19@example.org
+58          | Jamal     | Weekes    | Field       | volunteer58@example.org
+70          | Chantelle | Williams  | Field       | volunteer70@example.org
+73          | Elijah    | Williams  | Field       | volunteer73@example.org
+31          | Imani     | Winter    | Field       | volunteer31@example.org
+43          | Wesley    | Yearwood  | Field       | volunteer43@example.org
+67          | Zane      | Yearwood  | Field       | volunteer67@example.org
+59          | Zane      | Christian | Warehouse   | volunteer59@example.org
+26          | Vanessa   | Daniel    | Warehouse   | volunteer26@example.org
+53          | Imani     | Davis     | Warehouse   | volunteer53@example.org
+56          | Amara     | Gomes     | Warehouse   | volunteer56@example.org
+14          | Simone    | Gomes     | Warehouse   | volunteer14@example.org
+74          | Zane      | Gomes     | Warehouse   | volunteer74@example.org
+5           | Jamal     | Isaac     | Warehouse   | volunteer5@example.org 
+35          | Isaiah    | Jarvis    | Warehouse   | volunteer35@example.org
+17          | Ricardo   | Joseph    | Warehouse   | volunteer17@example.org
+41          | Sasha     | Joseph    | Warehouse   | volunteer41@example.org
+65          | Zane      | Joseph    | Warehouse   | volunteer65@example.org
+71          | Renee     | Lewis     | Warehouse   | volunteer71@example.org
+47          | Kayla     | Matthew   | Warehouse   | volunteer47@example.org
+2           | Amara     | Michael   | Warehouse   | volunteer2@example.org 
+68          | Terrence  | Michael   | Warehouse   | volunteer68@example.org
+32          | Kemar     | Payne     | Warehouse   | volunteer32@example.org
+8           | Vanessa   | Payne     | Warehouse   | volunteer8@example.org 
+50          | Bianca    | Peters    | Warehouse   | volunteer50@example.org
+29          | Hana      | Richards  | Warehouse   | volunteer29@example.org
+11          | Isaiah    | Richards  | Warehouse   | volunteer11@example.org
+23          | Sasha     | Simon     | Warehouse   | volunteer23@example.org
+38          | Amara     | Spencer   | Warehouse   | volunteer38@example.org
+44          | Chantelle | Walters   | Warehouse   | volunteer44@example.org
+62          | Elijah    | Weekes    | Warehouse   | volunteer62@example.org
+20          | Andre     | Winter    | Warehouse   | volunteer20@example.org
+
+Rows returned: 72
+STATUS: SUCCESS
+
+------------------------------------------------------------------------------------------
+QUERY 14: 14. Show inventory items with fewer than 10 units available
+------------------------------------------------------------------------------------------
+SQL EXECUTED:
+SELECT InventoryID, ShelterID, ItemName, QuantityOnHand
+FROM Inventory
+WHERE QuantityOnHand < 10
+ORDER BY QuantityOnHand, ItemName;
+
+QUERY RESULTS:
+inventoryid | shelterid | itemname       | quantityonhand
+------------+-----------+----------------+---------------
+6           | 2         | First Aid Kit  | 0             
+48          | 16        | First Aid Kit  | 1             
+42          | 14        | Drinking Water | 2             
+12          | 4         | Blanket        | 3             
+36          | 12        | Mosquito Net   | 3             
+24          | 8         | Rice           | 4             
+54          | 18        | Blanket        | 5             
+72          | 24        | Flashlight     | 5             
+66          | 22        | Rice           | 5             
+18          | 6         | Canned Food    | 6             
+76          | 1         | Soap           | 6             
+60          | 20        | Canned Food    | 7             
+30          | 10        | Flashlight     | 8             
+
+Rows returned: 13
+STATUS: SUCCESS
+
+------------------------------------------------------------------------------------------
+QUERY 15: Additional joins and aggregate queries (15-16) / 15. Calculate total donated quantity by each volunteer
+------------------------------------------------------------------------------------------
+SQL EXECUTED:
+SELECT v.VolunteerID, v.FirstName, v.LastName,
+       COALESCE(SUM(d.Quantity), 0) AS TotalDonated
+FROM Volunteer v
+LEFT JOIN Donation d ON d.VolunteerID = v.VolunteerID
+GROUP BY v.VolunteerID, v.FirstName, v.LastName
+ORDER BY TotalDonated DESC, v.LastName;
+
+QUERY RESULTS:
+volunteerid | firstname | lastname  | totaldonated
+------------+-----------+-----------+-------------
+8           | Vanessa   | Payne     | 309         
+26          | Vanessa   | Daniel    | 244         
+62          | Elijah    | Weekes    | 237         
+68          | Terrence  | Michael   | 227         
+2           | Amara     | Michael   | 219         
+14          | Simone    | Gomes     | 203         
+20          | Andre     | Winter    | 192         
+32          | Kemar     | Payne     | 191         
+35          | Isaiah    | Jarvis    | 170         
+41          | Sasha     | Joseph    | 170         
+5           | Jamal     | Isaac     | 163         
+44          | Chantelle | Walters   | 163         
+50          | Bianca    | Peters    | 159         
+11          | Isaiah    | Richards  | 158         
+74          | Zane      | Gomes     | 150         
+23          | Sasha     | Simon     | 148         
+29          | Hana      | Richards  | 137         
+71          | Renee     | Lewis     | 136         
+38          | Amara     | Spencer   | 132         
+56          | Amara     | Gomes     | 126         
+53          | Imani     | Davis     | 122         
+47          | Kayla     | Matthew   | 119         
+59          | Zane      | Christian | 96          
+17          | Ricardo   | Joseph    | 82          
+65          | Zane      | Joseph    | 60          
+69          | Malik     | Abbott    | 0           
+40          | Amara     | Abbott    | 0           
+55          | Gareth    | Baptiste  | 0           
+63          | Jerome    | Baptiste  | 0           
+10          | Omari     | Barnes    | 0           
+36          | Renee     | Barnes    | 0           
+48          | Elijah    | Barnes    | 0           
+16          | Terrence  | Charles   | 0           
+52          | Shania    | Christian | 0           
+27          | Kemar     | Daniel    | 0           
+12          | Kemar     | Edwards   | 0           
+49          | Devon     | Henry     | 0           
+57          | Marissa   | Henry     | 0           
+72          | Gareth    | Isaac     | 0           
+39          | Darius    | Jarvis    | 0           
+13          | Tamika    | Joseph    | 0           
+28          | Sasha     | Matthew   | 0           
+22          | Marissa   | Michael   | 0           
+37          | Fiona     | Nicholas  | 0           
+60          | Yolanda   | Peters    | 0           
+46          | Isaiah    | Phillip   | 0           
+9           | Tamika    | Phillip   | 0           
+34          | Darius    | Phillip   | 0           
+18          | Xavier    | Phillip   | 0           
+25          | Ricardo   | Phillip   | 0           
+66          | Elijah    | Prince    | 0           
+33          | Omari     | Prince    | 0           
+64          | Simone    | Prince    | 0           
+45          | Abigail   | Richards  | 0           
+51          | Kemar     | Richards  | 0           
+1           | Kemar     | Roberts   | 0           
+24          | Darius    | Samuel    | 0           
+4           | Fiona     | Samuel    | 0           
+30          | Caleb     | Samuel    | 0           
+61          | Tamika    | Simon     | 0           
+7           | Sasha     | Spencer   | 0           
+19          | Jamal     | Thomas    | 0           
+54          | Nia       | Weekes    | 0           
+75          | Malik     | Weekes    | 0           
+58          | Jamal     | Weekes    | 0           
+73          | Elijah    | Williams  | 0           
+70          | Chantelle | Williams  | 0           
+15          | Terrence  | Williams  | 0           
+3           | Andre     | Williams  | 0           
+31          | Imani     | Winter    | 0           
+6           | Zane      | Winter    | 0           
+42          | Yolanda   | Yearwood  | 0           
+43          | Wesley    | Yearwood  | 0           
+67          | Zane      | Yearwood  | 0           
+21          | Latoya    | Yearwood  | 0           
+
+Rows returned: 75
+STATUS: SUCCESS
+
+------------------------------------------------------------------------------------------
+QUERY 16: 16. Summarise household registrations by parish
+------------------------------------------------------------------------------------------
+SQL EXECUTED:
+SELECT c.Parish,
+       COUNT(h.HouseholdID) AS HouseholdCount,
+       COALESCE(AVG(h.HouseholdSize), 0) AS AverageHouseholdSize
+FROM Community c
+LEFT JOIN Household h ON h.CommunityID = c.CommunityID
+GROUP BY c.Parish
+ORDER BY HouseholdCount DESC, c.Parish;
+
+QUERY RESULTS:
+parish       | householdcount | averagehouseholdsize
+-------------+----------------+---------------------
+Saint John   | 14             | 3.8571428571428571  
+Saint Mary   | 14             | 3.3571428571428571  
+Saint Paul   | 14             | 4.7857142857142857  
+Saint George | 12             | 4.1666666666666667  
+Saint Peter  | 12             | 3.8333333333333333  
+Saint Philip | 12             | 3.9166666666666667  
+
+Rows returned: 6
+STATUS: SUCCESS
+
+------------------------------------------------------------------------------------------
+QUERY 17: Additional advanced queries (17-18) / 17. Find inventory items with stock below the average for their shelter
+------------------------------------------------------------------------------------------
+SQL EXECUTED:
+SELECT i.InventoryID, s.ShelterName, i.ItemName, i.QuantityOnHand
+FROM Inventory i
+JOIN Shelter s ON s.ShelterID = i.ShelterID
+WHERE i.QuantityOnHand < (
+    SELECT AVG(i2.QuantityOnHand)
+    FROM Inventory i2
+    WHERE i2.ShelterID = i.ShelterID
+)
+ORDER BY s.ShelterName, i.QuantityOnHand;
+
+QUERY RESULTS:
+inventoryid | sheltername                              | itemname          | quantityonhand
+------------+------------------------------------------+-------------------+---------------
+26          | Breadfruit Bay Community Centre          | Blanket           | 44            
+48          | Cedar View Community Centre              | First Aid Kit     | 1             
+8           | Coral Gardens Community Centre           | Mosquito Net      | 56            
+9           | Coral Gardens Community Centre           | Hygiene Kit       | 66            
+12          | Coral Point Parish Shelter               | Blanket           | 3             
+11          | Coral Point Parish Shelter               | Water Container   | 39            
+66          | Coral Village Community Centre           | Rice              | 5             
+6           | Cotton Bay Church Hall                   | First Aid Kit     | 0             
+72          | Cotton Point Sports Complex              | Flashlight        | 5             
+76          | Frangipani Bay Church Hall               | Soap              | 6             
+1           | Frangipani Bay Church Hall               | Baby Supplies     | 41            
+36          | Frangipani Estate Primary School Shelter | Mosquito Net      | 3             
+15          | Frangipani Point Church Hall             | Baby Supplies     | 57            
+56          | Harbour Estate Community Centre          | Drinking Water    | 27            
+57          | Harbour Estate Community Centre          | Baby Supplies     | 28            
+67          | Harbour Gardens Church Hall              | Water Container   | 38            
+24          | Mango Bay Community Centre               | Rice              | 4             
+23          | Mango Bay Community Centre               | Hygiene Kit       | 40            
+54          | Mango Point Sports Complex               | Blanket           | 5             
+53          | Mango Point Sports Complex               | Water Container   | 20            
+44          | Ocean Heights Church Hall                | Flashlight        | 30            
+45          | Ocean Heights Church Hall                | Food Pack         | 38            
+38          | Palm Gardens Parish Shelter              | Rice              | 18            
+39          | Palm Gardens Parish Shelter              | Water Container   | 20            
+60          | Palm Grove Community Centre              | Canned Food       | 7             
+21          | Palm Heights Community Centre            | Cleaning Supplies | 43            
+73          | Pelican Gardens Sports Complex           | Food Pack         | 36            
+74          | Pelican Gardens Sports Complex           | Canned Food       | 40            
+18          | Pelican Heights Church Hall              | Canned Food       | 6             
+51          | Pelican Village Church Hall              | Hygiene Kit       | 36            
+50          | Pelican Village Church Hall              | Mosquito Net      | 42            
+62          | Silver Heights Community Centre          | First Aid Kit     | 55            
+42          | Silver Village Sports Complex            | Drinking Water    | 2             
+30          | Sunset Point Church Hall                 | Flashlight        | 8             
+31          | Tamarind Heights Church Hall             | Food Pack         | 25            
+33          | Tamarind Heights Church Hall             | Sleeping Mat      | 46            
+
+Rows returned: 36
+STATUS: SUCCESS
+
+------------------------------------------------------------------------------------------
+QUERY 18: 18. Rank inventory items by available quantity within each shelter
+------------------------------------------------------------------------------------------
+SQL EXECUTED:
+SELECT
+    s.ShelterName,
+    i.ItemName,
+    i.QuantityOnHand,
+    RANK() OVER (
+        PARTITION BY s.ShelterID
+        ORDER BY i.QuantityOnHand DESC
+    ) AS StockRank
+FROM Inventory i
+JOIN Shelter s ON s.ShelterID = i.ShelterID
+ORDER BY s.ShelterName, StockRank, i.ItemName;
+
+QUERY RESULTS:
+sheltername                              | itemname          | quantityonhand | stockrank
+-----------------------------------------+-------------------+----------------+----------
+Breadfruit Bay Community Centre          | Water Container   | 91             | 1        
+Breadfruit Bay Community Centre          | Tarpaulin         | 87             | 2        
+Breadfruit Bay Community Centre          | Blanket           | 44             | 3        
+Cedar View Community Centre              | Sleeping Mat      | 61             | 1        
+Cedar View Community Centre              | Canned Food       | 32             | 2        
+Cedar View Community Centre              | First Aid Kit     | 1              | 3        
+Coral Gardens Community Centre           | Batteries         | 80             | 1        
+Coral Gardens Community Centre           | Cleaning Supplies | 80             | 1        
+Coral Gardens Community Centre           | Hygiene Kit       | 66             | 3        
+Coral Gardens Community Centre           | Mosquito Net      | 56             | 4        
+Coral Point Parish Shelter               | Rice              | 100            | 1        
+Coral Point Parish Shelter               | Water Container   | 39             | 2        
+Coral Point Parish Shelter               | Blanket           | 3              | 3        
+Coral Village Community Centre           | Hygiene Kit       | 19             | 1        
+Coral Village Community Centre           | Mosquito Net      | 14             | 2        
+Coral Village Community Centre           | Rice              | 5              | 3        
+Cotton Bay Church Hall                   | Sleeping Mat      | 62             | 1        
+Cotton Bay Church Hall                   | Face Masks        | 45             | 2        
+Cotton Bay Church Hall                   | Canned Food       | 37             | 3        
+Cotton Bay Church Hall                   | First Aid Kit     | 0              | 4        
+Cotton Point Sports Complex              | Drinking Water    | 69             | 1        
+Cotton Point Sports Complex              | Baby Supplies     | 39             | 2        
+Cotton Point Sports Complex              | Flashlight        | 5              | 3        
+Frangipani Bay Church Hall               | Flashlight        | 82             | 1        
+Frangipani Bay Church Hall               | Food Pack         | 56             | 2        
+Frangipani Bay Church Hall               | Baby Supplies     | 41             | 3        
+Frangipani Bay Church Hall               | Soap              | 6              | 4        
+Frangipani Estate Primary School Shelter | First Aid Kit     | 89             | 1        
+Frangipani Estate Primary School Shelter | Cleaning Supplies | 56             | 2        
+Frangipani Estate Primary School Shelter | Mosquito Net      | 3              | 3        
+Frangipani Point Church Hall             | Drinking Water    | 65             | 1        
+Frangipani Point Church Hall             | Tarpaulin         | 62             | 2        
+Frangipani Point Church Hall             | Baby Supplies     | 57             | 3        
+Harbour Estate Community Centre          | Tarpaulin         | 48             | 1        
+Harbour Estate Community Centre          | Baby Supplies     | 28             | 2        
+Harbour Estate Community Centre          | Drinking Water    | 27             | 3        
+Harbour Gardens Church Hall              | Tarpaulin         | 89             | 1        
+Harbour Gardens Church Hall              | Blanket           | 79             | 2        
+Harbour Gardens Church Hall              | Water Container   | 38             | 3        
+Mango Bay Community Centre               | Mosquito Net      | 89             | 1        
+Mango Bay Community Centre               | Hygiene Kit       | 40             | 2        
+Mango Bay Community Centre               | Rice              | 4              | 3        
+Mango Point Sports Complex               | Rice              | 72             | 1        
+Mango Point Sports Complex               | Water Container   | 20             | 2        
+Mango Point Sports Complex               | Blanket           | 5              | 3        
+Ocean Heights Church Hall                | Baby Supplies     | 70             | 1        
+Ocean Heights Church Hall                | Food Pack         | 38             | 2        
+Ocean Heights Church Hall                | Flashlight        | 30             | 3        
+Palm Gardens Parish Shelter              | Hygiene Kit       | 81             | 1        
+Palm Gardens Parish Shelter              | Water Container   | 20             | 2        
+Palm Gardens Parish Shelter              | Rice              | 18             | 3        
+Palm Grove Community Centre              | Flashlight        | 37             | 1        
+Palm Grove Community Centre              | Food Pack         | 37             | 1        
+Palm Grove Community Centre              | Canned Food       | 7              | 3        
+Palm Heights Community Centre            | Sleeping Mat      | 68             | 1        
+Palm Heights Community Centre            | First Aid Kit     | 66             | 2        
+Palm Heights Community Centre            | Cleaning Supplies | 43             | 3        
+Pelican Gardens Sports Complex           | Sleeping Mat      | 51             | 1        
+Pelican Gardens Sports Complex           | Canned Food       | 40             | 2        
+Pelican Gardens Sports Complex           | Food Pack         | 36             | 3        
+Pelican Heights Church Hall              | Food Pack         | 27             | 1        
+Pelican Heights Church Hall              | Flashlight        | 25             | 2        
+Pelican Heights Church Hall              | Canned Food       | 6              | 3        
+Pelican Village Church Hall              | Cleaning Supplies | 50             | 1        
+Pelican Village Church Hall              | Mosquito Net      | 42             | 2        
+Pelican Village Church Hall              | Hygiene Kit       | 36             | 3        
+Silver Heights Community Centre          | Cleaning Supplies | 79             | 1        
+Silver Heights Community Centre          | Sleeping Mat      | 75             | 2        
+Silver Heights Community Centre          | First Aid Kit     | 55             | 3        
+Silver Village Sports Complex            | Tarpaulin         | 83             | 1        
+Silver Village Sports Complex            | Blanket           | 70             | 2        
+Silver Village Sports Complex            | Drinking Water    | 2              | 3        
+Sunset Point Church Hall                 | Baby Supplies     | 55             | 1        
+Sunset Point Church Hall                 | Drinking Water    | 51             | 2        
+Sunset Point Church Hall                 | Flashlight        | 8              | 3        
+Tamarind Heights Church Hall             | Canned Food       | 84             | 1        
+Tamarind Heights Church Hall             | Sleeping Mat      | 46             | 2        
+Tamarind Heights Church Hall             | Food Pack         | 25             | 3        
+
+Rows returned: 78
+STATUS: SUCCESS
+
+==========================================================================================
+EXECUTION SUMMARY
+Successful queries: 18
+Failed queries: 0
+Total statements: 18
+Finished: 2026-12-29 13:51:46
