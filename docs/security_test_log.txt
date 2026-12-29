@@ -1,5 +1,4 @@
-DISASTER RELIEF MANAGEMENT SYSTEM
-SUPABASE AUTHENTICATION AND RLS TEST LOG
+DISASTER RELIEF MANAGEMENT SYSTEM SUPABASE AUTHENTICATION AND RLS TEST LOG
 
 Test Date: 27 December 2026
 
@@ -66,9 +65,9 @@ permissions behaved as expected.
 RLS successfully restricted private household
 information according to the tested roles.
 
-======================================================================
-SUPABASE AND APPLICATION TEST RESULTS - 27 December 2026
-======================================================================
+----------------------------------------------------------------------
+SUPABASE AND APPLICATION TEST RESULTS 
+----------------------------------------------------------------------
 
 TRIGGER TESTS (database/postgre/trigger_tests.sql)
 PASS  Donation insert adds stock
@@ -124,6 +123,4 @@ Coordinator    PASS  Search with lowercase "pending" Urgency "low" and all house
 Administrator  PASS  Log in, view instructions, log out
 
 Note: donation 82 and distribution 82 used items outside the accounts' shelter.
-
-Not yet tested in the app: correcting a request, searching by case number,
-full fulfilment, Coordinator and Warehouse reports, quantity 0.
+Not yet tested in the app: correcting a request, searching by case number, full fulfilment, Coordinator and Warehouse reports, quantity 0.

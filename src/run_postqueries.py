@@ -13,15 +13,11 @@ LOG_PATH = LOG_DIR / "postgresql_query_execution_log.txt"
 
 load_dotenv(ROOT / ".env")
 
-DATABASE_URL = (
-    os.getenv("DATABASE_URL")
-    or os.getenv("SUPABASE_DB_URL")
-    or os.getenv("POSTGRES_URL")
-)
+DATABASE_URL = (os.getenv("DATABASE_URL") or os.getenv("SUPABASE_DB_URL") or os.getenv("POSTGRES_URL"))
 
 
 def split_sql_file(sql_text):
-    #Separate SQL statements while retaining their preceding comments.
+    #Separate SQL statements while retaining their preceding comments
     statements = []
 
     for chunk in sql_text.split(";"):
@@ -47,63 +43,32 @@ def split_sql_file(sql_text):
 
 
 def format_rows(cursor):
-    #Format PostgreSQL query results as readable text.
+    #Format PostgreSQL query results as readable text
     columns = [column.name for column in cursor.description]
     rows = cursor.fetchall()
 
     if not rows:
         return "No rows returned.\nRows returned: 0"
 
-    values = [
-        [
-            str(value) if value is not None else "NULL"
-            for value in row
-        ]
-        for row in rows
-    ]
+    values = [[str(value) if value is not None else "NULL" for value in row] for row in rows]
 
-    widths = [
-        max(len(columns[index]), *(len(row[index]) for row in values))
-        for index in range(len(columns))
-    ]
+    widths = [max(len(columns[index]), *(len(row[index]) for row in values)) for index in range(len(columns))]
 
-    header = " | ".join(
-        columns[index].ljust(widths[index])
-        for index in range(len(columns))
-    )
+    header = " | ".join(columns[index].ljust(widths[index]) for index in range(len(columns)))
 
-    divider = "-+-".join(
-        "-" * widths[index]
-        for index in range(len(columns))
-    )
+    divider = "-+-".join("-" * widths[index] for index in range(len(columns)))
 
-    body = [
-        " | ".join(
-            row[index].ljust(widths[index])
-            for index in range(len(columns))
-        )
-        for row in values
-    ]
+    body = [" | ".join(row[index].ljust(widths[index]) for index in range(len(columns))) for row in values]
 
-    return "\n".join([
-        header,
-        divider,
-        *body,
-        f"\nRows returned: {len(rows)}"
-    ])
+    return "\n".join([header, divider, *body, f"\nRows returned: {len(rows)}"])
 
 
 def main():
     if not QUERIES_PATH.exists():
-        raise FileNotFoundError(
-            f"Query file not found: {QUERIES_PATH}"
-        )
+        raise FileNotFoundError(f"Query file not found: {QUERIES_PATH}")
 
     if not DATABASE_URL:
-        raise ValueError(
-            "DATABASE_URL, SUPABASE_DB_URL or POSTGRES_URL "
-            "is missing from .env."
-        )
+        raise ValueError("DATABASE_URL, SUPABASE_DB_URL or POSTGRES_URL is missing from .env.")
 
     LOG_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -113,35 +78,19 @@ def main():
     successful = 0
     failed = 0
 
-    with psycopg.connect(
-        DATABASE_URL,
-        connect_timeout=15,
-        sslmode="require"
-    ) as connection:
+    with psycopg.connect(DATABASE_URL, connect_timeout=15, sslmode="require") as connection:
 
         with LOG_PATH.open("w", encoding="utf-8") as log:
 
             log.write("DISASTER RELIEF MANAGEMENT SYSTEM\n")
             log.write("POSTGRESQL QUERY EXECUTION LOG\n")
-            log.write(
-                f"Execution date: "
-                f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
-            )
+            log.write(f"Execution date: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
             log.write("Database: Supabase PostgreSQL\n")
-            log.write(
-                "SQL file: database/postgre/business_queries.sql\n"
-            )
+            log.write("SQL file: database/postgre/business_queries.sql\n")
             log.write("=" * 90 + "\n\n")
 
-            for number, (comments, statement) in enumerate(
-                statements, start=1
-            ):
-                label = (
-                    " / ".join(comments)
-                    if comments
-                    else f"Business Query {number}"
-                )
-
+            for number, (comments, statement) in enumerate(statements, start=1):
+                label = (" / ".join(comments) if comments else f"Business Query {number}")
                 log.write("-" * 90 + "\n")
                 log.write(f"QUERY {number}: {label}\n")
                 log.write("-" * 90 + "\n")
@@ -156,10 +105,7 @@ def main():
                             log.write("QUERY RESULTS:\n")
                             log.write(format_rows(cursor) + "\n")
                         else:
-                            log.write(
-                                "Execution successful. "
-                                "No result set returned.\n"
-                            )
+                            log.write("Execution successful. No result set returned.\n")
 
                     successful += 1
                     log.write("STATUS: SUCCESS\n")
@@ -176,12 +122,8 @@ def main():
             log.write("EXECUTION SUMMARY\n")
             log.write(f"Successful queries: {successful}\n")
             log.write(f"Failed queries: {failed}\n")
-            log.write(
-                f"Total statements: {len(statements)}\n"
-            )
-            log.write(
-                f"Finished: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
-            )
+            log.write(f"Total statements: {len(statements)}\n")
+            log.write(f"Finished: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
 
     print(f"PostgreSQL query log saved to:\n{LOG_PATH}")
     print(f"Successful: {successful}")

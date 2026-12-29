@@ -1,26 +1,13 @@
-
 # Interactive Disaster Relief Management System.
 from getpass import getpass
-
 from src.db import login, logout, get_role, get_client
-from src.inventory import (
-    get_inventory,
-    record_donation,
-    record_distribution
-)
-from src.requests import (
-    add_request,
-    search_requests,
-    update_request_status,
-    update_request_details,
-    reopen_request,
-    delete_request
-)
+from src.inventory import (get_inventory, record_donation, record_distribution)
+from src.requests import (add_request, search_requests, update_request_status, update_request_details, reopen_request, delete_request)
 from src.reports import generate_report
 
 
 def get_positive_integer(prompt):
-    """Request a positive whole number."""
+    # request a positive whole number
     value = input(prompt).strip()
 
     if not value.isdigit() or int(value) <= 0:
@@ -31,7 +18,7 @@ def get_positive_integer(prompt):
 
 
 def display_inventory():
-    """Display available inventory."""
+    # display available inventory
     inventory = get_inventory()
 
     print("\n--- INVENTORY ---")
@@ -41,69 +28,45 @@ def display_inventory():
         return
 
     for item in inventory:
-        print(
-            f"ID: {item['InventoryID']} | "
-            f"Item: {item['ItemName']} | "
-            f"Quantity: {item['QuantityOnHand']} | "
-            f"Shelter: {item['ShelterName']}"
-        )
+        print(f"ID: {item['InventoryID']} | Item: {item['ItemName']} | Quantity: {item['QuantityOnHand']} | Shelter: {item['ShelterName']}")
 
 
 def display_households():
-    """Display household references without exposing private details."""
+    # display household references without exposing private details
     role = get_role()
 
     if role == "Field":
-        result = get_client().rpc(
-            "get_household_references", {}
-        ).execute()
+        result = get_client().rpc("get_household_references", {}).execute()
         households = result.data
 
     elif role == "Coordinator":
-        result = (
-            get_client()
+        result = ( get_client()
             .table("household")
             .select("householdid, casenumber")
             .order("casenumber")
-            .execute()
-        )
+            .execute())
         households = result.data
 
     else:
-        raise PermissionError(
-            "You cannot access household references."
-        )
+        raise PermissionError("You cannot access household references.")
 
     print("\n--- HOUSEHOLD REFERENCES ---")
 
     for household in households:
-        print(
-            f"Household ID: {household['householdid']} | "
-            f"Case Number: {household['casenumber']}"
-        )
+        print(f"Household ID: {household['householdid']} | Case Number: {household['casenumber']}")
 
     return households
 
 
 def display_requests():
-    """Search and display requests."""
-    status = input(
-        "Status (Pending/Fulfilled/Cancelled, Enter for all): "
-    ).strip()
+    # search and display requests
+    status = input("Status (Pending/Fulfilled/Cancelled, Enter for all): ").strip()
 
-    urgency = input(
-        "Urgency (Low/Medium/High/Critical, Enter for all): "
-    ).strip()
+    urgency = input("Urgency (Low/Medium/High/Critical, Enter for all): ").strip()
 
-    case_number = input(
-        "Household case number (Enter for all): "
-    ).strip()
+    case_number = input("Household case number (Enter for all): ").strip()
 
-    requests = search_requests(
-        status=status if status else None,
-        urgency=urgency if urgency else None,
-        case_number=case_number if case_number else None
-    )
+    requests = search_requests(status=status if status else None, urgency=urgency if urgency else None, case_number=case_number if case_number else None)
 
     print("\n--- REQUESTS ---")
 
@@ -116,91 +79,62 @@ def display_requests():
 
 
 def create_request():
-    """Create a household relief request."""
+    #create a household relief request
     display_households()
 
-    household_id = get_positive_integer(
-        "\nEnter household ID from the references: "
-    )
+    household_id = get_positive_integer("\nEnter household ID from the references: ")
 
     if household_id is None:
         return
 
     display_inventory()
 
-    inventory_id = get_positive_integer(
-        "\nEnter inventory ID: "
-    )
+    inventory_id = get_positive_integer("\nEnter inventory ID: ")
 
     if inventory_id is None:
         return
 
-    quantity = get_positive_integer(
-        "Enter quantity requested: "
-    )
+    quantity = get_positive_integer("Enter quantity requested: ")
 
     if quantity is None:
         return
 
-    urgency = input(
-        "Enter urgency (Low/Medium/High/Critical) [Medium]: "
-    ).strip()
+    urgency = input("Enter urgency (Low/Medium/High/Critical) [Medium]: ").strip()
 
     if not urgency:
         urgency = "Medium"
 
-    request_id = add_request(
-        household_id,
-        inventory_id,
-        quantity,
-        urgency
-    )
+    request_id = add_request(household_id, inventory_id, quantity, urgency)
 
-    print(
-        "Request created successfully. Request ID:",
-        request_id
-    )
+    print("Request created successfully. Request ID:", request_id)
 
 
 def make_donation():
-    """Record a donation."""
+    # record a donation
     display_inventory()
 
-    inventory_id = get_positive_integer(
-        "\nEnter inventory ID: "
-    )
+    inventory_id = get_positive_integer("\nEnter inventory ID: ")
 
     if inventory_id is None:
         return
 
-    quantity = get_positive_integer(
-        "Enter donation quantity: "
-    )
+    quantity = get_positive_integer("Enter donation quantity: ")
 
     if quantity is None:
         return
 
-    donor_name = input(
-        "Enter donor name [Anonymous]: "
-    ).strip()
+    donor_name = input("Enter donor name [Anonymous]: ").strip()
 
     if not donor_name:
         donor_name = "Anonymous"
 
-    donation_id = record_donation(
-        inventory_id,
-        quantity,
-        donor_name
-    )
+    donation_id = record_donation(inventory_id, quantity, donor_name)
 
-    print(
-        "Donation recorded successfully. Donation ID:",
-        donation_id
-    )
+    print("Donation recorded successfully. Donation ID:", donation_id)
 
 
 def make_distribution():
-    """Record a distribution."""
+    # record a distribution
     requests = search_requests(status="Pending")
 
     print("\n--- PENDING REQUESTS ---")
@@ -212,33 +146,23 @@ def make_distribution():
     for request in requests:
         print(request)
 
-    request_id = get_positive_integer(
-        "\nEnter request ID: "
-    )
+    request_id = get_positive_integer("\nEnter request ID: ")
 
     if request_id is None:
         return
 
-    quantity = get_positive_integer(
-        "Enter quantity to distribute: "
-    )
+    quantity = get_positive_integer("Enter quantity to distribute: ")
 
     if quantity is None:
         return
 
-    distribution_id = record_distribution(
-        request_id,
-        quantity
-    )
+    distribution_id = record_distribution(request_id, quantity)
 
-    print(
-        "Distribution recorded successfully. Distribution ID:",
-        distribution_id
-    )
+    print("Distribution recorded successfully. Distribution ID:", distribution_id)
 
 
 def manage_request():
-    """Update or delete a request. Coordinators only."""
+    # update or delete a request. Coordinators only.
     print("\n1. Update request status")
     print("2. Delete pending request")
     print("3. Correct quantity, urgency or item")
@@ -250,9 +174,7 @@ def manage_request():
         print("Invalid option.")
         return
 
-    request_id = get_positive_integer(
-        "Enter request ID: "
-    )
+    request_id = get_positive_integer("Enter request ID: ")
 
     if request_id is None:
         return
@@ -272,13 +194,7 @@ def manage_request():
         urgency = input("New urgency (Low/Medium/High/Critical): ").strip()
         item = input("New inventory ID: ").strip()
 
-        update_request_details(
-            request_id,
-            int(quantity) if quantity else None,
-            urgency or None,
-            int(item) if item else None,
-        )
-
+        update_request_details(request_id, int(quantity) if quantity else None, urgency or None, int(item) if item else None)
         print("Request updated successfully.")
 
     elif choice == "4":
@@ -292,7 +208,7 @@ def manage_request():
 
 
 def display_report():
-    """Display the report available to the logged-in role."""
+    # display the report available to the logged in role
     report = generate_report()
 
     print("\n--- REPORT ---")
@@ -358,7 +274,7 @@ def administrator_menu():
 
 
 def run_application():
-    """Authenticate the user and display their role-specific menu."""
+    # authenticate the user and display their role-specific menu
     print("======================================")
     print(" DISASTER RELIEF MANAGEMENT SYSTEM")
     print("======================================")
@@ -439,14 +355,8 @@ def run_application():
 
                 elif role == "Administrator":
                     if choice == "1":
-                        print(
-                            "\nManage user accounts and assign roles "
-                            "through the Supabase Dashboard."
-                        )
-                        print(
-                            "Account administration is not yet "
-                            "implemented in the Python interface."
-                        )
+                        print("\nManage user accounts and assign roles through the Supabase Dashboard.")
+                        print("Account administration is not yet implemented in the Python interface.")
                     elif choice == "2":
                         break
                     else:
@@ -466,7 +376,7 @@ def run_application():
     finally:
         logout()
 
-    print("Thank you for using the Disaster Relief Management System.")
+    print("Thank you for using the Disaster Relief Management System. :D")
 
 
 if __name__ == "__main__":

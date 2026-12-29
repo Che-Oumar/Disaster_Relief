@@ -1,7 +1,7 @@
 -- Database automation for donations and distributions
 
--- DONATION AUTOMATION: Automatically maintain inventory when donations are inserted, updated, or deleted.
 
+-- DONATION AUTOMATION: Automatically maintain inventory when donations are inserted, updated, or deleted
 CREATE OR REPLACE FUNCTION fn_add_donation_to_inventory()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -60,7 +60,7 @@ AFTER INSERT OR UPDATE OR DELETE ON Donation
 FOR EACH ROW
 EXECUTE FUNCTION fn_add_donation_to_inventory();
 
--- DISTRIBUTION VALIDATION: Validate distributions before inserting or updating a distribution record.
+-- DISTRIBUTION VALIDATION: Validate distributions before inserting or updating a distribution record
 CREATE OR REPLACE FUNCTION fn_validate_distribution()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -74,7 +74,7 @@ DECLARE
     v_status VARCHAR(12);
 BEGIN
 
-    -- Get the target request and lock its rows.
+    -- Get the target request and lock its rows
     SELECT r.InventoryID, r.QuantityRequested,
            r.Status, i.QuantityOnHand
     INTO v_inventory_id, v_requested,
@@ -156,7 +156,7 @@ BEFORE INSERT OR UPDATE ON Distribution
 FOR EACH ROW
 EXECUTE FUNCTION fn_validate_distribution();
 
--- REQUEST STATUS AUTOMATION: Recalculate request status after a distribution is inserted, updated, or deleted.
+-- REQUEST STATUS AUTOMATION: Recalculate request status after a distribution is inserted, updated, or deleted
 CREATE OR REPLACE FUNCTION fn_refresh_request_status(
     p_request_id INTEGER
 )

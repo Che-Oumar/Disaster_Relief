@@ -1,7 +1,6 @@
--- Run once on a freshly built database.
 PRAGMA foreign_keys = ON;
 
--- Transaction 1 (COMMIT): donate 20, then supply the last 2 units of request 10.
+-- Transaction 1 - donate 20, then supply the last 2 units of request 10
 SELECT 'BEFORE' AS Step, i.QuantityOnHand AS Stock,
   (SELECT Status FROM Request WHERE RequestID = 10) AS RequestStatus, (SELECT COUNT(*) FROM Distribution WHERE RequestID = 10) AS Distributions
 FROM Inventory i WHERE i.InventoryID = 10;
@@ -15,7 +14,7 @@ SELECT 'AFTER COMMIT' AS Step, i.QuantityOnHand AS Stock,
   (SELECT Status FROM Request WHERE RequestID = 10) AS RequestStatus, (SELECT COUNT(*) FROM Distribution WHERE RequestID = 10) AS Distributions
 FROM Inventory i WHERE i.InventoryID = 10;
 
--- Transaction 2 (ROLLBACK): the same kind of change on request 15 is undone.
+-- Transaction 2 (ROLLBACK) - the same kind of change on request 15 is undone
 SELECT 'BEFORE' AS Step, i.QuantityOnHand AS Stock,
   (SELECT Status FROM Request WHERE RequestID = 15) AS RequestStatus, (SELECT COUNT(*) FROM Distribution WHERE RequestID = 15) AS Distributions
 FROM Inventory i WHERE i.InventoryID = 15;

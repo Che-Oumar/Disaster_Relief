@@ -1,17 +1,13 @@
-
--- DISASTER RELIEF MANAGEMENT SYSTEM
--- SUPABASE AUTHENTICATION AND ROW LEVEL SECURITY
+-- DISASTER RELIEF MANAGEMENT SYSTEM SUPABASE AUTHENTICATION AND ROW LEVEL SECURITY
 
 -- 1. LINK VOLUNTEERS TO SUPABASE AUTH USERS
-
 ALTER TABLE public.volunteer
 ADD COLUMN IF NOT EXISTS auth_user_id UUID UNIQUE
 REFERENCES auth.users(id)
 ON DELETE SET NULL;
 
 
--- 2. CREATE ROLE-CHECKING FUNCTION
-
+-- 2. CREATE ROLE CHECKING FUNCTION
 CREATE OR REPLACE FUNCTION public.get_user_role()
 RETURNS TEXT
 LANGUAGE SQL
@@ -43,7 +39,6 @@ TO authenticated;
 
 
 -- 3. ENABLE ROW LEVEL SECURITY ON ALL EIGHT TABLES
-
 ALTER TABLE public.community ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.household ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.shelter ENABLE ROW LEVEL SECURITY;
@@ -55,55 +50,52 @@ ALTER TABLE public.distribution ENABLE ROW LEVEL SECURITY;
 
 
 -- 4. SET TABLE AND SEQUENCE PERMISSIONS
-
 GRANT USAGE ON SCHEMA public TO authenticated;
 
--- Remove previous API permissions.
+-- Remove previous API permissions
 REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA public
 FROM PUBLIC, anon, authenticated;
 
 REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public
 FROM PUBLIC, anon, authenticated;
 
--- Community: read access.
+-- Community: read access
 GRANT SELECT ON public.community TO authenticated;
 
--- Shelter: read and write permissions, controlled by RLS.
+-- Shelter: read and write permissions, controlled by RLS
 GRANT SELECT, INSERT, UPDATE, DELETE
 ON public.shelter TO authenticated;
 
--- Household: direct access is restricted by RLS.
+-- Household: direct access is restricted by RLS
 GRANT SELECT, INSERT, UPDATE, DELETE
 ON public.household TO authenticated;
 
--- Volunteer: controlled by RLS.
+-- Volunteer: controlled by RLS
 GRANT SELECT, INSERT, UPDATE, DELETE
 ON public.volunteer TO authenticated;
 
--- Inventory: controlled by RLS.
+-- Inventory: controlled by RLS
 GRANT SELECT, INSERT, UPDATE, DELETE
 ON public.inventory TO authenticated;
 
--- Donation: controlled by RLS.
+-- Donation: controlled by RLS
 GRANT SELECT, INSERT, UPDATE, DELETE
 ON public.donation TO authenticated;
 
--- Request: controlled by RLS.
+-- Request: controlled by RLS
 GRANT SELECT, INSERT, UPDATE, DELETE
 ON public.request TO authenticated;
 
--- Distribution: controlled by RLS.
+-- Distribution: controlled by RLS
 GRANT SELECT, INSERT, UPDATE, DELETE
 ON public.distribution TO authenticated;
 
--- Allow authenticated inserts to use identity sequences.
+-- Allow authenticated inserts to use identity sequences
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public
 TO authenticated;
 
 
 -- 5. REMOVE EXISTING POLICIES
--- Makes this script safe to run again.
-
 DROP POLICY IF EXISTS "community_read"
 ON public.community;
 
@@ -151,9 +143,7 @@ DROP POLICY IF EXISTS "distribution_manage"
 ON public.distribution;
 
 
--- 6. COMMUNITY POLICIES
--- All four roles can view communities.
-
+-- 6. COMMUNITY POLICIES: All four roles can view communities.
 CREATE POLICY "community_read"
 ON public.community
 FOR SELECT
@@ -164,10 +154,7 @@ USING (
 );
 
 
--- 7. SHELTER POLICIES
--- All four roles can view shelters.
--- Coordinators can manage shelters.
-
+-- 7. SHELTER POLICIES: All four roles can view shelters. Coordinators can manage shelters.
 CREATE POLICY "shelter_read"
 ON public.shelter
 FOR SELECT
@@ -189,10 +176,7 @@ WITH CHECK (
 );
 
 
--- 8. HOUSEHOLD POLICIES
--- Only coordinators can directly access household records.
--- Field volunteers use the restricted function below.
-
+-- 8. HOUSEHOLD POLICIES: Only coordinators can directly access household records. Field volunteers use the restricted function below.
 CREATE POLICY "household_coordinator_access"
 ON public.household
 FOR ALL
@@ -205,9 +189,7 @@ WITH CHECK (
 );
 
 
--- 9. VOLUNTEER POLICIES
--- Coordinators and administrators can manage volunteers.
-
+-- 9. VOLUNTEER POLICIES: Coordinators and administrators can manage volunteers.
 CREATE POLICY "volunteer_manage"
 ON public.volunteer
 FOR ALL
@@ -222,10 +204,7 @@ WITH CHECK (
 );
 
 
--- 10. INVENTORY POLICIES
--- All operational roles can view inventory.
--- Coordinators and warehouse volunteers can manage it.
-
+-- 10. INVENTORY POLICIES: All operational roles can view inventory. Coordinators and warehouse volunteers can manage it.
 CREATE POLICY "inventory_read"
 ON public.inventory
 FOR SELECT
@@ -249,9 +228,7 @@ WITH CHECK (
 );
 
 
--- 11. DONATION POLICIES
--- Coordinators and warehouse volunteers manage donations.
-
+-- 11. DONATION POLICIES: Coordinators and warehouse volunteers manage donations.
 CREATE POLICY "donation_manage"
 ON public.donation
 FOR ALL
@@ -266,11 +243,7 @@ WITH CHECK (
 );
 
 
--- 12. REQUEST POLICIES
--- Coordinators and field volunteers can view requests.
--- Both can create requests.
--- Only coordinators can update or delete requests.
-
+-- 12. REQUEST POLICIES: Coordinators and field volunteers can view requests. Both can create requests. Only coordinators can update or delete requests.
 CREATE POLICY "request_read"
 ON public.request
 FOR SELECT
@@ -301,10 +274,7 @@ WITH CHECK (
 );
 
 
--- 13. DISTRIBUTION POLICIES
--- Coordinators and field volunteers can view and record
--- distributions. Only coordinators can update or delete.
-
+-- 13. DISTRIBUTION POLICIES: Coordinators and field volunteers can view and record distributions. Only coordinators can update or delete.
 CREATE POLICY "distribution_read"
 ON public.distribution
 FOR SELECT
@@ -335,10 +305,7 @@ WITH CHECK (
 );
 
 
--- 14. FIELD VOLUNTEER HOUSEHOLD REFERENCE FUNCTION
--- Returns only HouseholdID and CaseNumber.
--- Does not expose names, phone numbers or addresses.
-
+-- 14. FIELD VOLUNTEER HOUSEHOLD REFERENCE FUNCTION: Returns only HouseholdID and CaseNumber. Does not expose names, phone numbers or addresses.
 CREATE OR REPLACE FUNCTION public.get_household_references()
 RETURNS TABLE (
     householdid INTEGER,
@@ -361,10 +328,7 @@ GRANT EXECUTE ON FUNCTION public.get_household_references()
 TO authenticated;
 
 
--- 15. SECURE TRIGGER FUNCTION EXECUTION
--- Allow database triggers to update protected records
--- without giving volunteers direct update permissions.
-
+-- 15. SECURE TRIGGER FUNCTION EXECUTION: Allow database triggers to update protected records without giving volunteers direct update permissions.
 ALTER FUNCTION public.fn_add_donation_to_inventory()
 SECURITY DEFINER
 SET search_path = pg_catalog, public;
@@ -381,19 +345,16 @@ ALTER FUNCTION public.fn_apply_distribution()
 SECURITY DEFINER
 SET search_path = pg_catalog, public;
 
--- Prevent direct API execution of the internal status function.
+-- Prevent direct API execution of the internal status function
 REVOKE ALL ON FUNCTION public.fn_refresh_request_status(INTEGER)
 FROM PUBLIC, anon, authenticated;
 
 
--- 16. REPORT VIEWS
--- Section 4 revokes access to views too, so grant it back.
-
+-- 16. REPORT VIEWS:
 -- Uses the caller's own row level security.
 ALTER VIEW public.vw_low_stock_inventory SET (security_invoker = true);
 
--- Field volunteers cannot read household rows, so this view runs as its
--- owner, filters by role and shows contact names to Coordinators only.
+-- Field volunteers cannot read household rows, so this view runs as its owner, filters by role and shows contact names to Coordinators only.
 CREATE OR REPLACE VIEW public.vw_outstanding_requests AS
 SELECT
     r.requestid,
@@ -420,8 +381,7 @@ GRANT SELECT ON public.vw_low_stock_inventory,
 TO authenticated;
 
 
--- 17. CURRENT VOLUNTEER ID (used by the Python app)
-
+-- 17. CURRENT VOLUNTEER ID -> used by the Python app
 CREATE OR REPLACE FUNCTION public.get_current_volunteer_id()
 RETURNS INTEGER
 LANGUAGE SQL
@@ -442,9 +402,7 @@ GRANT EXECUTE ON FUNCTION public.get_current_volunteer_id()
 TO authenticated;
 
 
--- 18. RECORDS MUST BE UNDER YOUR OWN VOLUNTEER ID
--- RESTRICTIVE policies apply on top of the role policies.
-
+-- 18. RECORDS MUST BE UNDER YOUR OWN VOLUNTEER ID RESTRICTIVE policies apply on top of the role policies.
 DROP POLICY IF EXISTS "donation_own_id" ON public.donation;
 CREATE POLICY "donation_own_id" ON public.donation
 AS RESTRICTIVE FOR INSERT TO authenticated
@@ -455,7 +413,7 @@ CREATE POLICY "distribution_own_id" ON public.distribution
 AS RESTRICTIVE FOR INSERT TO authenticated
 WITH CHECK (volunteerid = (SELECT public.get_current_volunteer_id()));
 
--- The recorded volunteer cannot be changed afterwards.
+-- The recorded volunteer cannot be changed afterwards
 REVOKE UPDATE ON public.donation, public.distribution FROM authenticated;
 GRANT UPDATE (inventoryid, donorname, quantity, receivedon)
 ON public.donation TO authenticated;
@@ -464,7 +422,6 @@ ON public.distribution TO authenticated;
 
 
 -- 19. REQUEST INTEGRITY
-
 DROP POLICY IF EXISTS "request_new_pending" ON public.request;
 CREATE POLICY "request_new_pending" ON public.request
 AS RESTRICTIVE FOR INSERT TO authenticated
@@ -483,9 +440,7 @@ BEGIN
     FROM public.distribution AS d
     WHERE d.requestid = OLD.requestid;
 
-    -- Fulfilled and Cancelled requests are closed, with two exceptions:
-    -- a Fulfilled request reopens if a distribution is reversed, and a
-    -- Cancelled request can be reopened as it was (to undo a mistake).
+    -- Fulfilled and Cancelled requests are closed, with two exceptions: a Fulfilled request reopens if a distribution is reversed, and a Cancelled request can be reopened as it was (to undo a mistake).
     IF OLD.status <> 'Pending' AND NEW IS DISTINCT FROM OLD THEN
         IF NEW.status <> 'Pending'
            OR (to_jsonb(NEW) - 'status') <> (to_jsonb(OLD) - 'status')
@@ -533,8 +488,7 @@ EXECUTE FUNCTION public.fn_guard_request();
 
 
 -- 20. STOCK, DONATION AND COORDINATOR RESTRICTIONS
-
--- Stock changes only through donations and distributions (the triggers).
+-- Stock changes only through donations and distributions (the triggers)
 REVOKE UPDATE ON public.inventory FROM authenticated;
 GRANT UPDATE (itemname) ON public.inventory TO authenticated;
 
@@ -543,10 +497,10 @@ CREATE POLICY "inventory_starts_empty" ON public.inventory
 AS RESTRICTIVE FOR INSERT TO authenticated
 WITH CHECK (quantityonhand = 0);
 
--- Donation records are permanent for application users.
+-- Donation records are permanent for application users
 REVOKE UPDATE, DELETE ON public.donation FROM authenticated;
 
--- Only an Administrator may add, change or remove Coordinators.
+-- Only an Administrator may add, change or remove Coordinators
 DROP POLICY IF EXISTS "coordinator_insert_guard" ON public.volunteer;
 CREATE POLICY "coordinator_insert_guard" ON public.volunteer
 AS RESTRICTIVE FOR INSERT TO authenticated

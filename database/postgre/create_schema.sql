@@ -1,5 +1,4 @@
--- PostgreSQL schema: eight related tables.
--- THIS IS A REBUILD SCRIPT running this drops and recreates the eight tables.
+-- PostgreSQL schema for the eight related tables
 
 DROP VIEW IF EXISTS vw_outstanding_requests;
 DROP VIEW IF EXISTS vw_low_stock_inventory;

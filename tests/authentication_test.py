@@ -1,4 +1,3 @@
-
 from getpass import getpass
 from src.db import login, logout, get_role, get_volunteer_id
 

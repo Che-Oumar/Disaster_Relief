@@ -1,11 +1,7 @@
 -- sample data: 75 rows in each of the eight tables
--- Run after create_schema.sql and create_functions_triggers.sql
--- THIS IS A RELOAD SCRIPT running this file replaces all existing rows in the eight tables
--- resets identity counters and rebuilds the same 75-row-per-table sample dataset
-
 BEGIN;
 
--- Remember linked login accounts so a reload does not break sign-in.
+-- Remembers linked login accounts so a reload does not break sign-in
 CREATE TEMP TABLE keep_links (volunteerid INT, auth_user_id UUID, role TEXT, isactive BOOLEAN) ON COMMIT DROP;
 DO $$ BEGIN
     IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public'

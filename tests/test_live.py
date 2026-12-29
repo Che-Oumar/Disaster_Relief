@@ -1,8 +1,4 @@
-"""Tests against the real Supabase project. Skipped unless logins are set.
-
-Set TEST_<ROLE>_EMAIL and TEST_<ROLE>_PASSWORD for COORDINATOR, WAREHOUSE
-and FIELD (environment or .env). Each test removes the record it creates.
-"""
+# Tests against the real Supabase project
 import os
 import unittest
 
@@ -41,8 +37,7 @@ class LiveDatabaseTests(unittest.TestCase):
     def test_warehouse_cannot_edit_stock(self):
         self.sign_in("WAREHOUSE")
         with self.assertRaises(Exception):
-            db.get_client().table("inventory").update(
-                {"quantityonhand": 999}).eq("inventoryid", 1).execute()
+            db.get_client().table("inventory").update({"quantityonhand": 999}).eq("inventoryid", 1).execute()
 
 
 if __name__ == "__main__":

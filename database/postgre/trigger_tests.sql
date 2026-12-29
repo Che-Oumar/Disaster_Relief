@@ -1,5 +1,4 @@
--- PostgreSQL trigger tests. Run after security_setup.sql, on fresh sample data.
--- Every row should say PASS. All data changes are undone.
+-- PostgreSQL trigger tests
 DROP TABLE IF EXISTS pg_temp.results;
 CREATE TEMP TABLE results (n SERIAL, test TEXT, result TEXT);
 
@@ -20,7 +19,7 @@ DO $$
 DECLARE s INT; d INT; x INT; kept JSONB;
     stock CONSTANT TEXT := 'SELECT quantityonhand FROM inventory WHERE inventoryid = 5';
 BEGIN
-  BEGIN  -- everything in this inner block is undone
+  BEGIN  
     EXECUTE stock INTO s;
 
     -- Donations: insert, update, delete
@@ -59,7 +58,7 @@ BEGIN
     PERFORM pg_temp.check_that('Cancelled request can be reopened',
         (SELECT status FROM request WHERE requestid = 5) = 'Pending');
 
-    -- Rollback: a failure undoes the earlier step too
+    -- Rollback -> a failure undoes the earlier step too
     BEGIN
         INSERT INTO donation (inventoryid, volunteerid, donorname, quantity)
         VALUES (5, 5, 'Rollback test', 10);

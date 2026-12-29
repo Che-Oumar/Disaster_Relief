@@ -1,6 +1,4 @@
 -- SQLite CRUD testing operations
--- Run the complete section in a transaction so the test record is removed
-
 BEGIN TRANSACTION;
 
 --test request

@@ -23,10 +23,7 @@ CRUD STEPS (in memory, rolled back)
 
 BEGIN TRANSACTION;
 
-INSERT INTO Request (
-    RequestID, HouseholdID, InventoryID, QuantityRequested,
-    Urgency, Status, RequestedOn
-)
+INSERT INTO Request (RequestID, HouseholdID, InventoryID, QuantityRequested, Urgency, Status, RequestedOn)
 VALUES (900001, 1, 1, 5, 'Medium', 'Pending', '2099-12-24');
 Rows affected: 1
 

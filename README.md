@@ -46,6 +46,40 @@ Run each file in this order:
 Use as needed: `business_queries.sql` (one query at a time), `transaction_tests.sql`
 and `verify_database.sql` in `database/postgre/`.
 
+## Login accounts
+
+Complete these steps after building the database.
+
+### 1. Create the users
+
+In Supabase Authentication, create one user for each role you want to test.
+
+### 2. Link the volunteer accounts
+
+Run this once for each Field, Warehouse and Coordinator user:
+
+```sql
+UPDATE public.volunteer
+SET auth_user_id = (SELECT id FROM auth.users WHERE email = 'LOGIN_EMAIL')
+WHERE volunteerid = VOLUNTEER_ID;
+```
+
+Replace `LOGIN_EMAIL` with the user's email, and `VOLUNTEER_ID` with the number below.
+
+| Role | Volunteer ID |
+|---|---|
+| Field | 1 |
+| Warehouse | 2 |
+| Coordinator | 3 |
+
+### 3. Set up the Administrator
+
+Set this in the user's app metadata, No volunteer link is needed.
+
+```
+{"role": "Administrator"}
+```
+
 ## Request rules
 - A new request is Pending. Only distributions can make it Fulfilled.
 - Fulfilled requests are closed, unless a distribution is reversed.

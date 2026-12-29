@@ -1,6 +1,4 @@
 -- Row counts for all eight required tables.
---RUN SEPARATELY IN SUPABASE
-
 SELECT 'Community' AS TableName, COUNT(*) AS RowCount FROM Community
 UNION ALL
 SELECT 'Shelter', COUNT(*) FROM Shelter
@@ -18,20 +16,20 @@ UNION ALL
 SELECT 'Distribution', COUNT(*) FROM Distribution
 ORDER BY TableName;
 
--- Confirm views exist.
+-- Confirm views exist
 SELECT table_name
 FROM information_schema.views
 WHERE table_schema = 'public'
   AND table_name IN ('vw_low_stock_inventory', 'vw_outstanding_requests')
 ORDER BY table_name;
 
--- Confirm trigger names.
+-- Confirm trigger names
 SELECT event_object_table AS TableName, trigger_name
 FROM information_schema.triggers
 WHERE trigger_schema = 'public'
 ORDER BY event_object_table, trigger_name;
 
--- Check for requests marked fulfilled without a complete distribution.
+-- Check for requests marked fulfilled without a complete distribution
 SELECT r.RequestID, r.QuantityRequested,
        COALESCE(SUM(d.Quantity), 0) AS TotalDistributed
 FROM Request r
@@ -40,7 +38,7 @@ WHERE r.Status = 'Fulfilled'
 GROUP BY r.RequestID, r.QuantityRequested
 HAVING COALESCE(SUM(d.Quantity), 0) < r.QuantityRequested;
 
--- Donations or distributions by the wrong volunteer. Expect no rows.
+-- Donations or distributions by the wrong volunteer
 SELECT 'Donation' AS record, d.DonationID AS id
 FROM Donation d
 JOIN Inventory i ON i.InventoryID = d.InventoryID

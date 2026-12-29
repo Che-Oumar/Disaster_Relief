@@ -1,4 +1,3 @@
-
 import os
 from getpass import getpass
 
@@ -16,46 +15,30 @@ email = input("Enter test account email: ")
 password = getpass("Enter account password: ")
 
 try:
-    supabase.auth.sign_in_with_password({
-        "email": email,
-        "password": password
-    })
+    supabase.auth.sign_in_with_password({"email": email, "password": password})
 
     print("\nLogin successful!")
 
     role = supabase.rpc("get_user_role", {}).execute().data
     print("Detected role:", role)
 
-    # Test access to private household information.
-    households = supabase.table("household").select(
-        "householdid, casenumber, contactname, phonenumber, streetaddress"
-    ).limit(5).execute()
+    # Test access to private household information
+    households = supabase.table("household").select("householdid, casenumber, contactname, phonenumber, streetaddress").limit(5).execute()
 
     household_count = len(households.data)
 
     print("Private household records returned:", household_count)
 
     if role == "Coordinator":
-        print(
-            "Coordinator household access:",
-            "PASS" if household_count > 0 else "CHECK"
-        )
+        print("Coordinator household access:", "PASS" if household_count > 0 else "CHECK")
     else:
-        print(
-            "Private household restriction:",
-            "PASS" if household_count == 0 else "FAIL"
-        )
+        print("Private household restriction:", "PASS" if household_count == 0 else "FAIL")
 
-    # Test household reference access for Field Volunteers.
+    # Test household reference access for Field Volunteers
     if role == "Field":
-        references = supabase.rpc(
-            "get_household_references", {}
-        ).execute()
+        references = supabase.rpc("get_household_references", {}).execute()
 
-        print(
-            "Household references returned:",
-            len(references.data)
-        )
+        print("Household references returned:", len(references.data))
 
         if len(references.data) > 0:
             print("Field household reference access: PASS")
@@ -64,16 +47,11 @@ try:
 
     # Test inventory access.
     if role in ["Coordinator", "Warehouse", "Field"]:
-        inventory = supabase.table("inventory").select(
-            "inventoryid, itemname, quantityonhand"
-        ).limit(5).execute()
+        inventory = supabase.table("inventory").select("inventoryid, itemname, quantityonhand").limit(5).execute()
 
         print("Inventory records returned:", len(inventory.data))
 
-        print(
-            "Inventory read access:",
-            "PASS" if len(inventory.data) > 0 else "CHECK"
-        )
+        print("Inventory read access:", "PASS" if len(inventory.data) > 0 else "CHECK")
     else:
         print("Inventory access not granted to Administrator.")
 

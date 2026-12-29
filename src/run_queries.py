@@ -55,33 +55,13 @@ def format_rows(cursor):
     if not rows:
         return "No rows returned."
 
-    values = [
-        [str(row[column]) if row[column] is not None else "NULL"
-         for column in columns]
-        for row in rows
-    ]
-
-    widths = [
-        max(len(columns[index]), *(len(row[index]) for row in values))
-        for index in range(len(columns))
-    ]
-
-    header = " | ".join(
-        columns[index].ljust(widths[index])
-        for index in range(len(columns))
-    )
+    values = [[str(row[column]) if row[column] is not None else "NULL" for column in columns] for row in rows]
+    widths = [max(len(columns[index]), *(len(row[index]) for row in values)) for index in range(len(columns))]
+    header = " | ".join(columns[index].ljust(widths[index]) for index in range(len(columns)))
     divider = "_|_".join("_" * widths[index] for index in range(len(columns)))
-    body = [
-        " | ".join(
-            row[index].ljust(widths[index])
-            for index in range(len(columns))
-        )
-        for row in values
-    ]
+    body = [" | ".join(row[index].ljust(widths[index]) for index in range(len(columns))) for row in values]
 
-    return "\n".join(
-        [header, divider, *body, f"\nRows returned: {len(rows)}"]
-    )
+    return "\n".join([header, divider, *body, f"\nRows returned: {len(rows)}"])
 
 
 def main():
@@ -99,18 +79,14 @@ def main():
         with LOG_PATH.open("w", encoding="utf-8") as log:
             log.write("DISASTER RELIEF MANAGEMENT SYSTEM\n")
             log.write("SQL QUERY EXECUTION LOG\n")
-            log.write(
-                f"Execution date: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
-            )
+            log.write(f"Execution date: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
             log.write(f"Database: {DB_PATH.relative_to(ROOT).as_posix()}\n")
             log.write(f"SQL file: {QUERIES_PATH.relative_to(ROOT).as_posix()}\n")
             log.write("-" * 90 + "\n\n")
 
-            # Install the views and triggers before running the SQL queries.
+            # Install the views and triggers before running the SQL queries
             log.write("SETUP: Installing database views and triggers\n")
-            connection.executescript(
-                OBJECTS_PATH.read_text(encoding="utf-8")
-            )
+            connection.executescript(OBJECTS_PATH.read_text(encoding="utf-8"))
             log.write("Setup completed successfully.\n\n")
 
             sql_text = QUERIES_PATH.read_text(encoding="utf-8")
@@ -118,11 +94,7 @@ def main():
 
             for number, (comments, statement) in enumerate(statements, start=1):
                 label_parts = [comment for comment in comments if comment]
-                label = (
-                    " / ".join(label_parts)
-                    if label_parts
-                    else f"SQL Statement {number}"
-                )
+                label = (" / ".join(label_parts) if label_parts else f"SQL Statement {number}")
 
                 log.write("-" * 90 + "\n")
                 log.write(f"STATEMENT {number}: {label}\n")
@@ -138,9 +110,7 @@ def main():
                         log.write(format_rows(cursor) + "\n")
                     else:
                         connection.commit()
-                        log.write(
-                            f"Execution successful. Rows affected: {cursor.rowcount}\n"
-                        )
+                        log.write(f"Execution successful. Rows affected: {cursor.rowcount}\n")
 
                 except sqlite3.Error as error:
                     connection.rollback()
@@ -149,9 +119,7 @@ def main():
                 log.write("\n")
 
             log.write("=" * 90 + "\n")
-            log.write(
-                f"Execution finished: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
-            )
+            log.write(f"Execution finished: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
 
     finally:
         connection.close()

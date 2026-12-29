@@ -1,5 +1,4 @@
--- 18 business queries
--- DO NOT PASTE ALL IN POSTGRESQL TOOL AS IT CUTS THEM OFF OFTEN (* -LIKES TO CUT OFF)
+-- Disaster Relief - 18 business queries
 
 -- 1. List registered communities
 SELECT CommunityID, CommunityName, Parish
@@ -24,8 +23,7 @@ FROM Request
 WHERE Status = 'Pending'
 ORDER BY RequestedOn;
 
--- Joins and aggregate queries (5-8)
-
+-- Joins and aggregate queries
 -- 5. Count households registered in each community
 SELECT c.CommunityName, COUNT(h.HouseholdID) AS HouseholdCount
 FROM Community c
@@ -55,8 +53,7 @@ LEFT JOIN Distribution d ON d.RequestID = r.RequestID
 GROUP BY s.ShelterID, s.ShelterName
 ORDER BY TotalDistributed DESC;
 
--- Advanced queries (9-12)
-
+-- Advanced queries
 -- 9. Display urgent unfulfilled requests *
 SELECT r.RequestID, h.ContactName, i.ItemName, r.QuantityRequested, r.Urgency
 FROM Request r
@@ -109,8 +106,7 @@ WHERE NOT EXISTS (
 )
 ORDER BY h.ContactName;
 
--- Additional basic queries (13-14)
-
+-- Additional basic queries
 -- 13. List all active volunteers and their roles
 SELECT VolunteerID, FirstName, LastName, Role, Email
 FROM Volunteer
@@ -123,8 +119,7 @@ FROM Inventory
 WHERE QuantityOnHand < 10
 ORDER BY QuantityOnHand, ItemName;
 
--- Additional joins and aggregate queries (15-16)
-
+-- Additional joins and aggregate queries
 -- 15. Calculate total donated quantity by each volunteer
 SELECT v.VolunteerID, v.FirstName, v.LastName,
        COALESCE(SUM(d.Quantity), 0) AS TotalDonated
@@ -142,8 +137,7 @@ LEFT JOIN Household h ON h.CommunityID = c.CommunityID
 GROUP BY c.Parish
 ORDER BY HouseholdCount DESC, c.Parish;
 
--- Additional advanced queries (17-18)
-
+-- Additional advanced queries 
 -- 17. Find inventory items with stock below the average for their shelter
 SELECT i.InventoryID, s.ShelterName, i.ItemName, i.QuantityOnHand
 FROM Inventory i

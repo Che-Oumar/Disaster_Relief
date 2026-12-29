@@ -1413,7 +1413,5 @@ ALTER TABLE ONLY public.volunteer
 
 --
 -- PostgreSQL database dump complete
---
-
 \unrestrict sMoaxxjgzh2gM3BxJfNVRgRMn48zzSdmqNxrvAeDdMpSAHV8htM2gWU1cwFuDi9
 

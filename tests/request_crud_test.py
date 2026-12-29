@@ -1,13 +1,7 @@
 from src.requests import add_request, update_request_status, delete_request
 
 # Add a temporary request
-request_id = add_request(
-    household_id=1,
-    inventory_id=1,
-    quantity=2,
-    urgency="Medium"
-)
-
+request_id = add_request(household_id=1, inventory_id=1, quantity=2, urgency="Medium")
 print("Request created:", request_id)
 
 # Update its status

@@ -1,6 +1,4 @@
 -- View 1: inventory items with low stock.
--- The threshold is 10 units; adjust the condition if the project defines another threshold.
-
 CREATE OR REPLACE VIEW vw_low_stock_inventory AS
 SELECT
     i.InventoryID,

@@ -1,4 +1,4 @@
--- Same fictional data as PostgreSQL. Loads with or without triggers; re-runnable.
+-- Same fictional data as PostgreSQL
 PRAGMA foreign_keys = ON;
 BEGIN;
 DELETE FROM Distribution;

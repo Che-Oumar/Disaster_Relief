@@ -6,12 +6,12 @@ STATUSES = {"Pending", "Fulfilled", "Cancelled"}
 
 
 def _tidy(value):
-    """Accept any capitalisation, such as 'pending' or 'HIGH'."""
+    # accept any capitalisation, such as 'pending' or 'HIGH'
     return value.strip().capitalize() if isinstance(value, str) else value
 
 
 def add_request(household_id, inventory_id, quantity, urgency="Medium"):
-    """Create a request. Coordinators and Field Volunteers only."""
+    # create a request. Coordinators and Field Volunteers only
     urgency = _tidy(urgency)
     require_role(["Coordinator", "Field"])
 
@@ -21,18 +21,12 @@ def add_request(household_id, inventory_id, quantity, urgency="Medium"):
     if urgency not in URGENCY:
         raise ValueError("Invalid urgency.")
 
-    result = get_client().table("request").insert({
-        "householdid": household_id,
-        "inventoryid": inventory_id,
-        "quantityrequested": quantity,
-        "urgency": urgency
-    }).execute()
-
+    result = get_client().table("request").insert({"householdid": household_id, "inventoryid": inventory_id, "quantityrequested": quantity, "urgency": urgency}).execute()
     return result.data[0]["requestid"]
 
 
 def search_requests(status=None, urgency=None, case_number=None):
-    """Search requests available to Coordinators and Field Volunteers."""
+    # search requests available to Coordinators and Field Volunteers
     status = _tidy(status)
     urgency = _tidy(urgency)
     require_role(["Coordinator", "Field"])
@@ -45,14 +39,10 @@ def search_requests(status=None, urgency=None, case_number=None):
 
     client = get_client()
 
-    query = (
-        client.table("request")
-        .select(
-            "requestid, householdid, inventoryid, quantityrequested, "
+    query = (client.table("request")
+        .select("requestid, householdid, inventoryid, quantityrequested, "
             "urgency, status, requestedon, "
-            "inventory(itemname)"
-        )
-    )
+            "inventory(itemname)"))
 
     if status is not None:
         query = query.eq("status", status)
@@ -64,15 +54,12 @@ def search_requests(status=None, urgency=None, case_number=None):
 
     result = query.execute()
 
-    # Coordinators read case numbers directly; Field Volunteers use the
-    # restricted RPC, which returns nothing for any other role.
+    # Coordinators read case numbers directly; Field Volunteers use the restricted RPC, which returns nothing for any other role
     if get_role() == "Coordinator":
-        households = (
-            client.table("household")
+        households = (client.table("household")
             .select("householdid, casenumber")
             .execute()
-            .data
-        )
+            .data)
     else:
         households = client.rpc("get_household_references", {}).execute().data
 
@@ -87,22 +74,14 @@ def search_requests(status=None, urgency=None, case_number=None):
     requests = []
 
     for row in result.data:
-        requests.append({
-            "RequestID": row["requestid"],
-            "HouseholdID": row["householdid"],
-            "CaseNumber": references.get(row["householdid"], "Unavailable"),
-            "ItemName": row["inventory"]["itemname"],
-            "QuantityRequested": row["quantityrequested"],
-            "Urgency": row["urgency"],
-            "Status": row["status"],
-            "RequestedOn": row["requestedon"]
-        })
+        requests.append({"RequestID": row["requestid"], "HouseholdID": row["householdid"], "CaseNumber": references.get(row["householdid"], "Unavailable"), "ItemName": row["inventory"]["itemname"],
+            "QuantityRequested": row["quantityrequested"],"Urgency": row["urgency"],"Status": row["status"], "RequestedOn": row["requestedon"]})
 
     return requests
 
 
 def update_request_status(request_id, new_status):
-    """Update request status. Coordinators only."""
+    # Update request status. Coordinators only
     new_status = _tidy(new_status)
     require_role(["Coordinator"])
 
@@ -110,18 +89,14 @@ def update_request_status(request_id, new_status):
         raise ValueError("Invalid status.")
 
     if new_status == "Fulfilled":
-        raise ValueError(
-            "Request status is automatically updated by distributions."
-        )
+        raise ValueError("Request status is automatically updated by distributions.")
 
-    result = (
-        get_client()
+    result = (get_client()
         .table("request")
         .update({"status": new_status})
         .eq("requestid", request_id)
         .eq("status", "Pending")
-        .execute()
-    )
+        .execute())
 
     if not result.data:
         raise LookupError("Request not found.")
@@ -129,15 +104,13 @@ def update_request_status(request_id, new_status):
     return True
 
 
-def update_request_details(request_id, quantity=None, urgency=None,
-                           inventory_id=None):
-    """Correct a pending request. None keeps the old value. Coordinators only."""
+def update_request_details(request_id, quantity=None, urgency=None, inventory_id=None):
+    # Correct a pending request, none keeps the old value. Coordinators only
     urgency = _tidy(urgency)
     require_role(["Coordinator"])
 
     changes = {}
-    for column, value in (("quantityrequested", quantity),
-                          ("inventoryid", inventory_id)):
+    for column, value in (("quantityrequested", quantity), ("inventoryid", inventory_id)):
         if value is None:
             continue
         if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
@@ -152,14 +125,12 @@ def update_request_details(request_id, quantity=None, urgency=None,
     if not changes:
         raise ValueError("Nothing to update.")
 
-    result = (
-        get_client()
+    result = (get_client()
         .table("request")
         .update(changes)
         .eq("requestid", request_id)
         .eq("status", "Pending")
-        .execute()
-    )
+        .execute())
 
     if not result.data:
         raise LookupError("Pending request not found.")
@@ -168,17 +139,15 @@ def update_request_details(request_id, quantity=None, urgency=None,
 
 
 def reopen_request(request_id):
-    """Undo a mistaken cancellation. Coordinators only."""
+    # Undo a mistaken cancellation. Coordinators only
     require_role(["Coordinator"])
 
-    result = (
-        get_client()
+    result = (get_client()
         .table("request")
         .update({"status": "Pending"})
         .eq("requestid", request_id)
         .eq("status", "Cancelled")
-        .execute()
-    )
+        .execute())
 
     if not result.data:
         raise LookupError("Cancelled request not found.")
@@ -187,18 +156,16 @@ def reopen_request(request_id):
 
 
 def delete_request(request_id):
-    """Delete a pending request. Coordinators only."""
+    # Delete a pending request. Coordinators only
     require_role(["Coordinator"])
 
     client = get_client()
 
-    request = (
-        client.table("request")
+    request = (client.table("request")
         .select("status")
         .eq("requestid", request_id)
         .maybe_single()
-        .execute()
-    )
+        .execute())
 
     if request is None or request.data is None:
         raise LookupError("Request not found.")
@@ -206,21 +173,14 @@ def delete_request(request_id):
     if request.data["status"] != "Pending":
         raise ValueError("Only pending requests can be deleted.")
 
-    distributions = (
-        client.table("distribution")
+    distributions = (client.table("distribution")
         .select("distributionid")
         .eq("requestid", request_id)
         .limit(1)
-        .execute()
-    )
+        .execute())
 
     if distributions.data:
-        raise ValueError(
-            "Unable to delete a request with recorded distributions."
-        )
+        raise ValueError("Unable to delete a request with recorded distributions.")
 
-    client.table("request").delete().eq(
-        "requestid", request_id
-    ).execute()
-
+    client.table("request").delete().eq("requestid", request_id).execute()
     return True

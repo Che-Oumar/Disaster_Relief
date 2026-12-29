@@ -1,4 +1,3 @@
--- Run in the Supabase SQL Editor after security_setup.sql. Changes nothing.
 -- Expect: 8 rows, all true.
 SELECT relname, relrowsecurity FROM pg_class
 WHERE relnamespace = 'public'::regnamespace AND relkind = 'r';

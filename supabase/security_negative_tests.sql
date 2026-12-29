@@ -1,6 +1,6 @@
--- Security tests. Run the whole file in the Supabase SQL Editor, on fresh data.
--- Tries EVERY linked account of each role. Every attempt is undone.
--- Each row should say PASS; SKIPPED means no account of that role was found.
+-- Security tests
+-- Tries EVERY linked account of each role. Every attempt is undone
+-- Each row should say PASS. Note that SKIPPED means no account of that role was found.
 CREATE OR REPLACE FUNCTION pg_temp.attempt(p_uid UUID, p_sql TEXT, p_allowed BOOLEAN)
 RETURNS TEXT LANGUAGE plpgsql AS $$
 DECLARE

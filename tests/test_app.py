@@ -1,10 +1,12 @@
-"""Automated tests for the Python app. No network or .env needed."""
+# automated tests for the Python app
 import sys
 import types
 import unittest
 from unittest import mock
+from src import db, requests
 
-# Allow the tests to run where the Supabase libraries are not installed.
+
+# Allow the tests to run where the Supabase libraries are not installed
 for name, attr in (("supabase", "create_client"), ("dotenv", "load_dotenv")):
     try:
         found = hasattr(__import__(name), attr)  # the supabase/ folder can shadow
@@ -15,16 +17,13 @@ for name, attr in (("supabase", "create_client"), ("dotenv", "load_dotenv")):
         setattr(stub, attr, lambda *args, **kwargs: None)
         sys.modules[name] = stub
 
-from src import db, requests
-
-
 class Result:
     def __init__(self, data):
         self.data = data
 
 
 class FakeQuery:
-    """Records each call and returns the data given to it."""
+    # Records each call and returns the data given to it
 
     def __init__(self, data):
         self.data = data
@@ -46,8 +45,7 @@ class RequestTests(unittest.TestCase):
         client = mock.Mock()
         client.table.return_value = query
         client.rpc.return_value = query
-        for patcher in (mock.patch.object(requests, "get_client", return_value=client),
-                        mock.patch.object(db, "current_role", role)):
+        for patcher in (mock.patch.object(requests, "get_client", return_value=client), mock.patch.object(db, "current_role", role)):
             patcher.start()
             self.addCleanup(patcher.stop)
         return query

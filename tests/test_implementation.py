@@ -31,15 +31,11 @@ class SQLitePrototypeTests(unittest.TestCase):
 
     def test_foreign_key_rejection(self):
         with self.assertRaises(sqlite3.IntegrityError):
-            self.connection.execute(
-                "INSERT INTO Request(HouseholdID, InventoryID, QuantityRequested) VALUES(999, 1, 1)"
-            )
+            self.connection.execute("INSERT INTO Request(HouseholdID, InventoryID, QuantityRequested) VALUES(999, 1, 1)")
 
     def test_donation_trigger_increases_stock(self):
         before = self.connection.execute("SELECT QuantityOnHand FROM Inventory WHERE InventoryID=1").fetchone()[0]
-        self.connection.execute(
-            "INSERT INTO Donation(InventoryID, VolunteerID, DonorName, Quantity) VALUES(1, 1, 'Test donor', 4)"
-        )
+        self.connection.execute("INSERT INTO Donation(InventoryID, VolunteerID, DonorName, Quantity) VALUES(1, 1, 'Test donor', 4)")
         after = self.connection.execute("SELECT QuantityOnHand FROM Inventory WHERE InventoryID=1").fetchone()[0]
         self.assertEqual(after, before + 4)
 
@@ -53,8 +49,7 @@ class SQLitePrototypeTests(unittest.TestCase):
         return self.value("SELECT Status FROM Request WHERE RequestID=5")
 
     def distribute(self, quantity):
-        self.connection.execute(
-            "INSERT INTO Distribution(RequestID, VolunteerID, Quantity) VALUES(5, 4, ?)", (quantity,))
+        self.connection.execute("INSERT INTO Distribution(RequestID, VolunteerID, Quantity) VALUES(5, 4, ?)", (quantity,))
 
     def test_distribution_reduces_stock_and_fulfils(self):
         before = self.stock()

@@ -1,4 +1,4 @@
-"""Run the SQLite tests and CRUD steps and log the actual results."""
+# Run the SQLite tests and CRUD steps and log the actual results
 import sqlite3
 import unittest
 from datetime import datetime
