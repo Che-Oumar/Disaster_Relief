@@ -519,8 +519,35 @@ BEGIN
     FROM public.distribution AS d
     WHERE d.requestid = OLD.requestid;
 
+    -- Fulfilled and Cancelled requests are closed, with two exceptions:
+    -- a Fulfilled request reopens if a distribution is reversed, and a
+    -- Cancelled request can be reopened as it was (to undo a mistake).
+    IF OLD.status <> 'Pending' AND NEW IS DISTINCT FROM OLD THEN
+        IF NEW.status <> 'Pending'
+           OR (to_jsonb(NEW) - 'status') <> (to_jsonb(OLD) - 'status')
+           OR (OLD.status = 'Fulfilled' AND v_total >= OLD.quantityrequested) THEN
+            RAISE EXCEPTION 'A closed request cannot be changed.';
+        END IF;
+
+        IF OLD.status = 'Cancelled' AND EXISTS (
+            SELECT 1 FROM public.request AS r
+            WHERE r.householdid = OLD.householdid
+              AND r.inventoryid = OLD.inventoryid
+              AND r.status = 'Pending') THEN
+            RAISE EXCEPTION 'This household already has a pending request for the item.';
+        END IF;
+    END IF;
+
     IF v_total > 0 AND NEW.inventoryid <> OLD.inventoryid THEN
         RAISE EXCEPTION 'Cannot change the item after distribution.';
+    END IF;
+
+    IF NEW.quantityrequested < v_total THEN
+        RAISE EXCEPTION 'Quantity is below what was already distributed.';
+    END IF;
+
+    IF NEW.status = 'Pending' AND v_total > 0 AND v_total = NEW.quantityrequested THEN
+        NEW.status := 'Fulfilled';
     END IF;
 
     IF NEW.status = 'Fulfilled' AND v_total < NEW.quantityrequested THEN
@@ -539,3 +566,41 @@ CREATE TRIGGER trg_request_guard
 BEFORE UPDATE ON public.request
 FOR EACH ROW
 EXECUTE FUNCTION public.fn_guard_request();
+
+
+-- =========================================================
+-- 20. STOCK, DONATION AND COORDINATOR RESTRICTIONS
+-- =========================================================
+
+-- Stock changes only through donations and distributions (the triggers).
+REVOKE UPDATE ON public.inventory FROM authenticated;
+GRANT UPDATE (itemname) ON public.inventory TO authenticated;
+
+DROP POLICY IF EXISTS "inventory_starts_empty" ON public.inventory;
+CREATE POLICY "inventory_starts_empty" ON public.inventory
+AS RESTRICTIVE FOR INSERT TO authenticated
+WITH CHECK (quantityonhand = 0);
+
+-- Donation records are permanent for application users.
+REVOKE UPDATE, DELETE ON public.donation FROM authenticated;
+
+-- Only an Administrator may add, change or remove Coordinators.
+DROP POLICY IF EXISTS "coordinator_insert_guard" ON public.volunteer;
+CREATE POLICY "coordinator_insert_guard" ON public.volunteer
+AS RESTRICTIVE FOR INSERT TO authenticated
+WITH CHECK (role <> 'Coordinator'
+            OR (SELECT public.get_user_role()) = 'Administrator');
+
+DROP POLICY IF EXISTS "coordinator_update_guard" ON public.volunteer;
+CREATE POLICY "coordinator_update_guard" ON public.volunteer
+AS RESTRICTIVE FOR UPDATE TO authenticated
+USING (role <> 'Coordinator'
+       OR (SELECT public.get_user_role()) = 'Administrator')
+WITH CHECK (role <> 'Coordinator'
+            OR (SELECT public.get_user_role()) = 'Administrator');
+
+DROP POLICY IF EXISTS "coordinator_delete_guard" ON public.volunteer;
+CREATE POLICY "coordinator_delete_guard" ON public.volunteer
+AS RESTRICTIVE FOR DELETE TO authenticated
+USING (role <> 'Coordinator'
+       OR (SELECT public.get_user_role()) = 'Administrator');

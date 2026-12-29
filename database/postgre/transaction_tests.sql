@@ -9,6 +9,7 @@ WITH chosen AS (
     SELECT i.InventoryID, v.VolunteerID
     FROM Inventory i
     JOIN Volunteer v ON v.ShelterID = i.ShelterID
+    WHERE v.Role = 'Warehouse' AND v.isActive
     ORDER BY i.InventoryID
     LIMIT 1
 )

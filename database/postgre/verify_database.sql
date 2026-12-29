@@ -39,3 +39,17 @@ LEFT JOIN Distribution d ON d.RequestID = r.RequestID
 WHERE r.Status = 'Fulfilled'
 GROUP BY r.RequestID, r.QuantityRequested
 HAVING COALESCE(SUM(d.Quantity), 0) < r.QuantityRequested;
+
+-- Donations or distributions by the wrong volunteer. Expect no rows.
+SELECT 'Donation' AS record, d.DonationID AS id
+FROM Donation d
+JOIN Inventory i ON i.InventoryID = d.InventoryID
+JOIN Volunteer v ON v.VolunteerID = d.VolunteerID
+WHERE v.ShelterID <> i.ShelterID OR v.Role <> 'Warehouse' OR NOT v.isActive
+UNION ALL
+SELECT 'Distribution', d.DistributionID
+FROM Distribution d
+JOIN Request r ON r.RequestID = d.RequestID
+JOIN Inventory i ON i.InventoryID = r.InventoryID
+JOIN Volunteer v ON v.VolunteerID = d.VolunteerID
+WHERE v.ShelterID <> i.ShelterID OR v.Role <> 'Field' OR NOT v.isActive;

@@ -1,48 +1,37 @@
-"""Run SQLite prototype queries and CRUD tests; does not connect to Supabase."""
-from pathlib import Path
+"""Run the SQLite tests and CRUD steps and log the actual results."""
 import sqlite3
+import unittest
 from datetime import datetime
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SQLITE_DIR = ROOT / "database" / "sqlite"
-DB_PATH = ROOT / "database" / "Disaster_Resources_DB.db"
-OBJECTS_PATH = SQLITE_DIR / "implementation_objects.sql"
-INITIAL_QUERIES = SQLITE_DIR / "initial_queries.sql"
-CRUD_QUERIES = SQLITE_DIR / "crud_operations.sql"
 LOG_PATH = ROOT / "docs" / "sqlite_test_log.txt"
 
 
-def run_script(connection, path, log):
-    log.write(f"\nSCRIPT: {path.name}\n")
-    sql_text = path.read_text(encoding="utf-8")
-    # executescript is appropriate for the SQLite-only prototype scripts.
-    connection.executescript(sql_text)
-    log.write("Executed successfully.\n")
-
-
 def main():
-    if not DB_PATH.exists():
-        raise FileNotFoundError(f"SQLite prototype database not found: {DB_PATH}")
-    for path in (OBJECTS_PATH, INITIAL_QUERIES, CRUD_QUERIES):
-        if not path.exists():
-            raise FileNotFoundError(f"SQLite test script not found: {path}")
-    LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(DB_PATH)
-    con.row_factory = sqlite3.Row
-    con.execute("PRAGMA foreign_keys = ON")
-    try:
-        with LOG_PATH.open("w", encoding="utf-8") as log:
-            log.write("DISASTER RELIEF - SQLITE PROTOTYPE TEST LOG\n")
-            log.write(f"Execution date: {datetime.now():%Y-%m-%d %H:%M:%S}\n")
-            log.write("Database: database/Disaster_Resources_DB.db\n")
-            run_script(con, OBJECTS_PATH, log)
-            run_script(con, INITIAL_QUERIES, log)
+    with LOG_PATH.open("w", encoding="utf-8") as log:
+        log.write(f"SQLITE TEST LOG  {datetime.now():%Y-%m-%d %H:%M}\n\nAUTOMATED TESTS\n")
+        suite = unittest.defaultTestLoader.loadTestsFromName("tests.test_implementation")
+        unittest.TextTestRunner(stream=log, verbosity=2).run(suite)
 
-            # CRUD file contains its own BEGIN/ROLLBACK test transaction.
-            run_script(con, CRUD_QUERIES, log)
-        print(f"SQLite test log saved to: {LOG_PATH}")
-    finally:
-        con.close()
+        log.write("\nCRUD STEPS (in memory, rolled back)\n")
+        con = sqlite3.connect(":memory:", isolation_level=None)
+        for name in ("sqlite_schema.sql", "sample_data.sql", "implementation_objects.sql"):
+            con.executescript((SQLITE_DIR / name).read_text(encoding="utf-8"))
+        statement = ""
+        for line in (SQLITE_DIR / "crud_operations.sql").read_text(encoding="utf-8").splitlines(True):
+            statement += line
+            if sqlite3.complete_statement(statement):
+                cursor = con.execute(statement)
+                sql = "\n".join(x for x in statement.strip().splitlines() if not x.startswith("--"))
+                log.write(f"\n{sql}\n")
+                if cursor.description:
+                    log.write(f"Result: {cursor.fetchall()}\n")
+                elif cursor.rowcount >= 0:
+                    log.write(f"Rows affected: {cursor.rowcount}\n")
+                statement = ""
+    print(f"Log saved to {LOG_PATH.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

@@ -4,8 +4,8 @@ from datetime import datetime
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "database" / "Disaster_Resources_DB.db"
-QUERIES_PATH = ROOT / "database" / "queries.sql"
-OBJECTS_PATH = ROOT / "database" / "implementation_objects.sql"
+QUERIES_PATH = ROOT / "database" / "sqlite" / "initial_queries.sql"
+OBJECTS_PATH = ROOT / "database" / "sqlite" / "implementation_objects.sql"
 LOG_DIR = ROOT / "docs"
 LOG_PATH = LOG_DIR / "query_execution_log.txt"
 
@@ -23,7 +23,7 @@ def split_sql_file(sql_text):
         if not buffer and stripped.startswith("```"):
             continue
 
-        if not buffer and stripped.startswith("__"):
+        if not buffer and stripped.startswith("--"):
             pending_comments.append(stripped[2:].strip())
             continue
 
@@ -101,8 +101,8 @@ def main():
             log.write(
                 f"Execution date: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
             )
-            log.write(f"Database: {DB_PATH}\n")
-            log.write(f"SQL file: {QUERIES_PATH}\n")
+            log.write(f"Database: {DB_PATH.relative_to(ROOT).as_posix()}\n")
+            log.write(f"SQL file: {QUERIES_PATH.relative_to(ROOT).as_posix()}\n")
             log.write("-" * 90 + "\n\n")
 
             # Install the views and triggers before running the SQL queries.

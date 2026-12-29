@@ -1,1248 +1,1186 @@
 DISASTER RELIEF MANAGEMENT SYSTEM
 SQL QUERY EXECUTION LOG
-Execution date: 2026-12-24 19:39:15
-Database: C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Disaster_Relief\database\Disaster_Resources_DB.db
-SQL file: C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Disaster_Relief\database\queries.sql
+Execution date: 2026-12-29 00:02:39
+Database: database/Disaster_Resources_DB.db
+SQL file: database/sqlite/initial_queries.sql
 ------------------------------------------------------------------------------------------
 
 SETUP: Installing database views and triggers
 Setup completed successfully.
 
 ------------------------------------------------------------------------------------------
-STATEMENT 1: SQL Statement 1
+STATEMENT 1: SQLite versions of the 18 business queries. / 18 business queries / 1. List registered communities
 ------------------------------------------------------------------------------------------
 QUERY RUN:
--- Basic Queries
-
--- communities
-SELECT CommunityID,CommunityName,Parish FROM Community;
+SELECT CommunityID, CommunityName, Parish
+FROM Community
+ORDER BY Parish, CommunityName;
 
 OUTPUT:
-CommunityID | CommunityName           | Parish      
-____________|_________________________|_____________
-1           | All Saints Central      | Saint Paul  
-2           | All Saints East         | Saint Paul  
-3           | All Saints North        | Saint Paul  
-4           | All Saints South        | Saint Paul  
-5           | All Saints West         | Saint Paul  
-6           | Bolans Central          | Saint Mary  
-7           | Bolans East             | Saint Mary  
-8           | Bolans North            | Saint Mary  
-9           | Bolans South            | Saint Mary  
-10          | Bolans West             | Saint Mary  
-11          | Cedar Grove Central     | Saint John  
-12          | Cedar Grove East        | Saint John  
-13          | Cedar Grove North       | Saint John  
-14          | Cedar Grove South       | Saint John  
-15          | Cedar Grove West        | Saint John  
-16          | Codrington Central      | Barbuda     
-17          | Codrington East         | Barbuda     
-18          | Codrington North        | Barbuda     
-19          | Codrington South        | Barbuda     
-20          | Codrington West         | Barbuda     
-21          | English Harbour Central | Saint Mary  
-22          | English Harbour East    | Saint Mary  
-23          | English Harbour North   | Saint Mary  
-24          | English Harbour South   | Saint Mary  
-25          | English Harbour West    | Saint Mary  
-26          | Five Islands Central    | Saint John  
-27          | Five Islands East       | Saint John  
-28          | Five Islands North      | Saint John  
-29          | Five Islands South      | Saint John  
-30          | Five Islands West       | Saint John  
-31          | Freetown Central        | Saint Philip
-32          | Freetown East           | Saint Philip
-33          | Freetown North          | Saint Philip
-34          | Freetown South          | Saint Philip
-35          | Freetown West           | Saint Philip
-36          | Gray Hill Central       | Saint John  
-37          | Gray Hill East          | Saint John  
-38          | Gray Hill North         | Saint John  
-39          | Gray Hill South         | Saint John  
-40          | Gray Hill West          | Saint John  
-41          | Liberta Central         | Saint Paul  
-42          | Liberta East            | Saint Paul  
-43          | Liberta North           | Saint Paul  
-44          | Liberta South           | Saint Paul  
-45          | Liberta West            | Saint Paul  
-46          | Pares Central           | Saint John  
-47          | Pares East              | Saint John  
-48          | Pares North             | Saint John  
-49          | Pares South             | Saint John  
-50          | Pares West              | Saint John  
-51          | Parham Central          | Saint John  
-52          | Parham East             | Saint John  
-53          | Parham North            | Saint John  
-54          | Parham South            | Saint John  
-55          | Parham West             | Saint John  
-56          | St. Johns Central       | Saint John  
-57          | St. Johns East          | Saint John  
-58          | St. Johns North         | Saint John  
-59          | St. Johns South         | Saint John  
-60          | St. Johns West          | Saint John  
-61          | Swetes Central          | Saint Paul  
-62          | Swetes East             | Saint Paul  
-63          | Swetes North            | Saint Paul  
-64          | Swetes South            | Saint Paul  
-65          | Swetes West             | Saint Paul  
-66          | Urlings Central         | Saint Mary  
-67          | Urlings East            | Saint Mary  
-68          | Urlings North           | Saint Mary  
-69          | Urlings South           | Saint Mary  
-70          | Urlings West            | Saint Mary  
-71          | Willikies Central       | Saint Philip
-72          | Willikies East          | Saint Philip
-73          | Willikies North         | Saint Philip
-74          | Willikies South         | Saint Philip
-75          | Willikies West          | Saint Philip
+CommunityID | CommunityName      | Parish      
+____________|____________________|_____________
+24          | Cotton Point       | Saint George
+12          | Frangipani Estate  | Saint George
+72          | Harbour View       | Saint George
+18          | Mango Point        | Saint George
+36          | Palm Point         | Saint George
+6           | Pelican Heights    | Saint George
+48          | River Bay          | Saint George
+42          | River Heights      | Saint George
+60          | Sugar Estate       | Saint George
+54          | Tamarind Bay       | Saint George
+30          | Tamarind Gardens   | Saint George
+66          | Tamarind View      | Saint George
+37          | Breadfruit Heights | Saint John  
+55          | Breadfruit Point   | Saint John  
+67          | Breadfruit View    | Saint John  
+73          | Cotton Grove       | Saint John  
+1           | Frangipani Bay     | Saint John  
+19          | Harbour Estate     | Saint John  
+43          | Mango Village      | Saint John  
+13          | Palm Gardens       | Saint John  
+7           | Palm Heights       | Saint John  
+61          | Palm Village       | Saint John  
+25          | Pelican Gardens    | Saint John  
+49          | Silver View        | Saint John  
+31          | Sugar Heights      | Saint John  
+38          | Coral Grove        | Saint Mary  
+2           | Cotton Bay         | Saint Mary  
+32          | Harbour Heights    | Saint Mary  
+26          | Harbour Village    | Saint Mary  
+8           | Mango Bay          | Saint Mary  
+68          | Ocean Grove        | Saint Mary  
+62          | Palm Estate        | Saint Mary  
+20          | Palm Grove         | Saint Mary  
+44          | Pelican Estate     | Saint Mary  
+56          | River Estate       | Saint Mary  
+14          | Silver Village     | Saint Mary  
+74          | Sugar Point        | Saint Mary  
+50          | Sunset Estate      | Saint Mary  
+9           | Breadfruit Bay     | Saint Paul  
+39          | Coral Estate       | Saint Paul  
+3           | Coral Gardens      | Saint Paul  
+33          | Coral View         | Saint Paul  
+51          | Cotton Heights     | Saint Paul  
+63          | Harbour Bay        | Saint Paul  
+45          | Mango Gardens      | Saint Paul  
+15          | Ocean Heights      | Saint Paul  
+69          | Ocean Village      | Saint Paul  
+57          | Silver Gardens     | Saint Paul  
+21          | Silver Heights     | Saint Paul  
+75          | Sunset Grove       | Saint Paul  
+27          | Tamarind Grove     | Saint Paul  
+70          | Cedar Gardens      | Saint Peter 
+46          | Cedar Heights      | Saint Peter 
+58          | Cedar Point        | Saint Peter 
+16          | Cedar View         | Saint Peter 
+40          | Coral Bay          | Saint Peter 
+4           | Coral Point        | Saint Peter 
+22          | Coral Village      | Saint Peter 
+28          | Cotton View        | Saint Peter 
+34          | Ocean Estate       | Saint Peter 
+52          | River Grove        | Saint Peter 
+10          | Sunset Point       | Saint Peter 
+64          | Tamarind Estate    | Saint Peter 
+71          | Cedar Village      | Saint Philip
+5           | Frangipani Point   | Saint Philip
+23          | Harbour Gardens    | Saint Philip
+41          | Mango Grove        | Saint Philip
+65          | Mango Heights      | Saint Philip
+29          | Palm View          | Saint Philip
+35          | Pelican Point      | Saint Philip
+17          | Pelican Village    | Saint Philip
+59          | Silver Grove       | Saint Philip
+47          | Sugar Bay          | Saint Philip
+11          | Tamarind Heights   | Saint Philip
+53          | Tamarind Point     | Saint Philip
 
 Rows returned: 75
 
 ------------------------------------------------------------------------------------------
-STATEMENT 2: SQL Statement 2
+STATEMENT 2: 2. Show shelters and their communities *
 ------------------------------------------------------------------------------------------
 QUERY RUN:
--- shelters
-SELECT
-    s.ShelterName,
-    s.Capacity,
-    CASE
-        WHEN s.isOpen = 1 THEN 'Open'
-        ELSE 'Closed'
-    END AS Status,
-    c.CommunityName
+SELECT s.ShelterName, s.Capacity, s.isOpen, c.CommunityName, c.Parish
 FROM Shelter s
-JOIN Community c USING (CommunityID);
+JOIN Community c ON c.CommunityID = s.CommunityID
+ORDER BY c.CommunityName;
 
 OUTPUT:
-ShelterName                              | Capacity | Status | CommunityName          
-_________________________________________|__________|________|________________________
-All Saints Community Centre              | 50       | Open   | All Saints Central     
-All Saints Disaster Response Centre      | 60       | Open   | All Saints East        
-All Saints Emergency Shelter             | 70       | Open   | All Saints North       
-All Saints Parish Hall                   | 80       | Open   | All Saints South       
-All Saints Relief Centre                 | 90       | Open   | All Saints West        
-Bolans Community Centre                  | 40       | Open   | Bolans Central         
-Bolans Disaster Response Centre          | 50       | Closed | Bolans East            
-Bolans Emergency Shelter                 | 60       | Open   | Bolans North           
-Bolans Parish Hall                       | 70       | Open   | Bolans South           
-Bolans Relief Centre                     | 80       | Open   | Bolans West            
-Cedar Grove Community Centre             | 90       | Open   | Cedar Grove Central    
-Cedar Grove Disaster Response Centre     | 40       | Open   | Cedar Grove East       
-Cedar Grove Emergency Shelter            | 50       | Open   | Cedar Grove North      
-Cedar Grove Parish Hall                  | 60       | Closed | Cedar Grove South      
-Cedar Grove Relief Centre                | 70       | Open   | Cedar Grove West       
-Codrington Community Centre              | 80       | Open   | Codrington Central     
-Codrington Disaster Response Centre      | 90       | Open   | Codrington East        
-Codrington Emergency Shelter             | 40       | Open   | Codrington North       
-Codrington Parish Hall                   | 50       | Open   | Codrington South       
-Codrington Relief Centre                 | 60       | Open   | Codrington West        
-English Harbour Community Centre         | 70       | Closed | English Harbour Central
-English Harbour Disaster Response Centre | 80       | Open   | English Harbour East   
-English Harbour Emergency Shelter        | 90       | Open   | English Harbour North  
-English Harbour Parish Hall              | 40       | Open   | English Harbour South  
-English Harbour Relief Centre            | 50       | Open   | English Harbour West   
-Five Islands Community Centre            | 60       | Open   | Five Islands Central   
-Five Islands Disaster Response Centre    | 70       | Open   | Five Islands East      
-Five Islands Emergency Shelter           | 80       | Closed | Five Islands North     
-Five Islands Parish Hall                 | 90       | Open   | Five Islands South     
-Five Islands Relief Centre               | 40       | Open   | Five Islands West      
-Freetown Community Centre                | 50       | Open   | Freetown Central       
-Freetown Disaster Response Centre        | 60       | Open   | Freetown East          
-Freetown Emergency Shelter               | 70       | Open   | Freetown North         
-Freetown Parish Hall                     | 80       | Open   | Freetown South         
-Freetown Relief Centre                   | 90       | Closed | Freetown West          
-Gray Hill Community Centre               | 40       | Open   | Gray Hill Central      
-Gray Hill Disaster Response Centre       | 50       | Open   | Gray Hill East         
-Gray Hill Emergency Shelter              | 60       | Open   | Gray Hill North        
-Gray Hill Parish Hall                    | 70       | Open   | Gray Hill South        
-Gray Hill Relief Centre                  | 80       | Open   | Gray Hill West         
-Liberta Community Centre                 | 90       | Open   | Liberta Central        
-Liberta Disaster Response Centre         | 40       | Closed | Liberta East           
-Liberta Emergency Shelter                | 50       | Open   | Liberta North          
-Liberta Parish Hall                      | 60       | Open   | Liberta South          
-Liberta Relief Centre                    | 70       | Open   | Liberta West           
-Pares Community Centre                   | 80       | Open   | Pares Central          
-Pares Disaster Response Centre           | 90       | Open   | Pares East             
-Pares Emergency Shelter                  | 40       | Open   | Pares North            
-Pares Parish Hall                        | 50       | Closed | Pares South            
-Pares Relief Centre                      | 60       | Open   | Pares West             
-Parham Community Centre                  | 70       | Open   | Parham Central         
-Parham Disaster Response Centre          | 80       | Open   | Parham East            
-Parham Emergency Shelter                 | 90       | Open   | Parham North           
-Parham Parish Hall                       | 40       | Open   | Parham South           
-Parham Relief Centre                     | 50       | Open   | Parham West            
-St. Johns Community Centre               | 60       | Closed | St. Johns Central      
-St. Johns Disaster Response Centre       | 70       | Open   | St. Johns East         
-St. Johns Emergency Shelter              | 80       | Open   | St. Johns North        
-St. Johns Parish Hall                    | 90       | Open   | St. Johns South        
-St. Johns Relief Centre                  | 40       | Open   | St. Johns West         
-Swetes Community Centre                  | 50       | Open   | Swetes Central         
-Swetes Disaster Response Centre          | 60       | Open   | Swetes East            
-Swetes Emergency Shelter                 | 70       | Closed | Swetes North           
-Swetes Parish Hall                       | 80       | Open   | Swetes South           
-Swetes Relief Centre                     | 90       | Open   | Swetes West            
-Urlings Community Centre                 | 40       | Open   | Urlings Central        
-Urlings Disaster Response Centre         | 50       | Open   | Urlings East           
-Urlings Emergency Shelter                | 60       | Open   | Urlings North          
-Urlings Parish Hall                      | 70       | Open   | Urlings South          
-Urlings Relief Centre                    | 80       | Closed | Urlings West           
-Willikies Community Centre               | 90       | Open   | Willikies Central      
-Willikies Disaster Response Centre       | 40       | Open   | Willikies East         
-Willikies Emergency Shelter              | 50       | Open   | Willikies North        
-Willikies Parish Hall                    | 60       | Open   | Willikies South        
-Willikies Relief Centre                  | 70       | Open   | Willikies West         
+ShelterName                              | Capacity | isOpen | CommunityName      | Parish      
+_________________________________________|__________|________|____________________|_____________
+Breadfruit Bay Community Centre          | 120      | 0      | Breadfruit Bay     | Saint Paul  
+Breadfruit Heights Sports Complex        | 205      | 1      | Breadfruit Heights | Saint John  
+Breadfruit Point Parish Shelter          | 75       | 1      | Breadfruit Point   | Saint John  
+Breadfruit View Church Hall              | 135      | 1      | Breadfruit View    | Saint John  
+Cedar Gardens Community Centre           | 115      | 1      | Cedar Gardens      | Saint Peter 
+Cedar Heights Parish Shelter             | 110      | 1      | Cedar Heights      | Saint Peter 
+Cedar Point Community Centre             | 140      | 1      | Cedar Point        | Saint Peter 
+Cedar View Community Centre              | 245      | 1      | Cedar View         | Saint Peter 
+Cedar Village Sports Complex             | 155      | 1      | Cedar Village      | Saint Philip
+Coral Bay Community Centre               | 230      | 1      | Coral Bay          | Saint Peter 
+Coral Estate Community Centre            | 140      | 1      | Coral Estate       | Saint Paul  
+Coral Gardens Community Centre           | 225      | 1      | Coral Gardens      | Saint Paul  
+Coral Grove Primary School Shelter       | 230      | 1      | Coral Grove        | Saint Mary  
+Coral Point Parish Shelter               | 95       | 1      | Coral Point        | Saint Peter 
+Coral View Primary School Shelter        | 180      | 1      | Coral View         | Saint Paul  
+Coral Village Community Centre           | 70       | 1      | Coral Village      | Saint Peter 
+Cotton Bay Church Hall                   | 80       | 1      | Cotton Bay         | Saint Mary  
+Cotton Grove Parish Shelter              | 195      | 1      | Cotton Grove       | Saint John  
+Cotton Heights Parish Shelter            | 80       | 1      | Cotton Heights     | Saint Paul  
+Cotton Point Sports Complex              | 150      | 1      | Cotton Point       | Saint George
+Cotton View Community Centre             | 35       | 1      | Cotton View        | Saint Peter 
+Frangipani Bay Church Hall               | 160      | 1      | Frangipani Bay     | Saint John  
+Frangipani Estate Primary School Shelter | 35       | 1      | Frangipani Estate  | Saint George
+Frangipani Point Church Hall             | 240      | 1      | Frangipani Point   | Saint Philip
+Harbour Bay Parish Shelter               | 135      | 0      | Harbour Bay        | Saint Paul  
+Harbour Estate Community Centre          | 125      | 1      | Harbour Estate     | Saint John  
+Harbour Gardens Church Hall              | 35       | 1      | Harbour Gardens    | Saint Philip
+Harbour Heights Church Hall              | 45       | 1      | Harbour Heights    | Saint Mary  
+Harbour View Sports Complex              | 135      | 0      | Harbour View       | Saint George
+Harbour Village Parish Shelter           | 35       | 1      | Harbour Village    | Saint Mary  
+Mango Bay Community Centre               | 190      | 1      | Mango Bay          | Saint Mary  
+Mango Gardens Community Centre           | 55       | 0      | Mango Gardens      | Saint Paul  
+Mango Grove Church Hall                  | 200      | 1      | Mango Grove        | Saint Philip
+Mango Heights Church Hall                | 140      | 1      | Mango Heights      | Saint Philip
+Mango Point Sports Complex               | 35       | 0      | Mango Point        | Saint George
+Mango Village Parish Shelter             | 125      | 1      | Mango Village      | Saint John  
+Ocean Estate Parish Shelter              | 75       | 1      | Ocean Estate       | Saint Peter 
+Ocean Grove Sports Complex               | 110      | 1      | Ocean Grove        | Saint Mary  
+Ocean Heights Church Hall                | 220      | 1      | Ocean Heights      | Saint Paul  
+Ocean Village Church Hall                | 100      | 1      | Ocean Village      | Saint Paul  
+Palm Estate Primary School Shelter       | 80       | 1      | Palm Estate        | Saint Mary  
+Palm Gardens Parish Shelter              | 210      | 1      | Palm Gardens       | Saint John  
+Palm Grove Community Centre              | 200      | 1      | Palm Grove         | Saint Mary  
+Palm Heights Community Centre            | 140      | 1      | Palm Heights       | Saint John  
+Palm Point Primary School Shelter        | 145      | 0      | Palm Point         | Saint George
+Palm View Sports Complex                 | 110      | 1      | Palm View          | Saint Philip
+Palm Village Community Centre            | 185      | 1      | Palm Village       | Saint John  
+Pelican Estate Sports Complex            | 200      | 1      | Pelican Estate     | Saint Mary  
+Pelican Gardens Sports Complex           | 240      | 1      | Pelican Gardens    | Saint John  
+Pelican Heights Church Hall              | 60       | 1      | Pelican Heights    | Saint George
+Pelican Point Church Hall                | 100      | 1      | Pelican Point      | Saint Philip
+Pelican Village Church Hall              | 150      | 1      | Pelican Village    | Saint Philip
+River Bay Church Hall                    | 200      | 1      | River Bay          | Saint George
+River Estate Community Centre            | 130      | 1      | River Estate       | Saint Mary  
+River Grove Primary School Shelter       | 130      | 1      | River Grove        | Saint Peter 
+River Heights Community Centre           | 35       | 1      | River Heights      | Saint George
+Silver Gardens Community Centre          | 150      | 1      | Silver Gardens     | Saint Paul  
+Silver Grove Parish Shelter              | 195      | 1      | Silver Grove       | Saint Philip
+Silver Heights Community Centre          | 65       | 1      | Silver Heights     | Saint Paul  
+Silver View Sports Complex               | 90       | 1      | Silver View        | Saint John  
+Silver Village Sports Complex            | 220      | 1      | Silver Village     | Saint Mary  
+Sugar Bay Parish Shelter                 | 240      | 1      | Sugar Bay          | Saint Philip
+Sugar Estate Sports Complex              | 215      | 1      | Sugar Estate       | Saint George
+Sugar Heights Parish Shelter             | 110      | 1      | Sugar Heights      | Saint John  
+Sugar Point Church Hall                  | 45       | 1      | Sugar Point        | Saint Mary  
+Sunset Estate Parish Shelter             | 235      | 1      | Sunset Estate      | Saint Mary  
+Sunset Grove Church Hall                 | 205      | 1      | Sunset Grove       | Saint Paul  
+Sunset Point Church Hall                 | 50       | 1      | Sunset Point       | Saint Peter 
+Tamarind Bay Church Hall                 | 50       | 0      | Tamarind Bay       | Saint George
+Tamarind Estate Church Hall              | 85       | 1      | Tamarind Estate    | Saint Peter 
+Tamarind Gardens Parish Shelter          | 55       | 1      | Tamarind Gardens   | Saint George
+Tamarind Grove Parish Shelter            | 155      | 0      | Tamarind Grove     | Saint Paul  
+Tamarind Heights Church Hall             | 160      | 1      | Tamarind Heights   | Saint Philip
+Tamarind Point Community Centre          | 65       | 1      | Tamarind Point     | Saint Philip
+Tamarind View Primary School Shelter     | 170      | 1      | Tamarind View      | Saint George
 
 Rows returned: 75
 
 ------------------------------------------------------------------------------------------
-STATEMENT 3: SQL Statement 3
+STATEMENT 3: 3. Show current inventory at each shelter
 ------------------------------------------------------------------------------------------
 QUERY RUN:
--- inventory
-SELECT i.ItemName,i.QuantityOnHand,s.ShelterName
-FROM Inventory i JOIN Shelter s USING(ShelterID);
+SELECT s.ShelterName, i.ItemName, i.QuantityOnHand
+FROM Inventory i
+JOIN Shelter s ON s.ShelterID = i.ShelterID
+ORDER BY s.ShelterName, i.ItemName;
 
 OUTPUT:
-ItemName       | QuantityOnHand | ShelterName                             
-_______________|________________|_________________________________________
-Blankets       | 120            | All Saints Community Centre             
-Canned Food    | 120            | All Saints Community Centre             
-Drinking Water | 120            | All Saints Community Centre             
-First Aid Kits | 120            | All Saints Community Centre             
-Rice           | 120            | All Saints Community Centre             
-Blankets       | 140            | All Saints Disaster Response Centre     
-Canned Food    | 140            | All Saints Disaster Response Centre     
-Drinking Water | 140            | All Saints Disaster Response Centre     
-First Aid Kits | 140            | All Saints Disaster Response Centre     
-Rice           | 140            | All Saints Disaster Response Centre     
-Blankets       | 160            | All Saints Emergency Shelter            
-Canned Food    | 160            | All Saints Emergency Shelter            
-Drinking Water | 160            | All Saints Emergency Shelter            
-First Aid Kits | 160            | All Saints Emergency Shelter            
-Rice           | 160            | All Saints Emergency Shelter            
-Blankets       | 180            | All Saints Parish Hall                  
-Canned Food    | 180            | All Saints Parish Hall                  
-Drinking Water | 180            | All Saints Parish Hall                  
-First Aid Kits | 180            | All Saints Parish Hall                  
-Rice           | 180            | All Saints Parish Hall                  
-Blankets       | 100            | All Saints Relief Centre                
-Canned Food    | 100            | All Saints Relief Centre                
-Drinking Water | 100            | All Saints Relief Centre                
-First Aid Kits | 100            | All Saints Relief Centre                
-Rice           | 100            | All Saints Relief Centre                
-Blankets       | 120            | Bolans Community Centre                 
-Canned Food    | 120            | Bolans Community Centre                 
-Drinking Water | 120            | Bolans Community Centre                 
-First Aid Kits | 120            | Bolans Community Centre                 
-Rice           | 120            | Bolans Community Centre                 
-Blankets       | 140            | Bolans Disaster Response Centre         
-Canned Food    | 140            | Bolans Disaster Response Centre         
-Drinking Water | 140            | Bolans Disaster Response Centre         
-First Aid Kits | 140            | Bolans Disaster Response Centre         
-Rice           | 140            | Bolans Disaster Response Centre         
-Blankets       | 160            | Bolans Emergency Shelter                
-Canned Food    | 160            | Bolans Emergency Shelter                
-Drinking Water | 160            | Bolans Emergency Shelter                
-First Aid Kits | 160            | Bolans Emergency Shelter                
-Rice           | 160            | Bolans Emergency Shelter                
-Blankets       | 180            | Bolans Parish Hall                      
-Canned Food    | 180            | Bolans Parish Hall                      
-Drinking Water | 180            | Bolans Parish Hall                      
-First Aid Kits | 180            | Bolans Parish Hall                      
-Rice           | 180            | Bolans Parish Hall                      
-Blankets       | 100            | Bolans Relief Centre                    
-Canned Food    | 100            | Bolans Relief Centre                    
-Drinking Water | 100            | Bolans Relief Centre                    
-First Aid Kits | 100            | Bolans Relief Centre                    
-Rice           | 100            | Bolans Relief Centre                    
-Blankets       | 120            | Cedar Grove Community Centre            
-Canned Food    | 120            | Cedar Grove Community Centre            
-Drinking Water | 120            | Cedar Grove Community Centre            
-First Aid Kits | 120            | Cedar Grove Community Centre            
-Rice           | 120            | Cedar Grove Community Centre            
-Blankets       | 140            | Cedar Grove Disaster Response Centre    
-Canned Food    | 140            | Cedar Grove Disaster Response Centre    
-Drinking Water | 140            | Cedar Grove Disaster Response Centre    
-First Aid Kits | 140            | Cedar Grove Disaster Response Centre    
-Rice           | 140            | Cedar Grove Disaster Response Centre    
-Blankets       | 160            | Cedar Grove Emergency Shelter           
-Canned Food    | 160            | Cedar Grove Emergency Shelter           
-Drinking Water | 160            | Cedar Grove Emergency Shelter           
-First Aid Kits | 160            | Cedar Grove Emergency Shelter           
-Rice           | 160            | Cedar Grove Emergency Shelter           
-Blankets       | 180            | Cedar Grove Parish Hall                 
-Canned Food    | 180            | Cedar Grove Parish Hall                 
-Drinking Water | 180            | Cedar Grove Parish Hall                 
-First Aid Kits | 180            | Cedar Grove Parish Hall                 
-Rice           | 180            | Cedar Grove Parish Hall                 
-Blankets       | 100            | Cedar Grove Relief Centre               
-Canned Food    | 100            | Cedar Grove Relief Centre               
-Drinking Water | 100            | Cedar Grove Relief Centre               
-First Aid Kits | 100            | Cedar Grove Relief Centre               
-Rice           | 100            | Cedar Grove Relief Centre               
-Blankets       | 120            | Codrington Community Centre             
-Canned Food    | 120            | Codrington Community Centre             
-Drinking Water | 120            | Codrington Community Centre             
-First Aid Kits | 120            | Codrington Community Centre             
-Rice           | 120            | Codrington Community Centre             
-Blankets       | 140            | Codrington Disaster Response Centre     
-Canned Food    | 140            | Codrington Disaster Response Centre     
-Drinking Water | 140            | Codrington Disaster Response Centre     
-First Aid Kits | 140            | Codrington Disaster Response Centre     
-Rice           | 140            | Codrington Disaster Response Centre     
-Blankets       | 160            | Codrington Emergency Shelter            
-Canned Food    | 160            | Codrington Emergency Shelter            
-Drinking Water | 160            | Codrington Emergency Shelter            
-First Aid Kits | 160            | Codrington Emergency Shelter            
-Rice           | 160            | Codrington Emergency Shelter            
-Blankets       | 180            | Codrington Parish Hall                  
-Canned Food    | 180            | Codrington Parish Hall                  
-Drinking Water | 180            | Codrington Parish Hall                  
-First Aid Kits | 180            | Codrington Parish Hall                  
-Rice           | 180            | Codrington Parish Hall                  
-Blankets       | 100            | Codrington Relief Centre                
-Canned Food    | 100            | Codrington Relief Centre                
-Drinking Water | 100            | Codrington Relief Centre                
-First Aid Kits | 100            | Codrington Relief Centre                
-Rice           | 100            | Codrington Relief Centre                
-Blankets       | 120            | English Harbour Community Centre        
-Canned Food    | 120            | English Harbour Community Centre        
-Drinking Water | 120            | English Harbour Community Centre        
-First Aid Kits | 120            | English Harbour Community Centre        
-Rice           | 120            | English Harbour Community Centre        
-Blankets       | 140            | English Harbour Disaster Response Centre
-Canned Food    | 140            | English Harbour Disaster Response Centre
-Drinking Water | 140            | English Harbour Disaster Response Centre
-First Aid Kits | 140            | English Harbour Disaster Response Centre
-Rice           | 140            | English Harbour Disaster Response Centre
-Blankets       | 160            | English Harbour Emergency Shelter       
-Canned Food    | 160            | English Harbour Emergency Shelter       
-Drinking Water | 160            | English Harbour Emergency Shelter       
-First Aid Kits | 160            | English Harbour Emergency Shelter       
-Rice           | 160            | English Harbour Emergency Shelter       
-Blankets       | 180            | English Harbour Parish Hall             
-Canned Food    | 180            | English Harbour Parish Hall             
-Drinking Water | 180            | English Harbour Parish Hall             
-First Aid Kits | 180            | English Harbour Parish Hall             
-Rice           | 180            | English Harbour Parish Hall             
-Blankets       | 100            | English Harbour Relief Centre           
-Canned Food    | 100            | English Harbour Relief Centre           
-Drinking Water | 100            | English Harbour Relief Centre           
-First Aid Kits | 100            | English Harbour Relief Centre           
-Rice           | 100            | English Harbour Relief Centre           
-Blankets       | 120            | Five Islands Community Centre           
-Canned Food    | 120            | Five Islands Community Centre           
-Drinking Water | 120            | Five Islands Community Centre           
-First Aid Kits | 120            | Five Islands Community Centre           
-Rice           | 120            | Five Islands Community Centre           
-Blankets       | 140            | Five Islands Disaster Response Centre   
-Canned Food    | 140            | Five Islands Disaster Response Centre   
-Drinking Water | 140            | Five Islands Disaster Response Centre   
-First Aid Kits | 140            | Five Islands Disaster Response Centre   
-Rice           | 140            | Five Islands Disaster Response Centre   
-Blankets       | 160            | Five Islands Emergency Shelter          
-Canned Food    | 160            | Five Islands Emergency Shelter          
-Drinking Water | 160            | Five Islands Emergency Shelter          
-First Aid Kits | 160            | Five Islands Emergency Shelter          
-Rice           | 160            | Five Islands Emergency Shelter          
-Blankets       | 180            | Five Islands Parish Hall                
-Canned Food    | 180            | Five Islands Parish Hall                
-Drinking Water | 180            | Five Islands Parish Hall                
-First Aid Kits | 180            | Five Islands Parish Hall                
-Rice           | 180            | Five Islands Parish Hall                
-Blankets       | 100            | Five Islands Relief Centre              
-Canned Food    | 100            | Five Islands Relief Centre              
-Drinking Water | 100            | Five Islands Relief Centre              
-First Aid Kits | 100            | Five Islands Relief Centre              
-Rice           | 100            | Five Islands Relief Centre              
-Blankets       | 120            | Freetown Community Centre               
-Canned Food    | 120            | Freetown Community Centre               
-Drinking Water | 120            | Freetown Community Centre               
-First Aid Kits | 120            | Freetown Community Centre               
-Rice           | 120            | Freetown Community Centre               
-Blankets       | 140            | Freetown Disaster Response Centre       
-Canned Food    | 140            | Freetown Disaster Response Centre       
-Drinking Water | 140            | Freetown Disaster Response Centre       
-First Aid Kits | 140            | Freetown Disaster Response Centre       
-Rice           | 140            | Freetown Disaster Response Centre       
-Blankets       | 160            | Freetown Emergency Shelter              
-Canned Food    | 160            | Freetown Emergency Shelter              
-Drinking Water | 160            | Freetown Emergency Shelter              
-First Aid Kits | 160            | Freetown Emergency Shelter              
-Rice           | 160            | Freetown Emergency Shelter              
-Blankets       | 180            | Freetown Parish Hall                    
-Canned Food    | 180            | Freetown Parish Hall                    
-Drinking Water | 180            | Freetown Parish Hall                    
-First Aid Kits | 180            | Freetown Parish Hall                    
-Rice           | 180            | Freetown Parish Hall                    
-Blankets       | 100            | Freetown Relief Centre                  
-Canned Food    | 100            | Freetown Relief Centre                  
-Drinking Water | 100            | Freetown Relief Centre                  
-First Aid Kits | 100            | Freetown Relief Centre                  
-Rice           | 100            | Freetown Relief Centre                  
-Blankets       | 120            | Gray Hill Community Centre              
-Canned Food    | 120            | Gray Hill Community Centre              
-Drinking Water | 120            | Gray Hill Community Centre              
-First Aid Kits | 120            | Gray Hill Community Centre              
-Rice           | 120            | Gray Hill Community Centre              
-Blankets       | 140            | Gray Hill Disaster Response Centre      
-Canned Food    | 140            | Gray Hill Disaster Response Centre      
-Drinking Water | 140            | Gray Hill Disaster Response Centre      
-First Aid Kits | 140            | Gray Hill Disaster Response Centre      
-Rice           | 140            | Gray Hill Disaster Response Centre      
-Blankets       | 160            | Gray Hill Emergency Shelter             
-Canned Food    | 160            | Gray Hill Emergency Shelter             
-Drinking Water | 160            | Gray Hill Emergency Shelter             
-First Aid Kits | 160            | Gray Hill Emergency Shelter             
-Rice           | 160            | Gray Hill Emergency Shelter             
-Blankets       | 180            | Gray Hill Parish Hall                   
-Canned Food    | 180            | Gray Hill Parish Hall                   
-Drinking Water | 180            | Gray Hill Parish Hall                   
-First Aid Kits | 180            | Gray Hill Parish Hall                   
-Rice           | 180            | Gray Hill Parish Hall                   
-Blankets       | 100            | Gray Hill Relief Centre                 
-Canned Food    | 100            | Gray Hill Relief Centre                 
-Drinking Water | 100            | Gray Hill Relief Centre                 
-First Aid Kits | 100            | Gray Hill Relief Centre                 
-Rice           | 100            | Gray Hill Relief Centre                 
-Blankets       | 120            | Liberta Community Centre                
-Canned Food    | 120            | Liberta Community Centre                
-Drinking Water | 120            | Liberta Community Centre                
-First Aid Kits | 120            | Liberta Community Centre                
-Rice           | 120            | Liberta Community Centre                
-Blankets       | 140            | Liberta Disaster Response Centre        
-Canned Food    | 140            | Liberta Disaster Response Centre        
-Drinking Water | 140            | Liberta Disaster Response Centre        
-First Aid Kits | 140            | Liberta Disaster Response Centre        
-Rice           | 140            | Liberta Disaster Response Centre        
-Blankets       | 160            | Liberta Emergency Shelter               
-Canned Food    | 160            | Liberta Emergency Shelter               
-Drinking Water | 160            | Liberta Emergency Shelter               
-First Aid Kits | 160            | Liberta Emergency Shelter               
-Rice           | 160            | Liberta Emergency Shelter               
-Blankets       | 180            | Liberta Parish Hall                     
-Canned Food    | 180            | Liberta Parish Hall                     
-Drinking Water | 180            | Liberta Parish Hall                     
-First Aid Kits | 180            | Liberta Parish Hall                     
-Rice           | 180            | Liberta Parish Hall                     
-Blankets       | 100            | Liberta Relief Centre                   
-Canned Food    | 100            | Liberta Relief Centre                   
-Drinking Water | 100            | Liberta Relief Centre                   
-First Aid Kits | 100            | Liberta Relief Centre                   
-Rice           | 100            | Liberta Relief Centre                   
-Blankets       | 120            | Pares Community Centre                  
-Canned Food    | 120            | Pares Community Centre                  
-Drinking Water | 120            | Pares Community Centre                  
-First Aid Kits | 120            | Pares Community Centre                  
-Rice           | 120            | Pares Community Centre                  
-Blankets       | 140            | Pares Disaster Response Centre          
-Canned Food    | 140            | Pares Disaster Response Centre          
-Drinking Water | 140            | Pares Disaster Response Centre          
-First Aid Kits | 140            | Pares Disaster Response Centre          
-Rice           | 140            | Pares Disaster Response Centre          
-Blankets       | 160            | Pares Emergency Shelter                 
-Canned Food    | 160            | Pares Emergency Shelter                 
-Drinking Water | 160            | Pares Emergency Shelter                 
-First Aid Kits | 160            | Pares Emergency Shelter                 
-Rice           | 160            | Pares Emergency Shelter                 
-Blankets       | 180            | Pares Parish Hall                       
-Canned Food    | 180            | Pares Parish Hall                       
-Drinking Water | 180            | Pares Parish Hall                       
-First Aid Kits | 180            | Pares Parish Hall                       
-Rice           | 180            | Pares Parish Hall                       
-Blankets       | 100            | Pares Relief Centre                     
-Canned Food    | 100            | Pares Relief Centre                     
-Drinking Water | 100            | Pares Relief Centre                     
-First Aid Kits | 100            | Pares Relief Centre                     
-Rice           | 100            | Pares Relief Centre                     
-Blankets       | 120            | Parham Community Centre                 
-Canned Food    | 120            | Parham Community Centre                 
-Drinking Water | 120            | Parham Community Centre                 
-First Aid Kits | 120            | Parham Community Centre                 
-Rice           | 120            | Parham Community Centre                 
-Blankets       | 140            | Parham Disaster Response Centre         
-Canned Food    | 140            | Parham Disaster Response Centre         
-Drinking Water | 140            | Parham Disaster Response Centre         
-First Aid Kits | 140            | Parham Disaster Response Centre         
-Rice           | 140            | Parham Disaster Response Centre         
-Blankets       | 160            | Parham Emergency Shelter                
-Canned Food    | 160            | Parham Emergency Shelter                
-Drinking Water | 160            | Parham Emergency Shelter                
-First Aid Kits | 160            | Parham Emergency Shelter                
-Rice           | 160            | Parham Emergency Shelter                
-Blankets       | 180            | Parham Parish Hall                      
-Canned Food    | 180            | Parham Parish Hall                      
-Drinking Water | 180            | Parham Parish Hall                      
-First Aid Kits | 180            | Parham Parish Hall                      
-Rice           | 180            | Parham Parish Hall                      
-Blankets       | 100            | Parham Relief Centre                    
-Canned Food    | 100            | Parham Relief Centre                    
-Drinking Water | 100            | Parham Relief Centre                    
-First Aid Kits | 100            | Parham Relief Centre                    
-Rice           | 100            | Parham Relief Centre                    
-Blankets       | 120            | St. Johns Community Centre              
-Canned Food    | 120            | St. Johns Community Centre              
-Drinking Water | 120            | St. Johns Community Centre              
-First Aid Kits | 120            | St. Johns Community Centre              
-Rice           | 120            | St. Johns Community Centre              
-Blankets       | 140            | St. Johns Disaster Response Centre      
-Canned Food    | 140            | St. Johns Disaster Response Centre      
-Drinking Water | 140            | St. Johns Disaster Response Centre      
-First Aid Kits | 140            | St. Johns Disaster Response Centre      
-Rice           | 140            | St. Johns Disaster Response Centre      
-Blankets       | 160            | St. Johns Emergency Shelter             
-Canned Food    | 160            | St. Johns Emergency Shelter             
-Drinking Water | 160            | St. Johns Emergency Shelter             
-First Aid Kits | 160            | St. Johns Emergency Shelter             
-Rice           | 160            | St. Johns Emergency Shelter             
-Blankets       | 180            | St. Johns Parish Hall                   
-Canned Food    | 180            | St. Johns Parish Hall                   
-Drinking Water | 180            | St. Johns Parish Hall                   
-First Aid Kits | 180            | St. Johns Parish Hall                   
-Rice           | 180            | St. Johns Parish Hall                   
-Blankets       | 100            | St. Johns Relief Centre                 
-Canned Food    | 100            | St. Johns Relief Centre                 
-Drinking Water | 100            | St. Johns Relief Centre                 
-First Aid Kits | 100            | St. Johns Relief Centre                 
-Rice           | 100            | St. Johns Relief Centre                 
-Blankets       | 120            | Swetes Community Centre                 
-Canned Food    | 120            | Swetes Community Centre                 
-Drinking Water | 120            | Swetes Community Centre                 
-First Aid Kits | 120            | Swetes Community Centre                 
-Rice           | 120            | Swetes Community Centre                 
-Blankets       | 140            | Swetes Disaster Response Centre         
-Canned Food    | 140            | Swetes Disaster Response Centre         
-Drinking Water | 140            | Swetes Disaster Response Centre         
-First Aid Kits | 140            | Swetes Disaster Response Centre         
-Rice           | 140            | Swetes Disaster Response Centre         
-Blankets       | 160            | Swetes Emergency Shelter                
-Canned Food    | 160            | Swetes Emergency Shelter                
-Drinking Water | 160            | Swetes Emergency Shelter                
-First Aid Kits | 160            | Swetes Emergency Shelter                
-Rice           | 160            | Swetes Emergency Shelter                
-Blankets       | 180            | Swetes Parish Hall                      
-Canned Food    | 180            | Swetes Parish Hall                      
-Drinking Water | 180            | Swetes Parish Hall                      
-First Aid Kits | 180            | Swetes Parish Hall                      
-Rice           | 180            | Swetes Parish Hall                      
-Blankets       | 100            | Swetes Relief Centre                    
-Canned Food    | 100            | Swetes Relief Centre                    
-Drinking Water | 100            | Swetes Relief Centre                    
-First Aid Kits | 100            | Swetes Relief Centre                    
-Rice           | 100            | Swetes Relief Centre                    
-Blankets       | 120            | Urlings Community Centre                
-Canned Food    | 120            | Urlings Community Centre                
-Drinking Water | 120            | Urlings Community Centre                
-First Aid Kits | 120            | Urlings Community Centre                
-Rice           | 120            | Urlings Community Centre                
-Blankets       | 140            | Urlings Disaster Response Centre        
-Canned Food    | 140            | Urlings Disaster Response Centre        
-Drinking Water | 140            | Urlings Disaster Response Centre        
-First Aid Kits | 140            | Urlings Disaster Response Centre        
-Rice           | 140            | Urlings Disaster Response Centre        
-Blankets       | 160            | Urlings Emergency Shelter               
-Canned Food    | 160            | Urlings Emergency Shelter               
-Drinking Water | 160            | Urlings Emergency Shelter               
-First Aid Kits | 160            | Urlings Emergency Shelter               
-Rice           | 160            | Urlings Emergency Shelter               
-Blankets       | 180            | Urlings Parish Hall                     
-Canned Food    | 180            | Urlings Parish Hall                     
-Drinking Water | 180            | Urlings Parish Hall                     
-First Aid Kits | 180            | Urlings Parish Hall                     
-Rice           | 180            | Urlings Parish Hall                     
-Blankets       | 100            | Urlings Relief Centre                   
-Canned Food    | 100            | Urlings Relief Centre                   
-Drinking Water | 100            | Urlings Relief Centre                   
-First Aid Kits | 100            | Urlings Relief Centre                   
-Rice           | 100            | Urlings Relief Centre                   
-Blankets       | 120            | Willikies Community Centre              
-Canned Food    | 120            | Willikies Community Centre              
-Drinking Water | 120            | Willikies Community Centre              
-First Aid Kits | 120            | Willikies Community Centre              
-Rice           | 120            | Willikies Community Centre              
-Blankets       | 140            | Willikies Disaster Response Centre      
-Canned Food    | 140            | Willikies Disaster Response Centre      
-Drinking Water | 140            | Willikies Disaster Response Centre      
-First Aid Kits | 140            | Willikies Disaster Response Centre      
-Rice           | 140            | Willikies Disaster Response Centre      
-Blankets       | 160            | Willikies Emergency Shelter             
-Canned Food    | 160            | Willikies Emergency Shelter             
-Drinking Water | 160            | Willikies Emergency Shelter             
-First Aid Kits | 160            | Willikies Emergency Shelter             
-Rice           | 160            | Willikies Emergency Shelter             
-Blankets       | 180            | Willikies Parish Hall                   
-Canned Food    | 180            | Willikies Parish Hall                   
-Drinking Water | 180            | Willikies Parish Hall                   
-First Aid Kits | 180            | Willikies Parish Hall                   
-Rice           | 180            | Willikies Parish Hall                   
-Blankets       | 100            | Willikies Relief Centre                 
-Canned Food    | 100            | Willikies Relief Centre                 
-Drinking Water | 100            | Willikies Relief Centre                 
-First Aid Kits | 100            | Willikies Relief Centre                 
-Rice           | 100            | Willikies Relief Centre                 
+ShelterName                              | ItemName          | QuantityOnHand
+_________________________________________|___________________|_______________
+Breadfruit Bay Community Centre          | Blanket           | 44            
+Breadfruit Bay Community Centre          | Tarpaulin         | 87            
+Breadfruit Bay Community Centre          | Water Container   | 91            
+Cedar View Community Centre              | Canned Food       | 32            
+Cedar View Community Centre              | First Aid Kit     | 1             
+Cedar View Community Centre              | Sleeping Mat      | 61            
+Coral Gardens Community Centre           | Batteries         | 80            
+Coral Gardens Community Centre           | Cleaning Supplies | 80            
+Coral Gardens Community Centre           | Hygiene Kit       | 66            
+Coral Gardens Community Centre           | Mosquito Net      | 56            
+Coral Point Parish Shelter               | Blanket           | 3             
+Coral Point Parish Shelter               | Rice              | 88            
+Coral Point Parish Shelter               | Water Container   | 39            
+Coral Village Community Centre           | Hygiene Kit       | 19            
+Coral Village Community Centre           | Mosquito Net      | 14            
+Coral Village Community Centre           | Rice              | 5             
+Cotton Bay Church Hall                   | Canned Food       | 37            
+Cotton Bay Church Hall                   | Face Masks        | 45            
+Cotton Bay Church Hall                   | First Aid Kit     | 0             
+Cotton Bay Church Hall                   | Sleeping Mat      | 62            
+Cotton Point Sports Complex              | Baby Supplies     | 39            
+Cotton Point Sports Complex              | Drinking Water    | 69            
+Cotton Point Sports Complex              | Flashlight        | 5             
+Frangipani Bay Church Hall               | Baby Supplies     | 41            
+Frangipani Bay Church Hall               | Flashlight        | 82            
+Frangipani Bay Church Hall               | Food Pack         | 56            
+Frangipani Bay Church Hall               | Soap              | 6             
+Frangipani Estate Primary School Shelter | Cleaning Supplies | 56            
+Frangipani Estate Primary School Shelter | First Aid Kit     | 89            
+Frangipani Estate Primary School Shelter | Mosquito Net      | 3             
+Frangipani Point Church Hall             | Baby Supplies     | 57            
+Frangipani Point Church Hall             | Drinking Water    | 65            
+Frangipani Point Church Hall             | Tarpaulin         | 62            
+Harbour Estate Community Centre          | Baby Supplies     | 28            
+Harbour Estate Community Centre          | Drinking Water    | 27            
+Harbour Estate Community Centre          | Tarpaulin         | 48            
+Harbour Gardens Church Hall              | Blanket           | 79            
+Harbour Gardens Church Hall              | Tarpaulin         | 89            
+Harbour Gardens Church Hall              | Water Container   | 38            
+Mango Bay Community Centre               | Hygiene Kit       | 40            
+Mango Bay Community Centre               | Mosquito Net      | 89            
+Mango Bay Community Centre               | Rice              | 4             
+Mango Point Sports Complex               | Blanket           | 5             
+Mango Point Sports Complex               | Rice              | 72            
+Mango Point Sports Complex               | Water Container   | 20            
+Ocean Heights Church Hall                | Baby Supplies     | 70            
+Ocean Heights Church Hall                | Flashlight        | 30            
+Ocean Heights Church Hall                | Food Pack         | 38            
+Palm Gardens Parish Shelter              | Hygiene Kit       | 81            
+Palm Gardens Parish Shelter              | Rice              | 18            
+Palm Gardens Parish Shelter              | Water Container   | 20            
+Palm Grove Community Centre              | Canned Food       | 7             
+Palm Grove Community Centre              | Flashlight        | 37            
+Palm Grove Community Centre              | Food Pack         | 37            
+Palm Heights Community Centre            | Cleaning Supplies | 43            
+Palm Heights Community Centre            | First Aid Kit     | 66            
+Palm Heights Community Centre            | Sleeping Mat      | 68            
+Pelican Gardens Sports Complex           | Canned Food       | 40            
+Pelican Gardens Sports Complex           | Food Pack         | 36            
+Pelican Gardens Sports Complex           | Sleeping Mat      | 51            
+Pelican Heights Church Hall              | Canned Food       | 6             
+Pelican Heights Church Hall              | Flashlight        | 25            
+Pelican Heights Church Hall              | Food Pack         | 27            
+Pelican Village Church Hall              | Cleaning Supplies | 50            
+Pelican Village Church Hall              | Hygiene Kit       | 36            
+Pelican Village Church Hall              | Mosquito Net      | 42            
+Silver Heights Community Centre          | Cleaning Supplies | 79            
+Silver Heights Community Centre          | First Aid Kit     | 55            
+Silver Heights Community Centre          | Sleeping Mat      | 75            
+Silver Village Sports Complex            | Blanket           | 70            
+Silver Village Sports Complex            | Drinking Water    | 2             
+Silver Village Sports Complex            | Tarpaulin         | 83            
+Sunset Point Church Hall                 | Baby Supplies     | 55            
+Sunset Point Church Hall                 | Drinking Water    | 51            
+Sunset Point Church Hall                 | Flashlight        | 8             
+Tamarind Heights Church Hall             | Canned Food       | 84            
+Tamarind Heights Church Hall             | Food Pack         | 25            
+Tamarind Heights Church Hall             | Sleeping Mat      | 56            
 
-Rows returned: 375
+Rows returned: 78
 
 ------------------------------------------------------------------------------------------
-STATEMENT 4: SQL Statement 4
+STATEMENT 4: 4. Show all pending requests
 ------------------------------------------------------------------------------------------
 QUERY RUN:
--- pending requests
-SELECT * FROM Request WHERE Status='Pending';
+SELECT RequestID, HouseholdID, InventoryID, QuantityRequested, Urgency, RequestedOn
+FROM Request
+WHERE Status = 'Pending'
+ORDER BY RequestedOn;
 
 OUTPUT:
-RequestID | HouseholdID | InventoryID | QuantityRequested | Urgency  | Status  | RequestedOn
-__________|_____________|_____________|___________________|__________|_________|____________
-1         | 1           | 1           | 3                 | Low      | Pending | 2026-12-02 
-2         | 2           | 2           | 4                 | Low      | Pending | 2026-12-03 
-3         | 3           | 3           | 5                 | Medium   | Pending | 2026-12-04 
-5         | 5           | 5           | 7                 | High     | Pending | 2026-12-06 
-6         | 6           | 6           | 8                 | Medium   | Pending | 2026-12-07 
-7         | 7           | 7           | 9                 | Low      | Pending | 2026-12-08 
-9         | 9           | 9           | 3                 | Medium   | Pending | 2026-12-10 
-10        | 10          | 10          | 4                 | Critical | Pending | 2026-12-11 
-13        | 13          | 13          | 7                 | Low      | Pending | 2026-12-14 
-14        | 14          | 14          | 8                 | Low      | Pending | 2026-12-15 
-15        | 15          | 15          | 9                 | High     | Pending | 2026-12-16 
-17        | 17          | 17          | 3                 | Low      | Pending | 2026-12-18 
-18        | 18          | 18          | 4                 | Medium   | Pending | 2026-12-19 
-19        | 19          | 19          | 5                 | Low      | Pending | 2026-12-20 
-21        | 21          | 21          | 7                 | Medium   | Pending | 2026-12-02 
-23        | 23          | 23          | 9                 | Low      | Pending | 2026-12-04 
-25        | 25          | 25          | 3                 | High     | Pending | 2026-12-06 
-26        | 26          | 26          | 4                 | Low      | Pending | 2026-12-07 
-27        | 27          | 27          | 5                 | Medium   | Pending | 2026-12-08 
-29        | 29          | 29          | 7                 | Low      | Pending | 2026-12-10 
-30        | 30          | 30          | 8                 | Critical | Pending | 2026-12-11 
-31        | 31          | 31          | 9                 | Low      | Pending | 2026-12-12 
-34        | 34          | 34          | 4                 | Low      | Pending | 2026-12-15 
-35        | 35          | 35          | 5                 | High     | Pending | 2026-12-16 
-37        | 37          | 37          | 7                 | Low      | Pending | 2026-12-18 
-38        | 38          | 38          | 8                 | Low      | Pending | 2026-12-19 
-39        | 39          | 39          | 9                 | Medium   | Pending | 2026-12-20 
-41        | 41          | 41          | 3                 | Low      | Pending | 2026-12-02 
-42        | 42          | 42          | 4                 | Medium   | Pending | 2026-12-03 
-43        | 43          | 43          | 5                 | Low      | Pending | 2026-12-04 
-45        | 45          | 45          | 7                 | High     | Pending | 2026-12-06 
-46        | 46          | 46          | 8                 | Low      | Pending | 2026-12-07 
-47        | 47          | 47          | 9                 | Low      | Pending | 2026-12-08 
-49        | 49          | 49          | 3                 | Low      | Pending | 2026-12-10 
-50        | 50          | 50          | 4                 | Critical | Pending | 2026-12-11 
-51        | 51          | 51          | 5                 | Medium   | Pending | 2026-12-12 
-53        | 53          | 53          | 7                 | Low      | Pending | 2026-12-14 
-54        | 54          | 54          | 8                 | Medium   | Pending | 2026-12-15 
-57        | 57          | 57          | 3                 | Medium   | Pending | 2026-12-18 
-58        | 58          | 58          | 4                 | Low      | Pending | 2026-12-19 
-59        | 59          | 59          | 5                 | Low      | Pending | 2026-12-20 
-61        | 61          | 61          | 7                 | Low      | Pending | 2026-12-02 
-62        | 62          | 62          | 8                 | Low      | Pending | 2026-12-03 
-63        | 63          | 63          | 9                 | Medium   | Pending | 2026-12-04 
-65        | 65          | 65          | 3                 | High     | Pending | 2026-12-06 
-67        | 67          | 67          | 5                 | Low      | Pending | 2026-12-08 
-69        | 69          | 69          | 7                 | Medium   | Pending | 2026-12-10 
-70        | 70          | 70          | 8                 | Critical | Pending | 2026-12-11 
-71        | 71          | 71          | 9                 | Low      | Pending | 2026-12-12 
-73        | 73          | 73          | 3                 | Low      | Pending | 2026-12-14 
-74        | 74          | 74          | 4                 | Low      | Pending | 2026-12-15 
-75        | 75          | 75          | 5                 | High     | Pending | 2026-12-16 
-
-Rows returned: 52
-
-------------------------------------------------------------------------------------------
-STATEMENT 5: SQL Statement 5
-------------------------------------------------------------------------------------------
-QUERY RUN:
--- Joins and Aggregates
-
--- households per community
-SELECT c.CommunityName,COUNT(h.HouseholdID) AS HouseholdCount
-FROM Community c LEFT JOIN Household h USING(CommunityID)
-GROUP BY c.CommunityID;
-
-OUTPUT:
-CommunityName           | HouseholdCount
-________________________|_______________
-All Saints Central      | 1             
-All Saints East         | 1             
-All Saints North        | 1             
-All Saints South        | 1             
-All Saints West         | 1             
-Bolans Central          | 1             
-Bolans East             | 1             
-Bolans North            | 1             
-Bolans South            | 1             
-Bolans West             | 1             
-Cedar Grove Central     | 1             
-Cedar Grove East        | 1             
-Cedar Grove North       | 1             
-Cedar Grove South       | 1             
-Cedar Grove West        | 1             
-Codrington Central      | 1             
-Codrington East         | 1             
-Codrington North        | 1             
-Codrington South        | 1             
-Codrington West         | 1             
-English Harbour Central | 1             
-English Harbour East    | 1             
-English Harbour North   | 1             
-English Harbour South   | 1             
-English Harbour West    | 1             
-Five Islands Central    | 1             
-Five Islands East       | 1             
-Five Islands North      | 1             
-Five Islands South      | 1             
-Five Islands West       | 1             
-Freetown Central        | 1             
-Freetown East           | 1             
-Freetown North          | 1             
-Freetown South          | 1             
-Freetown West           | 1             
-Gray Hill Central       | 1             
-Gray Hill East          | 1             
-Gray Hill North         | 1             
-Gray Hill South         | 1             
-Gray Hill West          | 1             
-Liberta Central         | 1             
-Liberta East            | 1             
-Liberta North           | 1             
-Liberta South           | 1             
-Liberta West            | 1             
-Pares Central           | 1             
-Pares East              | 1             
-Pares North             | 1             
-Pares South             | 1             
-Pares West              | 1             
-Parham Central          | 1             
-Parham East             | 1             
-Parham North            | 1             
-Parham South            | 1             
-Parham West             | 1             
-St. Johns Central       | 1             
-St. Johns East          | 1             
-St. Johns North         | 1             
-St. Johns South         | 1             
-St. Johns West          | 1             
-Swetes Central          | 1             
-Swetes East             | 1             
-Swetes North            | 1             
-Swetes South            | 1             
-Swetes West             | 1             
-Urlings Central         | 1             
-Urlings East            | 1             
-Urlings North           | 1             
-Urlings South           | 1             
-Urlings West            | 1             
-Willikies Central       | 1             
-Willikies East          | 1             
-Willikies North         | 1             
-Willikies South         | 1             
-Willikies West          | 1             
-
-Rows returned: 75
-
-------------------------------------------------------------------------------------------
-STATEMENT 6: SQL Statement 6
-------------------------------------------------------------------------------------------
-QUERY RUN:
--- volunteers and their assigned shelters
-SELECT v.FirstName,v.LastName,v.Role,s.ShelterName
-FROM Volunteer v JOIN Shelter s USING(ShelterID);
-
-OUTPUT:
-FirstName | LastName | Role        | ShelterName                             
-__________|__________|_____________|_________________________________________
-Caleb     | Baptiste | Field       | All Saints Community Centre             
-Caleb     | Green    | Field       | All Saints Disaster Response Centre     
-Caleb     | Henry    | Warehouse   | All Saints Emergency Shelter            
-Caleb     | Peters   | Field       | All Saints Parish Hall                  
-Caleb     | Thomas   | Field       | All Saints Relief Centre                
-Dominic   | Baptiste | Warehouse   | Bolans Community Centre                 
-Dominic   | Green    | Field       | Bolans Disaster Response Centre         
-Dominic   | Henry    | Field       | Bolans Emergency Shelter                
-Dominic   | Peters   | Warehouse   | Bolans Parish Hall                      
-Dominic   | Thomas   | Coordinator | Bolans Relief Centre                    
-Elijah    | Baptiste | Field       | Cedar Grove Community Centre            
-Elijah    | Green    | Warehouse   | Cedar Grove Disaster Response Centre    
-Elijah    | Henry    | Field       | Cedar Grove Emergency Shelter           
-Elijah    | Peters   | Field       | Cedar Grove Parish Hall                 
-Elijah    | Thomas   | Warehouse   | Cedar Grove Relief Centre               
-Ethan     | Baptiste | Field       | Codrington Community Centre             
-Ethan     | Green    | Field       | Codrington Disaster Response Centre     
-Ethan     | Henry    | Warehouse   | Codrington Emergency Shelter            
-Ethan     | Peters   | Field       | Codrington Parish Hall                  
-Ethan     | Thomas   | Coordinator | Codrington Relief Centre                
-Faith     | Baptiste | Warehouse   | English Harbour Community Centre        
-Faith     | Green    | Field       | English Harbour Disaster Response Centre
-Faith     | Henry    | Field       | English Harbour Emergency Shelter       
-Faith     | Peters   | Warehouse   | English Harbour Parish Hall             
-Faith     | Thomas   | Field       | English Harbour Relief Centre           
-Gabriel   | Baptiste | Field       | Five Islands Community Centre           
-Gabriel   | Green    | Warehouse   | Five Islands Disaster Response Centre   
-Gabriel   | Henry    | Field       | Five Islands Emergency Shelter          
-Gabriel   | Peters   | Field       | Five Islands Parish Hall                
-Gabriel   | Thomas   | Coordinator | Five Islands Relief Centre              
-Isaiah    | Baptiste | Field       | Freetown Community Centre               
-Isaiah    | Green    | Field       | Freetown Disaster Response Centre       
-Isaiah    | Henry    | Warehouse   | Freetown Emergency Shelter              
-Isaiah    | Peters   | Field       | Freetown Parish Hall                    
-Isaiah    | Thomas   | Field       | Freetown Relief Centre                  
-Jasmine   | Baptiste | Warehouse   | Gray Hill Community Centre              
-Jasmine   | Green    | Field       | Gray Hill Disaster Response Centre      
-Jasmine   | Henry    | Field       | Gray Hill Emergency Shelter             
-Jasmine   | Peters   | Warehouse   | Gray Hill Parish Hall                   
-Jasmine   | Thomas   | Coordinator | Gray Hill Relief Centre                 
-Kiara     | Baptiste | Field       | Liberta Community Centre                
-Kiara     | Green    | Warehouse   | Liberta Disaster Response Centre        
-Kiara     | Henry    | Field       | Liberta Emergency Shelter               
-Kiara     | Peters   | Field       | Liberta Parish Hall                     
-Kiara     | Thomas   | Warehouse   | Liberta Relief Centre                   
-Leah      | Baptiste | Field       | Pares Community Centre                  
-Leah      | Green    | Field       | Pares Disaster Response Centre          
-Leah      | Henry    | Warehouse   | Pares Emergency Shelter                 
-Leah      | Peters   | Field       | Pares Parish Hall                       
-Leah      | Thomas   | Coordinator | Pares Relief Centre                     
-Maya      | Baptiste | Warehouse   | Parham Community Centre                 
-Maya      | Green    | Field       | Parham Disaster Response Centre         
-Maya      | Henry    | Field       | Parham Emergency Shelter                
-Maya      | Peters   | Warehouse   | Parham Parish Hall                      
-Maya      | Thomas   | Field       | Parham Relief Centre                    
-Nadia     | Baptiste | Field       | St. Johns Community Centre              
-Nadia     | Green    | Warehouse   | St. Johns Disaster Response Centre      
-Nadia     | Henry    | Field       | St. Johns Emergency Shelter             
-Nadia     | Peters   | Field       | St. Johns Parish Hall                   
-Nadia     | Thomas   | Coordinator | St. Johns Relief Centre                 
-Naomi     | Baptiste | Field       | Swetes Community Centre                 
-Naomi     | Green    | Field       | Swetes Disaster Response Centre         
-Naomi     | Henry    | Warehouse   | Swetes Emergency Shelter                
-Naomi     | Peters   | Field       | Swetes Parish Hall                      
-Naomi     | Thomas   | Field       | Swetes Relief Centre                    
-Noah      | Baptiste | Warehouse   | Urlings Community Centre                
-Noah      | Green    | Field       | Urlings Disaster Response Centre        
-Noah      | Henry    | Field       | Urlings Emergency Shelter               
-Noah      | Peters   | Warehouse   | Urlings Parish Hall                     
-Noah      | Thomas   | Coordinator | Urlings Relief Centre                   
-Samuel    | Baptiste | Field       | Willikies Community Centre              
-Samuel    | Green    | Warehouse   | Willikies Disaster Response Centre      
-Samuel    | Henry    | Field       | Willikies Emergency Shelter             
-Samuel    | Peters   | Field       | Willikies Parish Hall                   
-Samuel    | Thomas   | Warehouse   | Willikies Relief Centre                 
-
-Rows returned: 75
-
-------------------------------------------------------------------------------------------
-STATEMENT 7: SQL Statement 7
-------------------------------------------------------------------------------------------
-QUERY RUN:
--- total donations by item
-SELECT i.ItemName,SUM(d.Quantity) AS Donated
-FROM Donation d JOIN Inventory i USING(InventoryID)
-GROUP BY i.InventoryID;
-
-OUTPUT:
-ItemName       | Donated
-_______________|________
-Blankets       | 15     
-Canned Food    | 20     
-Drinking Water | 25     
-First Aid Kits | 30     
-Rice           | 35     
-Blankets       | 40     
-Canned Food    | 45     
-Drinking Water | 50     
-First Aid Kits | 55     
-Rice           | 10     
-Blankets       | 15     
-Canned Food    | 20     
-Drinking Water | 25     
-First Aid Kits | 30     
-Rice           | 35     
-Blankets       | 40     
-Canned Food    | 45     
-Drinking Water | 50     
-First Aid Kits | 55     
-Rice           | 10     
-Blankets       | 15     
-Canned Food    | 20     
-Drinking Water | 25     
-First Aid Kits | 30     
-Rice           | 35     
-Blankets       | 40     
-Canned Food    | 45     
-Drinking Water | 50     
-First Aid Kits | 55     
-Rice           | 10     
-Blankets       | 15     
-Canned Food    | 20     
-Drinking Water | 25     
-First Aid Kits | 30     
-Rice           | 35     
-Blankets       | 40     
-Canned Food    | 45     
-Drinking Water | 50     
-First Aid Kits | 55     
-Rice           | 10     
-Blankets       | 15     
-Canned Food    | 20     
-Drinking Water | 25     
-First Aid Kits | 30     
-Rice           | 35     
-Blankets       | 40     
-Canned Food    | 45     
-Drinking Water | 50     
-First Aid Kits | 55     
-Rice           | 10     
-Blankets       | 15     
-Canned Food    | 20     
-Drinking Water | 25     
-First Aid Kits | 30     
-Rice           | 35     
-Blankets       | 40     
-Canned Food    | 45     
-Drinking Water | 50     
-First Aid Kits | 55     
-Rice           | 10     
-Blankets       | 15     
-Canned Food    | 20     
-Drinking Water | 25     
-First Aid Kits | 30     
-Rice           | 35     
-Blankets       | 40     
-Canned Food    | 45     
-Drinking Water | 50     
-First Aid Kits | 55     
-Rice           | 10     
-Blankets       | 15     
-Canned Food    | 20     
-Drinking Water | 25     
-First Aid Kits | 30     
-Rice           | 35     
-
-Rows returned: 75
-
-------------------------------------------------------------------------------------------
-STATEMENT 8: SQL Statement 8
-------------------------------------------------------------------------------------------
-QUERY RUN:
--- total distributions by shelter
-SELECT s.ShelterName,SUM(d.Quantity) AS Distributed
-FROM Distribution d
-JOIN Request r USING(RequestID)
-JOIN Inventory i USING(InventoryID)
-JOIN Shelter s USING(ShelterID)
-GROUP BY s.ShelterID;
-
-OUTPUT:
-ShelterName                          | Distributed
-_____________________________________|____________
-All Saints Community Centre          | 6          
-All Saints Disaster Response Centre  | 2          
-All Saints Emergency Shelter         | 6          
-All Saints Parish Hall               | 8          
-All Saints Relief Centre             | 2          
-Bolans Community Centre              | 6          
-Bolans Disaster Response Centre      | 2          
-Bolans Emergency Shelter             | 8          
-Bolans Parish Hall                   | 6          
-Bolans Relief Centre                 | 2          
-Cedar Grove Community Centre         | 6          
-Cedar Grove Disaster Response Centre | 8          
-Cedar Grove Emergency Shelter        | 2          
-Cedar Grove Parish Hall              | 6          
-Cedar Grove Relief Centre            | 2          
+RequestID | HouseholdID | InventoryID | QuantityRequested | Urgency  | RequestedOn
+__________|_____________|_____________|___________________|__________|____________
+15        | 15          | 15          | 8                 | Medium   | 2026-03-20 
+55        | 55          | 55          | 7                 | Medium   | 2026-03-22 
+65        | 65          | 65          | 10                | Critical | 2026-03-23 
+45        | 45          | 45          | 7                 | High     | 2026-03-26 
+30        | 30          | 30          | 8                 | High     | 2026-03-27 
+20        | 20          | 20          | 3                 | Medium   | 2026-04-11 
+10        | 10          | 10          | 12                | High     | 2026-04-12 
+40        | 40          | 40          | 4                 | Critical | 2026-04-13 
+70        | 70          | 70          | 5                 | Medium   | 2026-04-16 
+75        | 75          | 75          | 12                | Medium   | 2026-04-18 
+60        | 60          | 60          | 8                 | Low      | 2026-04-20 
+35        | 35          | 35          | 7                 | Medium   | 2026-04-23 
+50        | 50          | 50          | 11                | Low      | 2026-04-23 
+5         | 5           | 5           | 5                 | High     | 2026-04-26 
+25        | 25          | 25          | 9                 | High     | 2026-04-26 
 
 Rows returned: 15
 
 ------------------------------------------------------------------------------------------
-STATEMENT 9: SQL Statement 9
+STATEMENT 5: Joins and aggregate queries (5-8) / 5. Count households registered in each community
 ------------------------------------------------------------------------------------------
 QUERY RUN:
--- Advanced Queries
+SELECT c.CommunityName, COUNT(h.HouseholdID) AS HouseholdCount
+FROM Community c
+LEFT JOIN Household h ON h.CommunityID = c.CommunityID
+GROUP BY c.CommunityID, c.CommunityName
+ORDER BY HouseholdCount DESC;
 
--- critical and high urgency pending requests
-SELECT r.RequestID,h.CaseNumber,i.ItemName,r.QuantityRequested,r.Urgency
+OUTPUT:
+CommunityName      | HouseholdCount
+___________________|_______________
+Frangipani Bay     | 2             
+Cotton Bay         | 2             
+Coral Gardens      | 2             
+Coral Point        | 1             
+Frangipani Point   | 1             
+Pelican Heights    | 1             
+Palm Heights       | 1             
+Mango Bay          | 1             
+Breadfruit Bay     | 1             
+Sunset Point       | 1             
+Tamarind Heights   | 1             
+Frangipani Estate  | 1             
+Palm Gardens       | 1             
+Silver Village     | 1             
+Ocean Heights      | 1             
+Cedar View         | 1             
+Pelican Village    | 1             
+Mango Point        | 1             
+Harbour Estate     | 1             
+Palm Grove         | 1             
+Silver Heights     | 1             
+Coral Village      | 1             
+Harbour Gardens    | 1             
+Cotton Point       | 1             
+Pelican Gardens    | 1             
+Harbour Village    | 1             
+Tamarind Grove     | 1             
+Cotton View        | 1             
+Palm View          | 1             
+Tamarind Gardens   | 1             
+Sugar Heights      | 1             
+Harbour Heights    | 1             
+Coral View         | 1             
+Ocean Estate       | 1             
+Pelican Point      | 1             
+Palm Point         | 1             
+Breadfruit Heights | 1             
+Coral Grove        | 1             
+Coral Estate       | 1             
+Coral Bay          | 1             
+Mango Grove        | 1             
+River Heights      | 1             
+Mango Village      | 1             
+Pelican Estate     | 1             
+Mango Gardens      | 1             
+Cedar Heights      | 1             
+Sugar Bay          | 1             
+River Bay          | 1             
+Silver View        | 1             
+Sunset Estate      | 1             
+Cotton Heights     | 1             
+River Grove        | 1             
+Tamarind Point     | 1             
+Tamarind Bay       | 1             
+Breadfruit Point   | 1             
+River Estate       | 1             
+Silver Gardens     | 1             
+Cedar Point        | 1             
+Silver Grove       | 1             
+Sugar Estate       | 1             
+Palm Village       | 1             
+Palm Estate        | 1             
+Harbour Bay        | 1             
+Tamarind Estate    | 1             
+Mango Heights      | 1             
+Tamarind View      | 1             
+Breadfruit View    | 1             
+Ocean Grove        | 1             
+Ocean Village      | 1             
+Cedar Gardens      | 1             
+Cedar Village      | 1             
+Harbour View       | 1             
+Cotton Grove       | 1             
+Sugar Point        | 1             
+Sunset Grove       | 1             
+
+Rows returned: 75
+
+------------------------------------------------------------------------------------------
+STATEMENT 6: 6. List volunteers and the shelters they are assigned
+------------------------------------------------------------------------------------------
+QUERY RUN:
+SELECT v.FirstName, v.LastName, v.Role, s.ShelterName
+FROM Volunteer v
+JOIN Shelter s ON s.ShelterID = v.ShelterID
+ORDER BY s.ShelterName, v.LastName;
+
+OUTPUT:
+FirstName | LastName  | Role        | ShelterName                             
+__________|___________|_____________|_________________________________________
+Vanessa   | Daniel    | Warehouse   | Breadfruit Bay Community Centre         
+Kemar     | Daniel    | Coordinator | Breadfruit Bay Community Centre         
+Ricardo   | Phillip   | Field       | Breadfruit Bay Community Centre         
+Elijah    | Barnes    | Coordinator | Cedar View Community Centre             
+Kayla     | Matthew   | Warehouse   | Cedar View Community Centre             
+Isaiah    | Phillip   | Field       | Cedar View Community Centre             
+Vanessa   | Payne     | Warehouse   | Coral Gardens Community Centre          
+Tamika    | Phillip   | Coordinator | Coral Gardens Community Centre          
+Sasha     | Spencer   | Field       | Coral Gardens Community Centre          
+Omari     | Barnes    | Field       | Coral Point Parish Shelter              
+Kemar     | Edwards   | Coordinator | Coral Point Parish Shelter              
+Isaiah    | Richards  | Warehouse   | Coral Point Parish Shelter              
+Zane      | Joseph    | Warehouse   | Coral Village Community Centre          
+Simone    | Prince    | Field       | Coral Village Community Centre          
+Elijah    | Prince    | Coordinator | Coral Village Community Centre          
+Jamal     | Isaac     | Warehouse   | Cotton Bay Church Hall                  
+Fiona     | Samuel    | Field       | Cotton Bay Church Hall                  
+Zane      | Winter    | Coordinator | Cotton Bay Church Hall                  
+Gareth    | Isaac     | Coordinator | Cotton Point Sports Complex             
+Renee     | Lewis     | Warehouse   | Cotton Point Sports Complex             
+Chantelle | Williams  | Field       | Cotton Point Sports Complex             
+Amara     | Michael   | Warehouse   | Frangipani Bay Church Hall              
+Kemar     | Roberts   | Field       | Frangipani Bay Church Hall              
+Andre     | Williams  | Coordinator | Frangipani Bay Church Hall              
+Renee     | Barnes    | Coordinator | Frangipani Estate Primary School Shelter
+Isaiah    | Jarvis    | Warehouse   | Frangipani Estate Primary School Shelter
+Darius    | Phillip   | Field       | Frangipani Estate Primary School Shelter
+Simone    | Gomes     | Warehouse   | Frangipani Point Church Hall            
+Tamika    | Joseph    | Field       | Frangipani Point Church Hall            
+Terrence  | Williams  | Coordinator | Frangipani Point Church Hall            
+Gareth    | Baptiste  | Field       | Harbour Estate Community Centre         
+Amara     | Gomes     | Warehouse   | Harbour Estate Community Centre         
+Marissa   | Henry     | Coordinator | Harbour Estate Community Centre         
+Malik     | Abbott    | Coordinator | Harbour Gardens Church Hall             
+Terrence  | Michael   | Warehouse   | Harbour Gardens Church Hall             
+Zane      | Yearwood  | Field       | Harbour Gardens Church Hall             
+Marissa   | Michael   | Field       | Mango Bay Community Centre              
+Darius    | Samuel    | Coordinator | Mango Bay Community Centre              
+Sasha     | Simon     | Warehouse   | Mango Bay Community Centre              
+Shania    | Christian | Field       | Mango Point Sports Complex              
+Imani     | Davis     | Warehouse   | Mango Point Sports Complex              
+Nia       | Weekes    | Coordinator | Mango Point Sports Complex              
+Abigail   | Richards  | Coordinator | Ocean Heights Church Hall               
+Chantelle | Walters   | Warehouse   | Ocean Heights Church Hall               
+Wesley    | Yearwood  | Field       | Ocean Heights Church Hall               
+Darius    | Jarvis    | Coordinator | Palm Gardens Parish Shelter             
+Fiona     | Nicholas  | Field       | Palm Gardens Parish Shelter             
+Amara     | Spencer   | Warehouse   | Palm Gardens Parish Shelter             
+Zane      | Christian | Warehouse   | Palm Grove Community Centre             
+Yolanda   | Peters    | Coordinator | Palm Grove Community Centre             
+Jamal     | Weekes    | Field       | Palm Grove Community Centre             
+Jamal     | Thomas    | Field       | Palm Heights Community Centre           
+Andre     | Winter    | Warehouse   | Palm Heights Community Centre           
+Latoya    | Yearwood  | Coordinator | Palm Heights Community Centre           
+Zane      | Gomes     | Warehouse   | Pelican Gardens Sports Complex          
+Malik     | Weekes    | Coordinator | Pelican Gardens Sports Complex          
+Elijah    | Williams  | Field       | Pelican Gardens Sports Complex          
+Terrence  | Charles   | Field       | Pelican Heights Church Hall             
+Ricardo   | Joseph    | Warehouse   | Pelican Heights Church Hall             
+Xavier    | Phillip   | Coordinator | Pelican Heights Church Hall             
+Devon     | Henry     | Field       | Pelican Village Church Hall             
+Bianca    | Peters    | Warehouse   | Pelican Village Church Hall             
+Kemar     | Richards  | Coordinator | Pelican Village Church Hall             
+Jerome    | Baptiste  | Coordinator | Silver Heights Community Centre         
+Tamika    | Simon     | Field       | Silver Heights Community Centre         
+Elijah    | Weekes    | Warehouse   | Silver Heights Community Centre         
+Amara     | Abbott    | Field       | Silver Village Sports Complex           
+Sasha     | Joseph    | Warehouse   | Silver Village Sports Complex           
+Yolanda   | Yearwood  | Coordinator | Silver Village Sports Complex           
+Sasha     | Matthew   | Field       | Sunset Point Church Hall                
+Hana      | Richards  | Warehouse   | Sunset Point Church Hall                
+Caleb     | Samuel    | Coordinator | Sunset Point Church Hall                
+Kemar     | Payne     | Warehouse   | Tamarind Heights Church Hall            
+Omari     | Prince    | Coordinator | Tamarind Heights Church Hall            
+Imani     | Winter    | Field       | Tamarind Heights Church Hall            
+
+Rows returned: 75
+
+------------------------------------------------------------------------------------------
+STATEMENT 7: 7. Calculate total donated quantity for each inventory item *
+------------------------------------------------------------------------------------------
+QUERY RUN:
+SELECT i.ItemName, SUM(d.Quantity) AS TotalDonated
+FROM Inventory i
+LEFT JOIN Donation d ON d.InventoryID = i.InventoryID
+GROUP BY i.InventoryID, i.ItemName
+ORDER BY TotalDonated DESC NULLS LAST;
+
+OUTPUT:
+ItemName          | TotalDonated
+__________________|_____________
+First Aid Kit     | 99          
+Rice              | 98          
+Water Container   | 98          
+Tarpaulin         | 97          
+Tarpaulin         | 97          
+Mosquito Net      | 93          
+Canned Food       | 93          
+Cleaning Supplies | 91          
+Flashlight        | 87          
+Sleeping Mat      | 87          
+Tarpaulin         | 86          
+Hygiene Kit       | 85          
+Cleaning Supplies | 85          
+Blanket           | 85          
+Baby Supplies     | 81          
+Batteries         | 80          
+Rice              | 79          
+Hygiene Kit       | 75          
+Drinking Water    | 75          
+Sleeping Mat      | 73          
+Blanket           | 72          
+Drinking Water    | 72          
+Sleeping Mat      | 68          
+Food Pack         | 67          
+First Aid Kit     | 67          
+Baby Supplies     | 67          
+Sleeping Mat      | 65          
+Tarpaulin         | 65          
+First Aid Kit     | 65          
+Sleeping Mat      | 64          
+Mosquito Net      | 63          
+Baby Supplies     | 63          
+Cleaning Supplies | 61          
+Cleaning Supplies | 61          
+Sleeping Mat      | 61          
+Drinking Water    | 56          
+Tarpaulin         | 53          
+Cleaning Supplies | 52          
+Mosquito Net      | 51          
+Blanket           | 49          
+Baby Supplies     | 48          
+Baby Supplies     | 47          
+Water Container   | 47          
+Hygiene Kit       | 47          
+Hygiene Kit       | 47          
+Canned Food       | 47          
+Water Container   | 45          
+Face Masks        | 45          
+Canned Food       | 43          
+Food Pack         | 43          
+Food Pack         | 43          
+Canned Food       | 42          
+Food Pack         | 42          
+Flashlight        | 40          
+Flashlight        | 39          
+Food Pack         | 38          
+Baby Supplies     | 37          
+Drinking Water    | 36          
+Food Pack         | 34          
+Flashlight        | 30          
+Hygiene Kit       | 27          
+Water Container   | 26          
+Water Container   | 25          
+Mosquito Net      | 23          
+Rice              | 22          
+Blanket           | 17          
+Flashlight        | 16          
+Canned Food       | 14          
+Flashlight        | 14          
+Blanket           | 13          
+Canned Food       | 13          
+Drinking Water    | 12          
+First Aid Kit     | 10          
+Mosquito Net      | 10          
+Rice              | 10          
+First Aid Kit     | 9           
+Rice              | 8           
+Soap              | 6           
+
+Rows returned: 78
+
+------------------------------------------------------------------------------------------
+STATEMENT 8: 8. Calculate quantity distributed by shelter
+------------------------------------------------------------------------------------------
+QUERY RUN:
+SELECT s.ShelterName, COALESCE(SUM(d.Quantity), 0) AS TotalDistributed
+FROM Shelter s
+LEFT JOIN Inventory i ON i.ShelterID = s.ShelterID
+LEFT JOIN Request r ON r.InventoryID = i.InventoryID
+LEFT JOIN Distribution d ON d.RequestID = r.RequestID
+GROUP BY s.ShelterID, s.ShelterName
+ORDER BY TotalDistributed DESC;
+
+OUTPUT:
+ShelterName                              | TotalDistributed
+_________________________________________|_________________
+Pelican Village Church Hall              | 31              
+Coral Point Parish Shelter               | 28              
+Silver Heights Community Centre          | 28              
+Coral Gardens Community Centre           | 27              
+Tamarind Heights Church Hall             | 26              
+Cedar View Community Centre              | 25              
+Mango Point Sports Complex               | 25              
+Ocean Heights Church Hall                | 25              
+Pelican Heights Church Hall              | 24              
+Cotton Point Sports Complex              | 23              
+Harbour Estate Community Centre          | 23              
+Pelican Gardens Sports Complex           | 23              
+Sunset Point Church Hall                 | 23              
+Breadfruit Bay Community Centre          | 22              
+Coral Village Community Centre           | 22              
+Frangipani Bay Church Hall               | 22              
+Frangipani Estate Primary School Shelter | 22              
+Harbour Gardens Church Hall              | 21              
+Cotton Bay Church Hall                   | 19              
+Frangipani Point Church Hall             | 19              
+Mango Bay Community Centre               | 15              
+Palm Grove Community Centre              | 15              
+Palm Heights Community Centre            | 15              
+Silver Village Sports Complex            | 15              
+Palm Gardens Parish Shelter              | 13              
+Breadfruit Heights Sports Complex        | 0               
+Breadfruit Point Parish Shelter          | 0               
+Breadfruit View Church Hall              | 0               
+Cedar Gardens Community Centre           | 0               
+Cedar Heights Parish Shelter             | 0               
+Cedar Point Community Centre             | 0               
+Cedar Village Sports Complex             | 0               
+Coral Bay Community Centre               | 0               
+Coral Estate Community Centre            | 0               
+Coral Grove Primary School Shelter       | 0               
+Coral View Primary School Shelter        | 0               
+Cotton Grove Parish Shelter              | 0               
+Cotton Heights Parish Shelter            | 0               
+Cotton View Community Centre             | 0               
+Harbour Bay Parish Shelter               | 0               
+Harbour Heights Church Hall              | 0               
+Harbour View Sports Complex              | 0               
+Harbour Village Parish Shelter           | 0               
+Mango Gardens Community Centre           | 0               
+Mango Grove Church Hall                  | 0               
+Mango Heights Church Hall                | 0               
+Mango Village Parish Shelter             | 0               
+Ocean Estate Parish Shelter              | 0               
+Ocean Grove Sports Complex               | 0               
+Ocean Village Church Hall                | 0               
+Palm Estate Primary School Shelter       | 0               
+Palm Point Primary School Shelter        | 0               
+Palm View Sports Complex                 | 0               
+Palm Village Community Centre            | 0               
+Pelican Estate Sports Complex            | 0               
+Pelican Point Church Hall                | 0               
+River Bay Church Hall                    | 0               
+River Estate Community Centre            | 0               
+River Grove Primary School Shelter       | 0               
+River Heights Community Centre           | 0               
+Silver Gardens Community Centre          | 0               
+Silver Grove Parish Shelter              | 0               
+Silver View Sports Complex               | 0               
+Sugar Bay Parish Shelter                 | 0               
+Sugar Estate Sports Complex              | 0               
+Sugar Heights Parish Shelter             | 0               
+Sugar Point Church Hall                  | 0               
+Sunset Estate Parish Shelter             | 0               
+Sunset Grove Church Hall                 | 0               
+Tamarind Bay Church Hall                 | 0               
+Tamarind Estate Church Hall              | 0               
+Tamarind Gardens Parish Shelter          | 0               
+Tamarind Grove Parish Shelter            | 0               
+Tamarind Point Community Centre          | 0               
+Tamarind View Primary School Shelter     | 0               
+
+Rows returned: 75
+
+------------------------------------------------------------------------------------------
+STATEMENT 9: Advanced queries (9-12) / 9. Display urgent unfulfilled requests *
+------------------------------------------------------------------------------------------
+QUERY RUN:
+SELECT r.RequestID, h.ContactName, i.ItemName, r.QuantityRequested, r.Urgency
 FROM Request r
-JOIN Household h USING(HouseholdID)
-JOIN Inventory i USING(InventoryID)
-WHERE r.Status='Pending' AND r.Urgency IN ('Critical','High');
+JOIN Household h ON h.HouseholdID = r.HouseholdID
+JOIN Inventory i ON i.InventoryID = r.InventoryID
+WHERE r.Status = 'Pending'
+  AND r.Urgency IN ('High', 'Critical')
+ORDER BY CASE r.Urgency
+    WHEN 'Critical' THEN 1
+    WHEN 'High' THEN 2
+    ELSE 3
+END, r.RequestedOn;
 
 OUTPUT:
-RequestID | CaseNumber | ItemName | QuantityRequested | Urgency 
-__________|____________|__________|___________________|_________
-5         | DRM-0005   | Rice     | 7                 | High    
-10        | DRM-0010   | Rice     | 4                 | Critical
-15        | DRM-0015   | Rice     | 9                 | High    
-25        | DRM-0025   | Rice     | 3                 | High    
-30        | DRM-0030   | Rice     | 8                 | Critical
-35        | DRM-0035   | Rice     | 5                 | High    
-45        | DRM-0045   | Rice     | 7                 | High    
-50        | DRM-0050   | Rice     | 4                 | Critical
-65        | DRM-0065   | Rice     | 3                 | High    
-70        | DRM-0070   | Rice     | 8                 | Critical
-75        | DRM-0075   | Rice     | 5                 | High    
+RequestID | ContactName     | ItemName        | QuantityRequested | Urgency 
+__________|_________________|_________________|___________________|_________
+65        | Renee Payne     | Hygiene Kit     | 10                | Critical
+40        | Wesley Martin   | Blanket         | 4                 | Critical
+45        | Imani Roberts   | Food Pack       | 7                 | High    
+30        | Kayla Roberts   | Flashlight      | 8                 | High    
+10        | Renee Peters    | Rice            | 12                | High    
+5         | Deja Abbott     | Sleeping Mat    | 5                 | High    
+25        | Tamika Richards | Water Container | 9                 | High    
 
-Rows returned: 11
+Rows returned: 7
 
 ------------------------------------------------------------------------------------------
-STATEMENT 10: SQL Statement 10
+STATEMENT 10: 10. Find households that have more than one request
 ------------------------------------------------------------------------------------------
 QUERY RUN:
--- households with multiple requests
-SELECT h.CaseNumber,COUNT(*) AS RequestCount
-FROM Household h JOIN Request r USING(HouseholdID)
-GROUP BY h.HouseholdID
-HAVING COUNT(*)>1;
-
-OUTPUT:
-No rows returned.
-
-------------------------------------------------------------------------------------------
-STATEMENT 11: SQL Statement 11
-------------------------------------------------------------------------------------------
-QUERY RUN:
--- ranked pending requests by urgency
-WITH p AS (
-    SELECT r.RequestID,h.CaseNumber,i.ItemName,r.QuantityRequested,
-           r.Urgency,r.RequestedOn
-    FROM Request r
-    JOIN Household h USING(HouseholdID)
-    JOIN Inventory i USING(InventoryID)
-    WHERE r.Status='Pending'
-)
-SELECT *,
-ROW_NUMBER() OVER(
-    ORDER BY CASE Urgency
-        WHEN 'Critical' THEN 1
-        WHEN 'High' THEN 2
-        WHEN 'Medium' THEN 3
-        ELSE 4
-    END,RequestedOn
-) AS PriorityRank
-FROM p;
-
-OUTPUT:
-RequestID | CaseNumber | ItemName       | QuantityRequested | Urgency  | RequestedOn | PriorityRank
-__________|____________|________________|___________________|__________|_____________|_____________
-10        | DRM-0010   | Rice           | 4                 | Critical | 2026-12-11  | 1           
-30        | DRM-0030   | Rice           | 8                 | Critical | 2026-12-11  | 2           
-50        | DRM-0050   | Rice           | 4                 | Critical | 2026-12-11  | 3           
-70        | DRM-0070   | Rice           | 8                 | Critical | 2026-12-11  | 4           
-5         | DRM-0005   | Rice           | 7                 | High     | 2026-12-06  | 5           
-25        | DRM-0025   | Rice           | 3                 | High     | 2026-12-06  | 6           
-45        | DRM-0045   | Rice           | 7                 | High     | 2026-12-06  | 7           
-65        | DRM-0065   | Rice           | 3                 | High     | 2026-12-06  | 8           
-15        | DRM-0015   | Rice           | 9                 | High     | 2026-12-16  | 9           
-35        | DRM-0035   | Rice           | 5                 | High     | 2026-12-16  | 10          
-75        | DRM-0075   | Rice           | 5                 | High     | 2026-12-16  | 11          
-21        | DRM-0021   | Blankets       | 7                 | Medium   | 2026-12-02  | 12          
-42        | DRM-0042   | Canned Food    | 4                 | Medium   | 2026-12-03  | 13          
-3         | DRM-0003   | Drinking Water | 5                 | Medium   | 2026-12-04  | 14          
-63        | DRM-0063   | Drinking Water | 9                 | Medium   | 2026-12-04  | 15          
-6         | DRM-0006   | Blankets       | 8                 | Medium   | 2026-12-07  | 16          
-27        | DRM-0027   | Canned Food    | 5                 | Medium   | 2026-12-08  | 17          
-9         | DRM-0009   | First Aid Kits | 3                 | Medium   | 2026-12-10  | 18          
-69        | DRM-0069   | First Aid Kits | 7                 | Medium   | 2026-12-10  | 19          
-51        | DRM-0051   | Blankets       | 5                 | Medium   | 2026-12-12  | 20          
-54        | DRM-0054   | First Aid Kits | 8                 | Medium   | 2026-12-15  | 21          
-57        | DRM-0057   | Canned Food    | 3                 | Medium   | 2026-12-18  | 22          
-18        | DRM-0018   | Drinking Water | 4                 | Medium   | 2026-12-19  | 23          
-39        | DRM-0039   | First Aid Kits | 9                 | Medium   | 2026-12-20  | 24          
-1         | DRM-0001   | Blankets       | 3                 | Low      | 2026-12-02  | 25          
-41        | DRM-0041   | Blankets       | 3                 | Low      | 2026-12-02  | 26          
-61        | DRM-0061   | Blankets       | 7                 | Low      | 2026-12-02  | 27          
-2         | DRM-0002   | Canned Food    | 4                 | Low      | 2026-12-03  | 28          
-62        | DRM-0062   | Canned Food    | 8                 | Low      | 2026-12-03  | 29          
-23        | DRM-0023   | Drinking Water | 9                 | Low      | 2026-12-04  | 30          
-43        | DRM-0043   | Drinking Water | 5                 | Low      | 2026-12-04  | 31          
-26        | DRM-0026   | Blankets       | 4                 | Low      | 2026-12-07  | 32          
-46        | DRM-0046   | Blankets       | 8                 | Low      | 2026-12-07  | 33          
-7         | DRM-0007   | Canned Food    | 9                 | Low      | 2026-12-08  | 34          
-47        | DRM-0047   | Canned Food    | 9                 | Low      | 2026-12-08  | 35          
-67        | DRM-0067   | Canned Food    | 5                 | Low      | 2026-12-08  | 36          
-29        | DRM-0029   | First Aid Kits | 7                 | Low      | 2026-12-10  | 37          
-49        | DRM-0049   | First Aid Kits | 3                 | Low      | 2026-12-10  | 38          
-31        | DRM-0031   | Blankets       | 9                 | Low      | 2026-12-12  | 39          
-71        | DRM-0071   | Blankets       | 9                 | Low      | 2026-12-12  | 40          
-13        | DRM-0013   | Drinking Water | 7                 | Low      | 2026-12-14  | 41          
-53        | DRM-0053   | Drinking Water | 7                 | Low      | 2026-12-14  | 42          
-73        | DRM-0073   | Drinking Water | 3                 | Low      | 2026-12-14  | 43          
-14        | DRM-0014   | First Aid Kits | 8                 | Low      | 2026-12-15  | 44          
-34        | DRM-0034   | First Aid Kits | 4                 | Low      | 2026-12-15  | 45          
-74        | DRM-0074   | First Aid Kits | 4                 | Low      | 2026-12-15  | 46          
-17        | DRM-0017   | Canned Food    | 3                 | Low      | 2026-12-18  | 47          
-37        | DRM-0037   | Canned Food    | 7                 | Low      | 2026-12-18  | 48          
-38        | DRM-0038   | Drinking Water | 8                 | Low      | 2026-12-19  | 49          
-58        | DRM-0058   | Drinking Water | 4                 | Low      | 2026-12-19  | 50          
-19        | DRM-0019   | First Aid Kits | 5                 | Low      | 2026-12-20  | 51          
-59        | DRM-0059   | First Aid Kits | 5                 | Low      | 2026-12-20  | 52          
-
-Rows returned: 52
-
-------------------------------------------------------------------------------------------
-STATEMENT 12: SQL Statement 12
-------------------------------------------------------------------------------------------
-QUERY RUN:
--- households that have not submitted any requests
-SELECT h.HouseholdID,h.CaseNumber,h.ContactName,c.CommunityName
+SELECT h.HouseholdID, h.ContactName, COUNT(r.RequestID) AS RequestCount
 FROM Household h
-JOIN Community c USING(CommunityID)
-WHERE NOT EXISTS (
-    SELECT 1 FROM Request r
-    WHERE r.HouseholdID=h.HouseholdID
-);
+JOIN Request r ON r.HouseholdID = h.HouseholdID
+GROUP BY h.HouseholdID, h.ContactName
+HAVING COUNT(r.RequestID) > 1
+ORDER BY RequestCount DESC;
 
 OUTPUT:
-No rows returned.
+HouseholdID | ContactName      | RequestCount
+____________|__________________|_____________
+1           | Marissa Richards | 2           
+2           | Terrence Joseph  | 2           
+3           | Terrence Winter  | 2           
+4           | Imani Walters    | 2           
+5           | Deja Abbott      | 2           
+
+Rows returned: 5
 
 ------------------------------------------------------------------------------------------
-STATEMENT 13: SQL Statement 13
+STATEMENT 11: 11. Rank pending requests by urgency
 ------------------------------------------------------------------------------------------
 QUERY RUN:
--- CRUD Operations
-
--- create a request
-INSERT INTO Request (
-    RequestID,HouseholdID,InventoryID,QuantityRequested,
-    Urgency,Status,RequestedOn
+WITH PendingRequests AS (
+    SELECT r.RequestID, h.ContactName, i.ItemName,
+           r.QuantityRequested, r.Urgency, r.RequestedOn
+    FROM Request r
+    JOIN Household h ON h.HouseholdID = r.HouseholdID
+    JOIN Inventory i ON i.InventoryID = r.InventoryID
+    WHERE r.Status = 'Pending'
 )
-VALUES (900001,1,1,5,'Medium','Pending','2099-12-24');
-
-Execution successful. Rows affected: 1
-
-------------------------------------------------------------------------------------------
-STATEMENT 14: SQL Statement 14
-------------------------------------------------------------------------------------------
-QUERY RUN:
--- read the created request
-SELECT * FROM Request WHERE RequestID=900001;
-
-OUTPUT:
-RequestID | HouseholdID | InventoryID | QuantityRequested | Urgency | Status  | RequestedOn
-__________|_____________|_____________|___________________|_________|_________|____________
-900001    | 1           | 1           | 5                 | Medium  | Pending | 2099-12-24 
-
-Rows returned: 1
-
-------------------------------------------------------------------------------------------
-STATEMENT 15: SQL Statement 15
-------------------------------------------------------------------------------------------
-QUERY RUN:
--- update the request urgency
-UPDATE Request
-SET Urgency='High'
-WHERE RequestID=900001;
-
-Execution successful. Rows affected: 1
-
-------------------------------------------------------------------------------------------
-STATEMENT 16: SQL Statement 16
-------------------------------------------------------------------------------------------
-QUERY RUN:
--- read the updated request
-SELECT * FROM Request WHERE RequestID=900001;
+SELECT
+    ROW_NUMBER() OVER (
+        ORDER BY CASE Urgency
+            WHEN 'Critical' THEN 1
+            WHEN 'High' THEN 2
+            WHEN 'Medium' THEN 3
+            ELSE 4
+        END, RequestedOn
+    ) AS PriorityRank,
+    RequestID, ContactName, ItemName, QuantityRequested, Urgency
+FROM PendingRequests;
 
 OUTPUT:
-RequestID | HouseholdID | InventoryID | QuantityRequested | Urgency | Status  | RequestedOn
-__________|_____________|_____________|___________________|_________|_________|____________
-900001    | 1           | 1           | 5                 | High    | Pending | 2099-12-24 
+PriorityRank | RequestID | ContactName      | ItemName          | QuantityRequested | Urgency 
+_____________|___________|__________________|___________________|___________________|_________
+1            | 65        | Renee Payne      | Hygiene Kit       | 10                | Critical
+2            | 40        | Wesley Martin    | Blanket           | 4                 | Critical
+3            | 45        | Imani Roberts    | Food Pack         | 7                 | High    
+4            | 30        | Kayla Roberts    | Flashlight        | 8                 | High    
+5            | 10        | Renee Peters     | Rice              | 12                | High    
+6            | 5         | Deja Abbott      | Sleeping Mat      | 5                 | High    
+7            | 25        | Tamika Richards  | Water Container   | 9                 | High    
+8            | 15        | Ricardo Spencer  | Baby Supplies     | 8                 | Medium  
+9            | 55        | Zane George      | Tarpaulin         | 7                 | Medium  
+10           | 20        | Deja Martin      | First Aid Kit     | 3                 | Medium  
+11           | 70        | Andre Martin     | Drinking Water    | 5                 | Medium  
+12           | 75        | Vanessa Peters   | Sleeping Mat      | 12                | Medium  
+13           | 35        | Imani Henry      | Cleaning Supplies | 7                 | Medium  
+14           | 60        | Terrence Phillip | Canned Food       | 8                 | Low     
+15           | 50        | Omari George     | Mosquito Net      | 11                | Low     
 
-Rows returned: 1
+Rows returned: 15
 
 ------------------------------------------------------------------------------------------
-STATEMENT 17: SQL Statement 17
+STATEMENT 12: 12. Find households that have not submitted requests
 ------------------------------------------------------------------------------------------
 QUERY RUN:
--- delete the same request
-DELETE FROM Request WHERE RequestID=900001;
-
-Execution successful. Rows affected: 1
-
-------------------------------------------------------------------------------------------
-STATEMENT 18: SQL Statement 18
-------------------------------------------------------------------------------------------
-QUERY RUN:
--- confirm the request was deleted
-SELECT * FROM Request WHERE RequestID=900001;
+SELECT h.HouseholdID, h.ContactName, h.CaseNumber
+FROM Household h
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Request r
+    WHERE r.HouseholdID = h.HouseholdID
+)
+ORDER BY h.ContactName;
 
 OUTPUT:
-No rows returned.
+HouseholdID | ContactName       | CaseNumber
+____________|___________________|___________
+77          | Devon Joseph      | DRM-0077  
+78          | Ricardo Christian | DRM-0078  
+76          | Shania Francis    | DRM-0076  
+
+Rows returned: 3
 
 ------------------------------------------------------------------------------------------
-STATEMENT 19: SQL Statement 19
-------------------------------------------------------------------------------------------
-QUERY RUN:
--- Triggered Queries
-
--- low stock view
-SELECT * FROM vw_low_stock_inventory;
-
-OUTPUT:
-No rows returned.
-
-------------------------------------------------------------------------------------------
-STATEMENT 20: SQL Statement 20
+STATEMENT 13: Additional basic queries (13-14) / 13. List all active volunteers and their roles
 ------------------------------------------------------------------------------------------
 QUERY RUN:
--- outstanding requests view
-SELECT * FROM vw_outstanding_requests;
+SELECT VolunteerID, FirstName, LastName, Role, Email
+FROM Volunteer
+WHERE isActive = TRUE
+ORDER BY Role, LastName, FirstName;
 
 OUTPUT:
-RequestID | HouseholdID | CaseNumber | ItemName       | QuantityRequested | Urgency  | Status  | RequestedOn | ShelterName                         
-__________|_____________|____________|________________|___________________|__________|_________|_____________|_____________________________________
-1         | 1           | DRM-0001   | Blankets       | 3                 | Low      | Pending | 2026-12-02  | All Saints Community Centre         
-2         | 2           | DRM-0002   | Canned Food    | 4                 | Low      | Pending | 2026-12-03  | All Saints Community Centre         
-3         | 3           | DRM-0003   | Drinking Water | 5                 | Medium   | Pending | 2026-12-04  | All Saints Community Centre         
-5         | 5           | DRM-0005   | Rice           | 7                 | High     | Pending | 2026-12-06  | All Saints Community Centre         
-6         | 6           | DRM-0006   | Blankets       | 8                 | Medium   | Pending | 2026-12-07  | All Saints Disaster Response Centre 
-7         | 7           | DRM-0007   | Canned Food    | 9                 | Low      | Pending | 2026-12-08  | All Saints Disaster Response Centre 
-9         | 9           | DRM-0009   | First Aid Kits | 3                 | Medium   | Pending | 2026-12-10  | All Saints Disaster Response Centre 
-10        | 10          | DRM-0010   | Rice           | 4                 | Critical | Pending | 2026-12-11  | All Saints Disaster Response Centre 
-13        | 13          | DRM-0013   | Drinking Water | 7                 | Low      | Pending | 2026-12-14  | All Saints Emergency Shelter        
-14        | 14          | DRM-0014   | First Aid Kits | 8                 | Low      | Pending | 2026-12-15  | All Saints Emergency Shelter        
-15        | 15          | DRM-0015   | Rice           | 9                 | High     | Pending | 2026-12-16  | All Saints Emergency Shelter        
-17        | 17          | DRM-0017   | Canned Food    | 3                 | Low      | Pending | 2026-12-18  | All Saints Parish Hall              
-18        | 18          | DRM-0018   | Drinking Water | 4                 | Medium   | Pending | 2026-12-19  | All Saints Parish Hall              
-19        | 19          | DRM-0019   | First Aid Kits | 5                 | Low      | Pending | 2026-12-20  | All Saints Parish Hall              
-21        | 21          | DRM-0021   | Blankets       | 7                 | Medium   | Pending | 2026-12-02  | All Saints Relief Centre            
-23        | 23          | DRM-0023   | Drinking Water | 9                 | Low      | Pending | 2026-12-04  | All Saints Relief Centre            
-25        | 25          | DRM-0025   | Rice           | 3                 | High     | Pending | 2026-12-06  | All Saints Relief Centre            
-26        | 26          | DRM-0026   | Blankets       | 4                 | Low      | Pending | 2026-12-07  | Bolans Community Centre             
-27        | 27          | DRM-0027   | Canned Food    | 5                 | Medium   | Pending | 2026-12-08  | Bolans Community Centre             
-29        | 29          | DRM-0029   | First Aid Kits | 7                 | Low      | Pending | 2026-12-10  | Bolans Community Centre             
-30        | 30          | DRM-0030   | Rice           | 8                 | Critical | Pending | 2026-12-11  | Bolans Community Centre             
-31        | 31          | DRM-0031   | Blankets       | 9                 | Low      | Pending | 2026-12-12  | Bolans Disaster Response Centre     
-34        | 34          | DRM-0034   | First Aid Kits | 4                 | Low      | Pending | 2026-12-15  | Bolans Disaster Response Centre     
-35        | 35          | DRM-0035   | Rice           | 5                 | High     | Pending | 2026-12-16  | Bolans Disaster Response Centre     
-37        | 37          | DRM-0037   | Canned Food    | 7                 | Low      | Pending | 2026-12-18  | Bolans Emergency Shelter            
-38        | 38          | DRM-0038   | Drinking Water | 8                 | Low      | Pending | 2026-12-19  | Bolans Emergency Shelter            
-39        | 39          | DRM-0039   | First Aid Kits | 9                 | Medium   | Pending | 2026-12-20  | Bolans Emergency Shelter            
-41        | 41          | DRM-0041   | Blankets       | 3                 | Low      | Pending | 2026-12-02  | Bolans Parish Hall                  
-42        | 42          | DRM-0042   | Canned Food    | 4                 | Medium   | Pending | 2026-12-03  | Bolans Parish Hall                  
-43        | 43          | DRM-0043   | Drinking Water | 5                 | Low      | Pending | 2026-12-04  | Bolans Parish Hall                  
-45        | 45          | DRM-0045   | Rice           | 7                 | High     | Pending | 2026-12-06  | Bolans Parish Hall                  
-46        | 46          | DRM-0046   | Blankets       | 8                 | Low      | Pending | 2026-12-07  | Bolans Relief Centre                
-47        | 47          | DRM-0047   | Canned Food    | 9                 | Low      | Pending | 2026-12-08  | Bolans Relief Centre                
-49        | 49          | DRM-0049   | First Aid Kits | 3                 | Low      | Pending | 2026-12-10  | Bolans Relief Centre                
-50        | 50          | DRM-0050   | Rice           | 4                 | Critical | Pending | 2026-12-11  | Bolans Relief Centre                
-51        | 51          | DRM-0051   | Blankets       | 5                 | Medium   | Pending | 2026-12-12  | Cedar Grove Community Centre        
-53        | 53          | DRM-0053   | Drinking Water | 7                 | Low      | Pending | 2026-12-14  | Cedar Grove Community Centre        
-54        | 54          | DRM-0054   | First Aid Kits | 8                 | Medium   | Pending | 2026-12-15  | Cedar Grove Community Centre        
-57        | 57          | DRM-0057   | Canned Food    | 3                 | Medium   | Pending | 2026-12-18  | Cedar Grove Disaster Response Centre
-58        | 58          | DRM-0058   | Drinking Water | 4                 | Low      | Pending | 2026-12-19  | Cedar Grove Disaster Response Centre
-59        | 59          | DRM-0059   | First Aid Kits | 5                 | Low      | Pending | 2026-12-20  | Cedar Grove Disaster Response Centre
-61        | 61          | DRM-0061   | Blankets       | 7                 | Low      | Pending | 2026-12-02  | Cedar Grove Emergency Shelter       
-62        | 62          | DRM-0062   | Canned Food    | 8                 | Low      | Pending | 2026-12-03  | Cedar Grove Emergency Shelter       
-63        | 63          | DRM-0063   | Drinking Water | 9                 | Medium   | Pending | 2026-12-04  | Cedar Grove Emergency Shelter       
-65        | 65          | DRM-0065   | Rice           | 3                 | High     | Pending | 2026-12-06  | Cedar Grove Emergency Shelter       
-67        | 67          | DRM-0067   | Canned Food    | 5                 | Low      | Pending | 2026-12-08  | Cedar Grove Parish Hall             
-69        | 69          | DRM-0069   | First Aid Kits | 7                 | Medium   | Pending | 2026-12-10  | Cedar Grove Parish Hall             
-70        | 70          | DRM-0070   | Rice           | 8                 | Critical | Pending | 2026-12-11  | Cedar Grove Parish Hall             
-71        | 71          | DRM-0071   | Blankets       | 9                 | Low      | Pending | 2026-12-12  | Cedar Grove Relief Centre           
-73        | 73          | DRM-0073   | Drinking Water | 3                 | Low      | Pending | 2026-12-14  | Cedar Grove Relief Centre           
-74        | 74          | DRM-0074   | First Aid Kits | 4                 | Low      | Pending | 2026-12-15  | Cedar Grove Relief Centre           
-75        | 75          | DRM-0075   | Rice           | 5                 | High     | Pending | 2026-12-16  | Cedar Grove Relief Centre           
+VolunteerID | FirstName | LastName  | Role        | Email                  
+____________|___________|___________|_____________|________________________
+69          | Malik     | Abbott    | Coordinator | volunteer69@example.org
+63          | Jerome    | Baptiste  | Coordinator | volunteer63@example.org
+48          | Elijah    | Barnes    | Coordinator | volunteer48@example.org
+36          | Renee     | Barnes    | Coordinator | volunteer36@example.org
+27          | Kemar     | Daniel    | Coordinator | volunteer27@example.org
+12          | Kemar     | Edwards   | Coordinator | volunteer12@example.org
+57          | Marissa   | Henry     | Coordinator | volunteer57@example.org
+72          | Gareth    | Isaac     | Coordinator | volunteer72@example.org
+39          | Darius    | Jarvis    | Coordinator | volunteer39@example.org
+18          | Xavier    | Phillip   | Coordinator | volunteer18@example.org
+66          | Elijah    | Prince    | Coordinator | volunteer66@example.org
+45          | Abigail   | Richards  | Coordinator | volunteer45@example.org
+51          | Kemar     | Richards  | Coordinator | volunteer51@example.org
+30          | Caleb     | Samuel    | Coordinator | volunteer30@example.org
+24          | Darius    | Samuel    | Coordinator | volunteer24@example.org
+75          | Malik     | Weekes    | Coordinator | volunteer75@example.org
+54          | Nia       | Weekes    | Coordinator | volunteer54@example.org
+3           | Andre     | Williams  | Coordinator | volunteer3@example.org 
+15          | Terrence  | Williams  | Coordinator | volunteer15@example.org
+6           | Zane      | Winter    | Coordinator | volunteer6@example.org 
+21          | Latoya    | Yearwood  | Coordinator | volunteer21@example.org
+42          | Yolanda   | Yearwood  | Coordinator | volunteer42@example.org
+40          | Amara     | Abbott    | Field       | volunteer40@example.org
+55          | Gareth    | Baptiste  | Field       | volunteer55@example.org
+10          | Omari     | Barnes    | Field       | volunteer10@example.org
+16          | Terrence  | Charles   | Field       | volunteer16@example.org
+52          | Shania    | Christian | Field       | volunteer52@example.org
+49          | Devon     | Henry     | Field       | volunteer49@example.org
+13          | Tamika    | Joseph    | Field       | volunteer13@example.org
+28          | Sasha     | Matthew   | Field       | volunteer28@example.org
+22          | Marissa   | Michael   | Field       | volunteer22@example.org
+37          | Fiona     | Nicholas  | Field       | volunteer37@example.org
+34          | Darius    | Phillip   | Field       | volunteer34@example.org
+46          | Isaiah    | Phillip   | Field       | volunteer46@example.org
+25          | Ricardo   | Phillip   | Field       | volunteer25@example.org
+64          | Simone    | Prince    | Field       | volunteer64@example.org
+1           | Kemar     | Roberts   | Field       | volunteer1@example.org 
+4           | Fiona     | Samuel    | Field       | volunteer4@example.org 
+61          | Tamika    | Simon     | Field       | volunteer61@example.org
+7           | Sasha     | Spencer   | Field       | volunteer7@example.org 
+19          | Jamal     | Thomas    | Field       | volunteer19@example.org
+58          | Jamal     | Weekes    | Field       | volunteer58@example.org
+70          | Chantelle | Williams  | Field       | volunteer70@example.org
+73          | Elijah    | Williams  | Field       | volunteer73@example.org
+31          | Imani     | Winter    | Field       | volunteer31@example.org
+43          | Wesley    | Yearwood  | Field       | volunteer43@example.org
+67          | Zane      | Yearwood  | Field       | volunteer67@example.org
+59          | Zane      | Christian | Warehouse   | volunteer59@example.org
+26          | Vanessa   | Daniel    | Warehouse   | volunteer26@example.org
+53          | Imani     | Davis     | Warehouse   | volunteer53@example.org
+56          | Amara     | Gomes     | Warehouse   | volunteer56@example.org
+14          | Simone    | Gomes     | Warehouse   | volunteer14@example.org
+74          | Zane      | Gomes     | Warehouse   | volunteer74@example.org
+5           | Jamal     | Isaac     | Warehouse   | volunteer5@example.org 
+35          | Isaiah    | Jarvis    | Warehouse   | volunteer35@example.org
+17          | Ricardo   | Joseph    | Warehouse   | volunteer17@example.org
+41          | Sasha     | Joseph    | Warehouse   | volunteer41@example.org
+65          | Zane      | Joseph    | Warehouse   | volunteer65@example.org
+71          | Renee     | Lewis     | Warehouse   | volunteer71@example.org
+47          | Kayla     | Matthew   | Warehouse   | volunteer47@example.org
+2           | Amara     | Michael   | Warehouse   | volunteer2@example.org 
+68          | Terrence  | Michael   | Warehouse   | volunteer68@example.org
+32          | Kemar     | Payne     | Warehouse   | volunteer32@example.org
+8           | Vanessa   | Payne     | Warehouse   | volunteer8@example.org 
+50          | Bianca    | Peters    | Warehouse   | volunteer50@example.org
+29          | Hana      | Richards  | Warehouse   | volunteer29@example.org
+11          | Isaiah    | Richards  | Warehouse   | volunteer11@example.org
+23          | Sasha     | Simon     | Warehouse   | volunteer23@example.org
+38          | Amara     | Spencer   | Warehouse   | volunteer38@example.org
+44          | Chantelle | Walters   | Warehouse   | volunteer44@example.org
+62          | Elijah    | Weekes    | Warehouse   | volunteer62@example.org
+20          | Andre     | Winter    | Warehouse   | volunteer20@example.org
 
-Rows returned: 52
+Rows returned: 72
+
+------------------------------------------------------------------------------------------
+STATEMENT 14: 14. Show inventory items with fewer than 10 units available
+------------------------------------------------------------------------------------------
+QUERY RUN:
+SELECT InventoryID, ShelterID, ItemName, QuantityOnHand
+FROM Inventory
+WHERE QuantityOnHand < 10
+ORDER BY QuantityOnHand, ItemName;
+
+OUTPUT:
+InventoryID | ShelterID | ItemName       | QuantityOnHand
+____________|___________|________________|_______________
+6           | 2         | First Aid Kit  | 0             
+48          | 16        | First Aid Kit  | 1             
+42          | 14        | Drinking Water | 2             
+12          | 4         | Blanket        | 3             
+36          | 12        | Mosquito Net   | 3             
+24          | 8         | Rice           | 4             
+54          | 18        | Blanket        | 5             
+72          | 24        | Flashlight     | 5             
+66          | 22        | Rice           | 5             
+18          | 6         | Canned Food    | 6             
+76          | 1         | Soap           | 6             
+60          | 20        | Canned Food    | 7             
+30          | 10        | Flashlight     | 8             
+
+Rows returned: 13
+
+------------------------------------------------------------------------------------------
+STATEMENT 15: Additional joins and aggregate queries (15-16) / 15. Calculate total donated quantity by each volunteer
+------------------------------------------------------------------------------------------
+QUERY RUN:
+SELECT v.VolunteerID, v.FirstName, v.LastName,
+       COALESCE(SUM(d.Quantity), 0) AS TotalDonated
+FROM Volunteer v
+LEFT JOIN Donation d ON d.VolunteerID = v.VolunteerID
+GROUP BY v.VolunteerID, v.FirstName, v.LastName
+ORDER BY TotalDonated DESC, v.LastName;
+
+OUTPUT:
+VolunteerID | FirstName | LastName  | TotalDonated
+____________|___________|___________|_____________
+8           | Vanessa   | Payne     | 309         
+26          | Vanessa   | Daniel    | 244         
+62          | Elijah    | Weekes    | 237         
+68          | Terrence  | Michael   | 227         
+2           | Amara     | Michael   | 207         
+14          | Simone    | Gomes     | 203         
+20          | Andre     | Winter    | 192         
+32          | Kemar     | Payne     | 191         
+35          | Isaiah    | Jarvis    | 170         
+41          | Sasha     | Joseph    | 170         
+5           | Jamal     | Isaac     | 163         
+44          | Chantelle | Walters   | 163         
+50          | Bianca    | Peters    | 159         
+11          | Isaiah    | Richards  | 158         
+74          | Zane      | Gomes     | 150         
+23          | Sasha     | Simon     | 148         
+29          | Hana      | Richards  | 137         
+71          | Renee     | Lewis     | 136         
+38          | Amara     | Spencer   | 132         
+56          | Amara     | Gomes     | 126         
+53          | Imani     | Davis     | 122         
+47          | Kayla     | Matthew   | 119         
+59          | Zane      | Christian | 96          
+17          | Ricardo   | Joseph    | 82          
+65          | Zane      | Joseph    | 60          
+40          | Amara     | Abbott    | 0           
+69          | Malik     | Abbott    | 0           
+55          | Gareth    | Baptiste  | 0           
+63          | Jerome    | Baptiste  | 0           
+10          | Omari     | Barnes    | 0           
+36          | Renee     | Barnes    | 0           
+48          | Elijah    | Barnes    | 0           
+16          | Terrence  | Charles   | 0           
+52          | Shania    | Christian | 0           
+27          | Kemar     | Daniel    | 0           
+12          | Kemar     | Edwards   | 0           
+49          | Devon     | Henry     | 0           
+57          | Marissa   | Henry     | 0           
+72          | Gareth    | Isaac     | 0           
+39          | Darius    | Jarvis    | 0           
+13          | Tamika    | Joseph    | 0           
+28          | Sasha     | Matthew   | 0           
+22          | Marissa   | Michael   | 0           
+37          | Fiona     | Nicholas  | 0           
+60          | Yolanda   | Peters    | 0           
+9           | Tamika    | Phillip   | 0           
+18          | Xavier    | Phillip   | 0           
+25          | Ricardo   | Phillip   | 0           
+34          | Darius    | Phillip   | 0           
+46          | Isaiah    | Phillip   | 0           
+33          | Omari     | Prince    | 0           
+64          | Simone    | Prince    | 0           
+66          | Elijah    | Prince    | 0           
+45          | Abigail   | Richards  | 0           
+51          | Kemar     | Richards  | 0           
+1           | Kemar     | Roberts   | 0           
+4           | Fiona     | Samuel    | 0           
+24          | Darius    | Samuel    | 0           
+30          | Caleb     | Samuel    | 0           
+61          | Tamika    | Simon     | 0           
+7           | Sasha     | Spencer   | 0           
+19          | Jamal     | Thomas    | 0           
+54          | Nia       | Weekes    | 0           
+58          | Jamal     | Weekes    | 0           
+75          | Malik     | Weekes    | 0           
+3           | Andre     | Williams  | 0           
+15          | Terrence  | Williams  | 0           
+70          | Chantelle | Williams  | 0           
+73          | Elijah    | Williams  | 0           
+6           | Zane      | Winter    | 0           
+31          | Imani     | Winter    | 0           
+21          | Latoya    | Yearwood  | 0           
+42          | Yolanda   | Yearwood  | 0           
+43          | Wesley    | Yearwood  | 0           
+67          | Zane      | Yearwood  | 0           
+
+Rows returned: 75
+
+------------------------------------------------------------------------------------------
+STATEMENT 16: 16. Summarise household registrations by parish
+------------------------------------------------------------------------------------------
+QUERY RUN:
+SELECT c.Parish,
+       COUNT(h.HouseholdID) AS HouseholdCount,
+       COALESCE(AVG(h.HouseholdSize), 0) AS AverageHouseholdSize
+FROM Community c
+LEFT JOIN Household h ON h.CommunityID = c.CommunityID
+GROUP BY c.Parish
+ORDER BY HouseholdCount DESC, c.Parish;
+
+OUTPUT:
+Parish       | HouseholdCount | AverageHouseholdSize
+_____________|________________|_____________________
+Saint John   | 14             | 3.857142857142857   
+Saint Mary   | 14             | 3.357142857142857   
+Saint Paul   | 14             | 4.785714285714286   
+Saint George | 12             | 4.166666666666667   
+Saint Peter  | 12             | 3.8333333333333335  
+Saint Philip | 12             | 3.9166666666666665  
+
+Rows returned: 6
+
+------------------------------------------------------------------------------------------
+STATEMENT 17: Additional advanced queries (17-18) / 17. Find inventory items with stock below the average for their shelter
+------------------------------------------------------------------------------------------
+QUERY RUN:
+SELECT i.InventoryID, s.ShelterName, i.ItemName, i.QuantityOnHand
+FROM Inventory i
+JOIN Shelter s ON s.ShelterID = i.ShelterID
+WHERE i.QuantityOnHand < (
+    SELECT AVG(i2.QuantityOnHand)
+    FROM Inventory i2
+    WHERE i2.ShelterID = i.ShelterID
+)
+ORDER BY s.ShelterName, i.QuantityOnHand;
+
+OUTPUT:
+InventoryID | ShelterName                              | ItemName          | QuantityOnHand
+____________|__________________________________________|___________________|_______________
+26          | Breadfruit Bay Community Centre          | Blanket           | 44            
+48          | Cedar View Community Centre              | First Aid Kit     | 1             
+8           | Coral Gardens Community Centre           | Mosquito Net      | 56            
+9           | Coral Gardens Community Centre           | Hygiene Kit       | 66            
+12          | Coral Point Parish Shelter               | Blanket           | 3             
+11          | Coral Point Parish Shelter               | Water Container   | 39            
+66          | Coral Village Community Centre           | Rice              | 5             
+6           | Cotton Bay Church Hall                   | First Aid Kit     | 0             
+72          | Cotton Point Sports Complex              | Flashlight        | 5             
+76          | Frangipani Bay Church Hall               | Soap              | 6             
+1           | Frangipani Bay Church Hall               | Baby Supplies     | 41            
+36          | Frangipani Estate Primary School Shelter | Mosquito Net      | 3             
+15          | Frangipani Point Church Hall             | Baby Supplies     | 57            
+56          | Harbour Estate Community Centre          | Drinking Water    | 27            
+57          | Harbour Estate Community Centre          | Baby Supplies     | 28            
+67          | Harbour Gardens Church Hall              | Water Container   | 38            
+24          | Mango Bay Community Centre               | Rice              | 4             
+23          | Mango Bay Community Centre               | Hygiene Kit       | 40            
+54          | Mango Point Sports Complex               | Blanket           | 5             
+53          | Mango Point Sports Complex               | Water Container   | 20            
+44          | Ocean Heights Church Hall                | Flashlight        | 30            
+45          | Ocean Heights Church Hall                | Food Pack         | 38            
+38          | Palm Gardens Parish Shelter              | Rice              | 18            
+39          | Palm Gardens Parish Shelter              | Water Container   | 20            
+60          | Palm Grove Community Centre              | Canned Food       | 7             
+21          | Palm Heights Community Centre            | Cleaning Supplies | 43            
+73          | Pelican Gardens Sports Complex           | Food Pack         | 36            
+74          | Pelican Gardens Sports Complex           | Canned Food       | 40            
+18          | Pelican Heights Church Hall              | Canned Food       | 6             
+51          | Pelican Village Church Hall              | Hygiene Kit       | 36            
+50          | Pelican Village Church Hall              | Mosquito Net      | 42            
+62          | Silver Heights Community Centre          | First Aid Kit     | 55            
+42          | Silver Village Sports Complex            | Drinking Water    | 2             
+30          | Sunset Point Church Hall                 | Flashlight        | 8             
+31          | Tamarind Heights Church Hall             | Food Pack         | 25            
+
+Rows returned: 35
+
+------------------------------------------------------------------------------------------
+STATEMENT 18: 18. Rank inventory items by available quantity within each shelter
+------------------------------------------------------------------------------------------
+QUERY RUN:
+SELECT
+    s.ShelterName,
+    i.ItemName,
+    i.QuantityOnHand,
+    RANK() OVER (
+        PARTITION BY s.ShelterID
+        ORDER BY i.QuantityOnHand DESC
+    ) AS StockRank
+FROM Inventory i
+JOIN Shelter s ON s.ShelterID = i.ShelterID
+ORDER BY s.ShelterName, StockRank, i.ItemName;
+
+OUTPUT:
+ShelterName                              | ItemName          | QuantityOnHand | StockRank
+_________________________________________|___________________|________________|__________
+Breadfruit Bay Community Centre          | Water Container   | 91             | 1        
+Breadfruit Bay Community Centre          | Tarpaulin         | 87             | 2        
+Breadfruit Bay Community Centre          | Blanket           | 44             | 3        
+Cedar View Community Centre              | Sleeping Mat      | 61             | 1        
+Cedar View Community Centre              | Canned Food       | 32             | 2        
+Cedar View Community Centre              | First Aid Kit     | 1              | 3        
+Coral Gardens Community Centre           | Batteries         | 80             | 1        
+Coral Gardens Community Centre           | Cleaning Supplies | 80             | 1        
+Coral Gardens Community Centre           | Hygiene Kit       | 66             | 3        
+Coral Gardens Community Centre           | Mosquito Net      | 56             | 4        
+Coral Point Parish Shelter               | Rice              | 88             | 1        
+Coral Point Parish Shelter               | Water Container   | 39             | 2        
+Coral Point Parish Shelter               | Blanket           | 3              | 3        
+Coral Village Community Centre           | Hygiene Kit       | 19             | 1        
+Coral Village Community Centre           | Mosquito Net      | 14             | 2        
+Coral Village Community Centre           | Rice              | 5              | 3        
+Cotton Bay Church Hall                   | Sleeping Mat      | 62             | 1        
+Cotton Bay Church Hall                   | Face Masks        | 45             | 2        
+Cotton Bay Church Hall                   | Canned Food       | 37             | 3        
+Cotton Bay Church Hall                   | First Aid Kit     | 0              | 4        
+Cotton Point Sports Complex              | Drinking Water    | 69             | 1        
+Cotton Point Sports Complex              | Baby Supplies     | 39             | 2        
+Cotton Point Sports Complex              | Flashlight        | 5              | 3        
+Frangipani Bay Church Hall               | Flashlight        | 82             | 1        
+Frangipani Bay Church Hall               | Food Pack         | 56             | 2        
+Frangipani Bay Church Hall               | Baby Supplies     | 41             | 3        
+Frangipani Bay Church Hall               | Soap              | 6              | 4        
+Frangipani Estate Primary School Shelter | First Aid Kit     | 89             | 1        
+Frangipani Estate Primary School Shelter | Cleaning Supplies | 56             | 2        
+Frangipani Estate Primary School Shelter | Mosquito Net      | 3              | 3        
+Frangipani Point Church Hall             | Drinking Water    | 65             | 1        
+Frangipani Point Church Hall             | Tarpaulin         | 62             | 2        
+Frangipani Point Church Hall             | Baby Supplies     | 57             | 3        
+Harbour Estate Community Centre          | Tarpaulin         | 48             | 1        
+Harbour Estate Community Centre          | Baby Supplies     | 28             | 2        
+Harbour Estate Community Centre          | Drinking Water    | 27             | 3        
+Harbour Gardens Church Hall              | Tarpaulin         | 89             | 1        
+Harbour Gardens Church Hall              | Blanket           | 79             | 2        
+Harbour Gardens Church Hall              | Water Container   | 38             | 3        
+Mango Bay Community Centre               | Mosquito Net      | 89             | 1        
+Mango Bay Community Centre               | Hygiene Kit       | 40             | 2        
+Mango Bay Community Centre               | Rice              | 4              | 3        
+Mango Point Sports Complex               | Rice              | 72             | 1        
+Mango Point Sports Complex               | Water Container   | 20             | 2        
+Mango Point Sports Complex               | Blanket           | 5              | 3        
+Ocean Heights Church Hall                | Baby Supplies     | 70             | 1        
+Ocean Heights Church Hall                | Food Pack         | 38             | 2        
+Ocean Heights Church Hall                | Flashlight        | 30             | 3        
+Palm Gardens Parish Shelter              | Hygiene Kit       | 81             | 1        
+Palm Gardens Parish Shelter              | Water Container   | 20             | 2        
+Palm Gardens Parish Shelter              | Rice              | 18             | 3        
+Palm Grove Community Centre              | Flashlight        | 37             | 1        
+Palm Grove Community Centre              | Food Pack         | 37             | 1        
+Palm Grove Community Centre              | Canned Food       | 7              | 3        
+Palm Heights Community Centre            | Sleeping Mat      | 68             | 1        
+Palm Heights Community Centre            | First Aid Kit     | 66             | 2        
+Palm Heights Community Centre            | Cleaning Supplies | 43             | 3        
+Pelican Gardens Sports Complex           | Sleeping Mat      | 51             | 1        
+Pelican Gardens Sports Complex           | Canned Food       | 40             | 2        
+Pelican Gardens Sports Complex           | Food Pack         | 36             | 3        
+Pelican Heights Church Hall              | Food Pack         | 27             | 1        
+Pelican Heights Church Hall              | Flashlight        | 25             | 2        
+Pelican Heights Church Hall              | Canned Food       | 6              | 3        
+Pelican Village Church Hall              | Cleaning Supplies | 50             | 1        
+Pelican Village Church Hall              | Mosquito Net      | 42             | 2        
+Pelican Village Church Hall              | Hygiene Kit       | 36             | 3        
+Silver Heights Community Centre          | Cleaning Supplies | 79             | 1        
+Silver Heights Community Centre          | Sleeping Mat      | 75             | 2        
+Silver Heights Community Centre          | First Aid Kit     | 55             | 3        
+Silver Village Sports Complex            | Tarpaulin         | 83             | 1        
+Silver Village Sports Complex            | Blanket           | 70             | 2        
+Silver Village Sports Complex            | Drinking Water    | 2              | 3        
+Sunset Point Church Hall                 | Baby Supplies     | 55             | 1        
+Sunset Point Church Hall                 | Drinking Water    | 51             | 2        
+Sunset Point Church Hall                 | Flashlight        | 8              | 3        
+Tamarind Heights Church Hall             | Canned Food       | 84             | 1        
+Tamarind Heights Church Hall             | Sleeping Mat      | 56             | 2        
+Tamarind Heights Church Hall             | Food Pack         | 25             | 3        
+
+Rows returned: 78
 
 ==========================================================================================
-Execution finished: 2026-12-24 19:39:15
+Execution finished: 2026-12-29 00:02:39

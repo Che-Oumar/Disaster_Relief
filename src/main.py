@@ -12,6 +12,8 @@ from src.requests import (
     add_request,
     search_requests,
     update_request_status,
+    update_request_details,
+    reopen_request,
     delete_request
 )
 from src.reports import generate_report
@@ -239,10 +241,12 @@ def manage_request():
     """Update or delete a request. Coordinators only."""
     print("\n1. Update request status")
     print("2. Delete pending request")
+    print("3. Correct quantity, urgency or item")
+    print("4. Reopen a cancelled request")
 
     choice = input("Choose an option: ").strip()
 
-    if choice not in ["1", "2"]:
+    if choice not in ["1", "2", "3", "4"]:
         print("Invalid option.")
         return
 
@@ -261,6 +265,25 @@ def manage_request():
         update_request_status(request_id, status)
 
         print("Request status updated successfully.")
+
+    elif choice == "3":
+        print("Press Enter to keep the current value.")
+        quantity = input("New quantity: ").strip()
+        urgency = input("New urgency (Low/Medium/High/Critical): ").strip()
+        item = input("New inventory ID: ").strip()
+
+        update_request_details(
+            request_id,
+            int(quantity) if quantity else None,
+            urgency or None,
+            int(item) if item else None,
+        )
+
+        print("Request updated successfully.")
+
+    elif choice == "4":
+        reopen_request(request_id)
+        print("Request reopened.")
 
     elif choice == "2":
         delete_request(request_id)

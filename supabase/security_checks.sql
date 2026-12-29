@@ -3,7 +3,7 @@
 SELECT relname, relrowsecurity FROM pg_class
 WHERE relnamespace = 'public'::regnamespace AND relkind = 'r';
 
--- Expect: donation_own_id, distribution_own_id, request_new_pending.
+-- Expect: 7 rows (own ID, new pending, stock and coordinator guards).
 SELECT tablename, policyname FROM pg_policies
 WHERE schemaname = 'public' AND permissive = 'RESTRICTIVE';
 

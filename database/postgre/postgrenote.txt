@@ -7,5 +7,9 @@ Running order in Postgresql (PSQL Tool or for Supabase SQL tool):
 6	transaction_tests.sql
 7	verify_database.sql --RUN SEPARATELY IN SUPABASE
 
+8   ../../supabase/security_setup.sql  (always after create_views.sql, which replaces the secured view)
+9   ../../supabase/security_checks.sql
+10  ../../supabase/security_negative_tests.sql
+11  trigger_tests.sql (rolls everything back)
 Alternative execution method:
 \i 'C:/pathtoroot/database/postgre/business_queries.sql'

@@ -1,12 +1,50 @@
-DISASTER RELIEF - SQLITE PROTOTYPE TEST LOG
-Execution date: 2026-12-27 17:37:10
-Database: database/sqlite/Disaster_Resources_DB.db
+SQLITE TEST LOG  2026-12-29 00:02
 
-SCRIPT: implementation_objects.sql
-Executed successfully.
+AUTOMATED TESTS
+test_cancelled_request_can_be_reopened_unchanged (tests.test_implementation.SQLitePrototypeTests.test_cancelled_request_can_be_reopened_unchanged) ... ok
+test_cancelled_request_cannot_be_edited (tests.test_implementation.SQLitePrototypeTests.test_cancelled_request_cannot_be_edited) ... ok
+test_closed_request_cannot_change (tests.test_implementation.SQLitePrototypeTests.test_closed_request_cannot_change) ... ok
+test_deleting_distribution_returns_stock (tests.test_implementation.SQLitePrototypeTests.test_deleting_distribution_returns_stock) ... ok
+test_distribution_reduces_stock_and_fulfils (tests.test_implementation.SQLitePrototypeTests.test_distribution_reduces_stock_and_fulfils) ... ok
+test_donation_trigger_increases_stock (tests.test_implementation.SQLitePrototypeTests.test_donation_trigger_increases_stock) ... ok
+test_eight_tables_have_sample_records (tests.test_implementation.SQLitePrototypeTests.test_eight_tables_have_sample_records) ... ok
+test_foreign_key_rejection (tests.test_implementation.SQLitePrototypeTests.test_foreign_key_rejection) ... ok
+test_no_volunteer_rule_broken (tests.test_implementation.SQLitePrototypeTests.test_no_volunteer_rule_broken) ... ok
+test_over_distribution_is_refused (tests.test_implementation.SQLitePrototypeTests.test_over_distribution_is_refused) ... ok
+test_rollback_undoes_distribution (tests.test_implementation.SQLitePrototypeTests.test_rollback_undoes_distribution) ... ok
 
-SCRIPT: initial_queries.sql
-Executed successfully.
+----------------------------------------------------------------------
+Ran 11 tests in 0.164s
 
-SCRIPT: crud_operations.sql
-Executed successfully.
+OK
+
+CRUD STEPS (in memory, rolled back)
+
+
+BEGIN TRANSACTION;
+
+INSERT INTO Request (
+    RequestID, HouseholdID, InventoryID, QuantityRequested,
+    Urgency, Status, RequestedOn
+)
+VALUES (900001, 1, 1, 5, 'Medium', 'Pending', '2099-12-24');
+Rows affected: 1
+
+SELECT * FROM Request WHERE RequestID = 900001;
+Result: [(900001, 1, 1, 5, 'Medium', 'Pending', '2099-12-24')]
+
+UPDATE Request
+SET Urgency = 'High'
+WHERE RequestID = 900001;
+Rows affected: 1
+
+SELECT * FROM Request WHERE RequestID = 900001;
+Result: [(900001, 1, 1, 5, 'High', 'Pending', '2099-12-24')]
+
+DELETE FROM Request WHERE RequestID = 900001;
+Rows affected: 1
+
+SELECT * FROM Request WHERE RequestID = 900001;
+Result: []
+
+ROLLBACK;

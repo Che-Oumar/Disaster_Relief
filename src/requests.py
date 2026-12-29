@@ -1,4 +1,3 @@
-
 # Request operations using authenticated Supabase access.
 from src.db import get_client, require_role, get_role
 
@@ -6,8 +5,14 @@ URGENCY = {"Low", "Medium", "High", "Critical"}
 STATUSES = {"Pending", "Fulfilled", "Cancelled"}
 
 
+def _tidy(value):
+    """Accept any capitalisation, such as 'pending' or 'HIGH'."""
+    return value.strip().capitalize() if isinstance(value, str) else value
+
+
 def add_request(household_id, inventory_id, quantity, urgency="Medium"):
     """Create a request. Coordinators and Field Volunteers only."""
+    urgency = _tidy(urgency)
     require_role(["Coordinator", "Field"])
 
     if not isinstance(quantity, int) or isinstance(quantity, bool) or quantity <= 0:
@@ -28,6 +33,8 @@ def add_request(household_id, inventory_id, quantity, urgency="Medium"):
 
 def search_requests(status=None, urgency=None, case_number=None):
     """Search requests available to Coordinators and Field Volunteers."""
+    status = _tidy(status)
+    urgency = _tidy(urgency)
     require_role(["Coordinator", "Field"])
 
     if status is not None and status not in STATUSES:
@@ -96,6 +103,7 @@ def search_requests(status=None, urgency=None, case_number=None):
 
 def update_request_status(request_id, new_status):
     """Update request status. Coordinators only."""
+    new_status = _tidy(new_status)
     require_role(["Coordinator"])
 
     if new_status not in STATUSES:
@@ -111,11 +119,69 @@ def update_request_status(request_id, new_status):
         .table("request")
         .update({"status": new_status})
         .eq("requestid", request_id)
+        .eq("status", "Pending")
         .execute()
     )
 
     if not result.data:
         raise LookupError("Request not found.")
+
+    return True
+
+
+def update_request_details(request_id, quantity=None, urgency=None,
+                           inventory_id=None):
+    """Correct a pending request. None keeps the old value. Coordinators only."""
+    urgency = _tidy(urgency)
+    require_role(["Coordinator"])
+
+    changes = {}
+    for column, value in (("quantityrequested", quantity),
+                          ("inventoryid", inventory_id)):
+        if value is None:
+            continue
+        if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+            raise ValueError("Numbers must be positive whole numbers.")
+        changes[column] = value
+
+    if urgency is not None:
+        if urgency not in URGENCY:
+            raise ValueError("Invalid urgency.")
+        changes["urgency"] = urgency
+
+    if not changes:
+        raise ValueError("Nothing to update.")
+
+    result = (
+        get_client()
+        .table("request")
+        .update(changes)
+        .eq("requestid", request_id)
+        .eq("status", "Pending")
+        .execute()
+    )
+
+    if not result.data:
+        raise LookupError("Pending request not found.")
+
+    return True
+
+
+def reopen_request(request_id):
+    """Undo a mistaken cancellation. Coordinators only."""
+    require_role(["Coordinator"])
+
+    result = (
+        get_client()
+        .table("request")
+        .update({"status": "Pending"})
+        .eq("requestid", request_id)
+        .eq("status", "Cancelled")
+        .execute()
+    )
+
+    if not result.data:
+        raise LookupError("Cancelled request not found.")
 
     return True
 

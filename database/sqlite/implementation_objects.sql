@@ -41,3 +41,30 @@ FROM Request r JOIN Household h ON h.HouseholdID=r.HouseholdID
 JOIN Inventory i ON i.InventoryID=r.InventoryID
 JOIN Shelter s ON s.ShelterID=i.ShelterID
 WHERE r.Status='Pending';
+CREATE TRIGGER IF NOT EXISTS trg_distribution_reverse
+AFTER DELETE ON Distribution BEGIN
+ UPDATE Inventory SET QuantityOnHand=QuantityOnHand+OLD.Quantity
+ WHERE InventoryID=(SELECT InventoryID FROM Request WHERE RequestID=OLD.RequestID);
+ UPDATE Request SET Status='Pending'
+ WHERE RequestID=OLD.RequestID AND Status='Fulfilled'
+  AND (SELECT COALESCE(SUM(Quantity),0) FROM Distribution WHERE RequestID=OLD.RequestID) < QuantityRequested;
+END;
+CREATE TRIGGER IF NOT EXISTS trg_donation_reverse
+AFTER DELETE ON Donation BEGIN
+ UPDATE Inventory SET QuantityOnHand=QuantityOnHand-OLD.Quantity
+ WHERE InventoryID=OLD.InventoryID;
+END;
+CREATE TRIGGER IF NOT EXISTS trg_request_closed
+BEFORE UPDATE ON Request
+WHEN OLD.Status<>'Pending' AND (NEW.Status<>OLD.Status OR NEW.Urgency<>OLD.Urgency
+  OR NEW.QuantityRequested<>OLD.QuantityRequested OR NEW.InventoryID<>OLD.InventoryID)
+BEGIN
+ SELECT CASE WHEN NEW.Status<>'Pending' OR NEW.Urgency<>OLD.Urgency
+   OR NEW.QuantityRequested<>OLD.QuantityRequested OR NEW.InventoryID<>OLD.InventoryID
+   OR (OLD.Status='Fulfilled' AND (SELECT COALESCE(SUM(Quantity),0) FROM Distribution
+       WHERE RequestID=OLD.RequestID) >= OLD.QuantityRequested)
+  THEN RAISE(ABORT,'A closed request cannot be changed') END;
+ SELECT CASE WHEN OLD.Status='Cancelled' AND EXISTS (SELECT 1 FROM Request
+   WHERE HouseholdID=OLD.HouseholdID AND InventoryID=OLD.InventoryID AND Status='Pending')
+  THEN RAISE(ABORT,'Household already has a pending request for the item') END;
+END;
