@@ -65,3 +65,66 @@ permissions behaved as expected.
 
 RLS successfully restricted private household
 information according to the tested roles.
+
+======================================================================
+SUPABASE AND APPLICATION TEST RESULTS - 27 December 2026
+======================================================================
+
+TRIGGER TESTS (database/postgre/trigger_tests.sql)
+PASS  Donation insert adds stock
+PASS  Donation update adjusts stock
+PASS  Donation delete removes stock
+PASS  Deleting a used donation cannot make stock negative (inventory_quantityonhand_check)
+PASS  Distribution reduces stock and fulfils
+PASS  Deleting it returns stock and reopens
+PASS  Over-distribution is refused
+PASS  Cancelled request takes no distribution
+PASS  Cancelled request cannot be edited
+PASS  Cancelled request can be reopened
+PASS  Failed transaction leaves stock unchanged
+
+SECURITY TESTS (supabase/security_negative_tests.sql)
+Test | account | result
+PASS  Administrator adds a Coordinator | admin | allowed
+PASS  Administrator creates a request | admin | refused (row-level security, request)
+PASS  Administrator edits stock | admin | refused (permission denied, inventory)
+PASS  Administrator reads households | admin | refused
+PASS  Control: Coordinator reads households | 3 | allowed
+PASS  Control: Coordinator reopens a Cancelled request | 3 | allowed
+PASS  Control: Field creates a Pending request | 1 | allowed
+PASS  Control: Field distributes as self | 1 | allowed
+PASS  Coordinator adds a Coordinator | 3 | refused (coordinator_insert_guard)
+PASS  Coordinator cancels a Fulfilled request | 3 | refused (closed request)
+PASS  Coordinator edits a Cancelled request | 3 | refused (closed request)
+PASS  Coordinator edits stock | 3 | refused (permission denied, inventory)
+PASS  Coordinator marks unfulfilled as Fulfilled | 3 | refused (only distributions can fulfil)
+PASS  Field inserts a Fulfilled request | 1 | refused (request_new_pending)
+PASS  Field reads households | 1 | refused
+PASS  Field uses another volunteer ID | 1 | refused (distribution_own_id)
+PASS  Warehouse deletes a donation | 2 | refused (permission denied, donation)
+PASS  Warehouse edits stock | 2 | refused (permission denied, inventory)
+PASS  Warehouse reads households | 2 | refused
+PASS  Warehouse reopens a Cancelled request | 2 | refused
+PASS  Warehouse updates a donation | 2 | refused (permission denied, donation)
+PASS  Warehouse uses another volunteer ID | 2 | refused (donation_own_id)
+
+SETUP CHECKS (supabase/security_checks.sql, verify_database.sql)
+Row level security enabled on all 8 tables: true
+Restrictive policies present: 7
+Logged-out access to household table and volunteer ID function: false, false
+Triggers listed on distribution, donation and request
+Wrong-volunteer query: no rows
+
+APPLICATION TESTS (python -m src.main)
+Warehouse      PASS  View inventory; donate 12 to item 10, stock 88 to 100
+Field          PASS  Create request 84 for 12; distribute 10, stock 56 to 46, stays Pending
+Field          PASS  Reports load; contact names hidden
+Coordinator    PASS  Create request 85, cancel, reopen, delete
+Coordinator    FAIL  Search with lowercase "pending" gave "Invalid status"
+                     (code fixed afterwards; retest needed)
+Administrator  PASS  Log in, view instructions, log out
+
+Note: donation 82 and distribution 82 used items outside the accounts' shelter.
+
+Not yet tested in the app: correcting a request, searching by case number,
+full fulfilment, Coordinator and Warehouse reports, quantity 0.
