@@ -1,5 +1,10 @@
 # Disaster Relief Management System 
 
+| Item | Details |
+|---|---|
+| Student A (design lead) | Melissa Knight - 500000537 |
+| Student B (implementation lead) | Che-Oumar Weston-500001890 |
+
 ## The problem
 The organization faces the challenge of coordinating disaster relief resources, identifying affected communities, managing shelter availability, tracking household needs and monitoring essential supplies. Without a centralized database, information about requests, donations, inventory and distributions can become difficult to maintain which risks delays, shortages and duplicated information. 
 
@@ -15,11 +20,12 @@ Python, Supabase (PostgreSQL), SQLite, supabase-py and python-dotenv.
 - Supporting features: inventory, donations, distributions and reports
 - Role-based access enforced in the database with Row Level Security
 
-| Role          | Can do 
-| Coordinator   | Manage requests, donations, distributions, search and reports 
-| Warehouse     | View inventory, record donations, view reports 
-| Field         | Create and search requests, record distributions, view reports 
-| Administrator | Log in; accounts are managed in the Supabase dashboard 
+| Role | Can do |
+|---|---|
+| Coordinator | Manage requests, donations, distributions, search and reports |
+| Warehouse | View inventory, record donations, view reports |
+| Field | Create and search requests, record distributions, view reports |
+| Administrator | Log in; accounts are managed in the Supabase dashboard |
 
 ## Setup
 Run all commands from the project folder.
@@ -49,27 +55,31 @@ and `verify_database.sql` in `database/postgre/`.
 
 ## Testing
 In terminal
-| What                          | How                                                     |
-| Python and SQLite tests       | `python -m unittest discover -s tests -v`               |
-| SQLite test log               | `python -m src.run_sqlite_tests`                        |
-| SQLite query log              | `python -m src.run_queries`                             |
-| Triggers (IN Supabase)        | `database/postgre/trigger_tests.sql`                    |
-| Security setup (IN Supabase)  | `supabase/security_checks.sql`, one query at a time     |
-| Access rules (IN Supabase)    | `supabase/security_negative_tests.sql`                  |
-|PostgreSQL business queries	  | `python -m src.run_postqueries`                    |
+| What | How |
+|---|---|
+| Python and SQLite tests | `python -m unittest discover -s tests -t . -v` |
+| SQLite test log | `python -m src.run_sqlite_tests` |
+| SQLite query log | `python -m src.run_queries` |
+| Triggers (Supabase) | `database/postgre/trigger_tests.sql` |
+| Security setup (Supabase) | `supabase/security_checks.sql`, one query at a time |
+| Access rules (Supabase) | `supabase/security_negative_tests.sql` |
 
-Run the Supabase trigger and access tests on the fresh sample data.
+Run the Supabase trigger and access tests on freshly loaded sample data.
+
 ## Folders
-| Folder                      | Contents   
-| `src/`                      | Application code
-| `database/postgre/`         | PostgreSQL scripts
-| `database/sqlite/`          | SQLite prototype scripts 
-| `supabase/`                 | Security setup and tests 
-| `tests/`                    | Automated tests         
+| Folder | Contents |
+|---|---|
+| `src/` | Application code |
+| `database/postgre/` | PostgreSQL scripts |
+| `database/sqlite/` | SQLite prototype scripts |
+| `supabase/` | Security setup and tests |
+| `tests/` | Automated tests  |
 
-Trigger tests: 11 of 11 passed.
-Security tests: 22 of 22 passed.         
-Details in `docs/security_test_log.txt`.
+Trigger tests: 11 of 11 passed 
+
+Security tests: 22 of 22 passed
+
+Details are in `docs/security_test_log.txt`.
 
 ## Contributions
 Student A (design lead) Melissa Knight- Scope and requirements, ERD and initial tables, Supabase setup and testing, applying fixes, documentation, security, python code
