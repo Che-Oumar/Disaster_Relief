@@ -285,7 +285,7 @@ def run_application():
     try:
         role = login(email, password)
 
-        print(f"\nLogin successful. Welcome, {role}.")
+        print(f"\nLogin successful. Welcome to the {role}' Dashboard.")
 
         while True:
             if role == "Coordinator":
